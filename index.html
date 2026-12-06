@@ -807,6 +807,85 @@ html[lang="ne"] .timeline-item:hover .timeline-title{letter-spacing:0}
 .court-badges button{position:absolute;top:8px;right:8px;z-index:5;width:28px;height:28px;border:1.5px solid rgba(238,234,226,.55);color:#eeeae2;font:700 14px var(--mono);transition:background .25s,color .25s}
 .court-badges button:hover,.court-badges button:focus-visible{background:var(--lime);color:#111;border-color:var(--lime)}
 </style>
+<style id="sp-game3">
+/* Game upgrade: award toast, cabinet rank, confetti */
+.sp-award{position:absolute;left:50%;top:10px;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;max-width:92%;background:#111;color:#eeeae2;border:2px solid var(--lime);box-shadow:6px 6px 0 var(--lime);overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-140%);animation:spAward 3.4s var(--ease) forwards}
+.sp-award i{flex:none;font-style:normal;font-size:26px;line-height:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff7ea,var(--accent,#F47B20) 72%)}
+.sp-award small{display:block;font:700 9px var(--mono);letter-spacing:.18em;color:var(--lime)}
+.sp-award b{display:block;font:900 13px/1.25 var(--mono);letter-spacing:.03em}
+.sp-award::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);transform:translateX(-120%);animation:spShine 1.1s .55s ease-out forwards}
+@keyframes spAward{0%{transform:translate(-50%,-140%);opacity:0}12%{transform:translate(-50%,0);opacity:1}86%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-140%);opacity:0}}
+@keyframes spShine{to{transform:translateX(120%)}}
+.court-badges .rankbar{display:block}
+.court-badges .rankbar em{display:block;margin:0 0 6px;text-align:center;font:700 9px var(--mono);font-style:normal;letter-spacing:.16em;color:#eeeae2}
+.court-badges .rankbar span{display:block;height:6px;background:#2a2a2a;border-radius:3px;overflow:hidden}
+.court-badges .rankbar span i{display:block;height:100%;background:linear-gradient(90deg,var(--accent,#F47B20),var(--lime));transition:width .8s var(--ease)}
+.bd.off small{opacity:.65}
+.bd.on .bd-plate{transition:transform .3s var(--ease)}
+.bd.on:hover .bd-plate{transform:translateY(-4px) rotate(-6deg) scale(1.07)}
+.bd.new .bd-plate{animation:spNew 1.6s ease-in-out infinite}
+.bd.new small::after{content:" · NEW";color:var(--lime)}
+@keyframes spNew{50%{box-shadow:0 0 0 6px rgba(215,255,0,.3),0 7px 10px -5px rgba(0,0,0,.8)}}
+.sp-confbox{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.sp-conf{position:absolute;top:-14px;width:8px;height:14px;opacity:0;animation:spConf var(--d,3s) linear var(--w,0s) forwards}
+@keyframes spConf{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:1;transform:translate3d(var(--x,0),var(--h,520px),0) rotate(var(--r,540deg))}}
+/* Accessibility pass: contrast fixes + reduced motion */
+html[data-theme="dark"] .education,html[data-theme="dark"] .contact{color:#111}
+html:not([data-theme="dark"]) .role{color:#b3270a}
+.gc-back .gb-theme{opacity:1;font-size:10px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .loader{display:none!important}
+}
+</style>
+<style id="sp-ach-css">
+/* Achievements panel: short header, icon-only medals */
+.court-badges{inset:0 0 auto 0;max-height:100%;padding:12px 14px 14px}
+.court-badges b#cBadgesT{margin:0 34px 8px;font-size:10px;letter-spacing:.16em}
+.court-badges ul{gap:8px}
+.court-badges .rankbar{display:block;padding:0 2px 2px}
+.court-badges .rankbar span{display:block;height:4px;background:#2a2a2a;border-radius:2px;overflow:hidden}
+.court-badges .rankbar span i{display:block;height:100%;background:linear-gradient(90deg,var(--accent,#F47B20),var(--lime))}
+.court-badges .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:12px 8px;justify-items:center;padding:6px 2px 2px}
+.t1{--m1:#cf8f55;--m2:#8a5a2b}.t2{--m1:#dde1e7;--m2:#8e97a3}.t3{--m1:#f6c945;--m2:#b98a12}.t4{--m1:#bba9ff;--m2:#6a52d9}
+.mdl{position:relative;display:grid;place-items:center;width:52px;height:52px;cursor:help}
+.bm{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 55%),var(--m1,#333);box-shadow:inset 0 0 0 3px var(--m2,#444),inset 0 -4px 0 rgba(0,0,0,.25),0 6px 10px -5px #000;transition:transform .25s var(--ease)}
+.bm i{font-style:normal;font-size:20px;line-height:1}
+.mdl.t0 .bm{filter:grayscale(1);opacity:.45}
+.mdl:not(.t0):hover .bm,.mdl:not(.t0):focus-visible .bm{transform:translateY(-3px) rotate(-6deg) scale(1.08)}
+.mn{position:absolute;right:-4px;top:-4px;min-width:24px;padding:1px 5px;border-radius:999px;background:var(--lime);color:#111;border:1.5px solid #111;font:900 9px/1.3 var(--mono);font-style:normal;text-align:center}
+.mdl.new .bm{animation:spNewRing 1.6s ease-in-out infinite}
+@keyframes spNewRing{50%{box-shadow:inset 0 0 0 3px var(--m2,#444),0 0 0 6px rgba(215,255,0,.32),0 6px 10px -5px #000}}
+.sp-award.t1 i,.sp-award.t2 i,.sp-award.t3 i,.sp-award.t4 i{background:radial-gradient(circle at 35% 30%,#fff,var(--m1) 72%);box-shadow:inset 0 0 0 3px var(--m2)}
+</style>
+<style id="sp-daily-css">
+/* Daily scorecard */
+.court.daily-on .court-levels{opacity:.4;pointer-events:none}
+.court-card{position:absolute;inset:0 0 auto 0;z-index:5;padding:14px 16px 14px;color:#eeeae2;background:linear-gradient(165deg,#1b1b1b,#0c0c0c);border:3px solid #111;border-radius:6px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent,#F47B20) 75%,#000),0 16px 34px -14px rgba(0,0,0,.65);animation:spCardIn .45s var(--ease)}
+.court-card[hidden]{display:none}
+@keyframes spCardIn{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+.court-card .dc-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:1.5px solid rgba(238,234,226,.55);color:#eeeae2;font:700 15px var(--mono)}
+.court-card .dc-x:hover,.court-card .dc-x:focus-visible{background:var(--lime);color:#111;border-color:var(--lime)}
+.dc-top{display:flex;gap:14px;margin-right:38px;font:700 10px var(--mono);letter-spacing:.16em;color:var(--lime)}
+.dc-name{margin:8px 0 2px;font:900 clamp(15px,3.2vw,20px)/1.15 var(--mono);letter-spacing:.02em;color:#eeeae2}
+.dc-stars{font-size:14px;letter-spacing:.2em;color:#f6c945}
+.dc-main{display:flex;align-items:center;gap:16px;margin:12px 0 10px}
+.dc-grade{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 55%),var(--gc,#bbb);box-shadow:inset 0 0 0 4px var(--gd,#777),0 8px 14px -6px #000;color:#111;text-align:center}
+.dc-grade b{display:block;font:900 40px/1 Arial,Helvetica,sans-serif;letter-spacing:-.04em;margin-top:6px}
+.dc-grade small{display:block;margin-top:-8px;font:700 8px var(--mono);letter-spacing:.16em}
+.g-S{--gc:#f6c945;--gd:#b98a12}.g-A{--gc:#d7ff00;--gd:#8fb000}.g-B{--gc:#dde1e7;--gd:#8e97a3}.g-C{--gc:#f08a3c;--gd:#a45414}.g-D{--gc:#8a8a8a;--gd:#555}
+.dc-stats{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:10px 8px;margin:0}
+.dc-stats div{padding:7px 9px;border:1px solid rgba(238,234,226,.18);border-radius:6px;background:rgba(255,255,255,.04)}
+.dc-stats dt{font:700 8px var(--mono);letter-spacing:.14em;color:#eeeae2;opacity:.75}
+.dc-stats dd{margin:3px 0 0;font:900 17px/1 var(--mono);color:#eeeae2}
+.dc-shots{display:flex;align-items:center;gap:6px;font-size:18px;line-height:1}
+.dc-shots .ok{font-style:normal;color:var(--lime)}.dc-shots .no{font-style:normal;color:#eeeae2;opacity:.6}
+.dc-shots em{margin-left:8px;font:700 9px var(--mono);font-style:normal;letter-spacing:.14em;color:#ff9a6a}
+.dc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(238,234,226,.18);font:700 10px var(--mono);letter-spacing:.1em}
+.dc-foot b{color:var(--lime);font-variant-numeric:tabular-nums}
+.court-card .dc-share{margin-left:auto;padding:8px 14px;background:var(--lime);color:#111;border:0;font:900 10px var(--mono);letter-spacing:.14em}
+@media (max-width:560px){.dc-main{flex-direction:column;align-items:flex-start}.dc-stats{width:100%}}
+</style>
 <style id="sp-dots-css">
 .sp-dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:950;display:flex;flex-direction:column;gap:16px;mix-blend-mode:difference;transition:opacity .3s}
 .sp-dots a{position:relative;display:block;width:10px;height:10px;border:1px solid #fff;border-radius:50%;transition:transform .3s,background .3s}
@@ -1716,7 +1795,8 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
     const cv = $("#cCanvas"), ctx = cv.getContext("2d");
     const clockBar = $("#cClockBar"), mark = $("#cMark"), msgEl = $("#cMsg"), again = $("#cAgain"), closeBtn = $(".court-close", court);
-    const W = 900, H = 450, FLOOR = 400, R = 22, G = .35, ANG = 52 * Math.PI / 180;
+    const W = 900, H = 450, FLOOR = 400, ANG = 52 * Math.PI / 180;
+    let R = 22, G = .35, REST = 1.55, VP = 0, physAcc = 0; const HFIX = .5; // fixed physics step (120 Hz): same shot on every screen
     const X0 = 130, Y0 = 320, RIMX = 750, RIMY0 = 190; let RIMY = RIMY0, HALF0 = 30, hoopDy = 0; let HALF = HALF0;
     const LOW = .12, HIGH = .92; // meter edges: tap-low hop / power shot off-screen
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -1725,7 +1805,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
     // speed that drops a shot dead-centre through the rim
     const dx = RIMX - X0, dy = Y0 - RIMY;
-    const VP = Math.sqrt(G * dx * dx / (2 * Math.cos(ANG) ** 2 * (dx * Math.tan(ANG) - dy)));
+    const calcVP = () => { VP = Math.sqrt(G * dx * dx / (2 * Math.cos(ANG) ** 2 * (dx * Math.tan(ANG) - dy))); }; calcVP(); // power that drops a shot dead-centre
 
     let open = false, raf = 0, last = 0, tStart = 0, timers = [];
     let state = "aim", shots = 3, score = 0, scored = false, crossed = false, bounces = 0, frames = 0, miss = "air", kind = "mid", hopAt = 0;
@@ -1734,6 +1814,8 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     let starVisible = false, appearAt = 0, hudReady = false, launch = null, ovCv = null, ovCtx = null;
     let ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 };
     const sparks = [], popups = [];
+    const calm = reduced; // reduced-motion: no shake, trail, confetti
+    let rimHit = false, boardHit = false, sqz = 0, shake = 0, netAmp = 0, rimShake = 0, lastTick = 0; const trail = [], fresh = new Set();
     const popup = (t, c) => popups.push({ t, c, x: RIMX - 30, y: RIMY - 36, life: 1 });
     try { gritTotal = +localStorage.getItem("shotGrit") || 0; } catch (e) {}
     let clockShown = false, lastClock = "";
@@ -1744,58 +1826,134 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       const k = f.toFixed(3) + (low ? "L" : ""); if (k === lastClock) return; lastClock = k;
       clockBar.style.transform = `scaleX(${f})`; clockBar.classList.toggle("low", !!low);
     };
-    /* Daily challenge: one rule per day (same for everyone), switch it on with the DAILY button */
-    const RULES = [
-      { en: "FAST METER", ne: "छिटो मिटर", speed: 2 },
-      { en: "NO GRIT BONUS", ne: "प्रयास बोनस छैन", noGrit: true },
-      { en: "GALE WINDS", ne: "आँधी हावा", wind: 1.8 },
-      { en: "3-SEC CLOCK", ne: "३ सेकेन्ड घडी", clock: 3000 },
-      { en: "TINY RIM", ne: "सानो रिम", half: 23 },
-      { en: "MOVING HOOP", ne: "चल्ने घेरा", hoop: true }
+    /* Daily challenge: 100 built-in challenges (mixes of modifiers), a new one every day, ONE attempt per day */
+    /*DAILY-GEN-START*/
+    const MODS = [
+      { id: "fast", en: "FAST METER", ne: "छिटो मिटर", hard: 1, speed: 1.8 },
+      { id: "nogrit", en: "NO GRIT BONUS", ne: "ग्रिट बोनस छैन", hard: 1, noGrit: true },
+      { id: "gale", en: "GALE WINDS", ne: "आँधी हावा", hard: 1, wind: 1.8 },
+      { id: "clock", en: "3-SEC CLOCK", ne: "३ सेकेन्ड घडी", hard: 1, clock: 3000 },
+      { id: "tiny", en: "TINY RIM", ne: "सानो रिम", hard: 1, half: 23 },
+      { id: "moving", en: "MOVING HOOP", ne: "चल्ने घेरा", hard: 1, hoop: true },
+      { id: "moon", en: "MOON GRAVITY", ne: "चन्द्र गुरुत्व", g: .7 },
+      { id: "lead", en: "LEAD BALL", ne: "भारी बल", hard: 1, g: 1.35 },
+      { id: "mini", en: "MINI BALL", ne: "सानो बल", hard: 1, ball: 17 },
+      { id: "big", en: "BIG BALL", ne: "ठूलो बल", hard: 1, ball: 27 },
+      { id: "wide", en: "WIDE RIM", ne: "फराकिलो रिम", half: 38 },
+      { id: "spring", en: "SPRING RIM", ne: "उफ्रने रिम", rest: 1.95 },
+      { id: "soft", en: "SOFT RIM", ne: "नरम रिम", rest: 1.2 }
     ];
+    const CLASH = [["mini", "big"], ["tiny", "wide"], ["moon", "lead"], ["spring", "soft"]]; // never mixed
+    const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const buildDailies = () => { // 13 singles + 74 pairs + 13 triples = 100 different challenges, shuffled the same way for everyone
+      const ids = MODS.map(m => m.id), rnd = mulberry(2026), ok = c => !CLASH.some(p => c.includes(p[0]) && c.includes(p[1]));
+      const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const one = ids.map(a => [a]), two = [], three = [];
+      for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+        if (ok([ids[i], ids[j]])) two.push([ids[i], ids[j]]);
+        for (let k = j + 1; k < ids.length; k++) if (ok([ids[i], ids[j], ids[k]])) three.push([ids[i], ids[j], ids[k]]);
+      }
+      const all = shuf([...one, ...two, ...shuf(three).slice(0, 100 - one.length - two.length)]);
+      return all.map(c => {
+        const ms = c.map(id => MODS.find(m => m.id === id)), o = { ids: c, stars: Math.max(1, Math.min(3, ms.filter(m => m.hard).length)) };
+        o.en = ms.map(m => m.en).join(" + "); o.ne = ms.map(m => m.ne).join(" + ");
+        ms.forEach(m => { if (m.speed) o.speed = (o.speed || 1) * m.speed; if (m.noGrit) o.noGrit = true; if (m.wind) o.wind = m.wind; if (m.clock) o.clock = m.clock; if (m.half) o.half = m.half; if (m.hoop) o.hoop = true; if (m.g) o.g = m.g; if (m.ball) o.ball = m.ball; if (m.rest) o.rest = m.rest; });
+        return o;
+      });
+    };
+    const DAILIES = buildDailies();
+    /*DAILY-GEN-END*/
+    const pad2 = n => String(n).padStart(2, "0");
+    const dateStr = d => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    const todayStr = () => dateStr(new Date()); // local date: a new challenge at your own midnight
+    const dailyIdx = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % DAILIES.length; };
+    const doneKey = () => "shotDailyDone_" + todayStr();
+    const doneToday = () => { try { return JSON.parse(localStorage.getItem(doneKey())); } catch (e) { return null; } };
     let dailyOn = false; try { dailyOn = localStorage.getItem("shotDaily") === "1"; } catch (e) {}
-    const rule = () => dailyOn ? RULES[Math.floor(Date.now() / 864e5) % RULES.length] : null;
+    if (dailyOn && doneToday()) dailyOn = false;
+    let dailyStarted = false, prevLevel = null, dSwish = 0, dCombo = 0;
+    const rule = () => dailyOn ? DAILIES[dailyIdx()] : null;
     const ruleName = () => { const r = rule(); return r ? r[lang === "ne" ? "ne" : "en"] : ""; };
-    const applyRule = () => { const r = rule(); HALF0 = (r && r.half) || 30; HALF = HALF0; };
+    const applyRule = () => {
+      const r = rule();
+      if (r && level !== "pro") { prevLevel = prevLevel || level; level = "pro"; loadBest(); } // the daily is always played on Pro
+      HALF0 = (r && r.half) || 30; HALF = HALF0; R = (r && r.ball) || 22; G = .35 * ((r && r.g) || 1); REST = (r && r.rest) || 1.55; calcVP();
+    };
     const meterMs = () => LEVELS[level] / ((rule() && rule().speed) || 1);
     const clockMs = () => (rule() && rule().clock) || (level === "easy" ? 8000 : 5000);
     const windStrength = () => { const r = rule(); let w = level === "legend" ? .009 : level === "pro" ? .0045 : 0; if (r && r.wind) w = Math.max(w, .005) * r.wind; return w; };
     const hoopMoves = () => level === "legend" || !!(rule() && rule().hoop);
     const newWind = () => { const w = windStrength(); wind = w ? (Math.random() < .5 ? -1 : 1) * (.35 + .65 * Math.random()) * w : 0; };
-    const dayKey = () => "dailyBest_" + new Date().toISOString().slice(0, 10);
-    const saveDaily = () => {
-      if (!dailyOn) return "";
-      let b = { s: 0, p: 0 }; try { b = JSON.parse(localStorage.getItem(dayKey())) || b; } catch (e) {}
-      if (score > b.s || (score === b.s && pts > b.p)) { b = { s: score, p: pts }; try { localStorage.setItem(dayKey(), JSON.stringify(b)); } catch (e) {} }
-      return " · " + (lang === "ne" ? "आजको उत्कृष्ट " : "DAILY BEST ") + b.s + " / " + b.p + (lang === "ne" ? " अंक" : " PTS");
+    const metaGet = () => { let m = { last: "", streak: 0, best: 0, played: 0 }; try { m = Object.assign(m, JSON.parse(localStorage.getItem("shotDailyMeta"))); } catch (e) {} return m; };
+    const gradeOf = sc => ["D", "C", "B", "A", "S"][Math.max(0, Math.min(4, sc))];
+    const finalizeDaily = partial => { // saves today's result; the daily is then locked until tomorrow
+      if (!dailyOn) return null;
+      const r = rule(), hits = results.filter(Boolean).length, y = new Date(); y.setDate(y.getDate() - 1);
+      const res = { d: todayStr(), n: dailyIdx() + 1, ids: r.ids, score, pts, hits, acc: results.length ? Math.round(hits / results.length * 100) : 0, swish: dSwish, combo: dCombo, res: results.slice(), grade: gradeOf(score), stars: r.stars, partial: !!partial };
+      const m = metaGet(); m.streak = m.last === dateStr(y) ? m.streak + 1 : 1; m.played++; m.last = res.d; m.best = Math.max(m.best, pts);
+      try { localStorage.setItem(doneKey(), JSON.stringify(res)); localStorage.setItem("shotDailyMeta", JSON.stringify(m)); localStorage.setItem("shotDaily", "0"); } catch (e) {}
+      dailyOn = false; dailyStarted = false;
+      if (prevLevel) { level = prevLevel; prevLevel = null; loadBest(); }
+      return res;
     };
+    const saveDaily = () => { if (!dailyOn) return ""; finalizeDaily(false); return lang === "ne" ? "  ·  दैनिक पूरा" : "  ·  DAILY COMPLETE"; };
     /* Badges (saved on this device) */
     const BADGES = {
       first3: { en: "Perfect 3/3", ne: "पूर्ण ३/३" }, swish5: { en: "5 swishes in a row", ne: "लगातार ५ स्विश" },
       grit20: { en: "Never Give Up (20 grit)", ne: "हार नमान्ने (२० प्रयास)" }, mvp: { en: "MVP 4/4", ne: "एमभिपी ४/४" },
-      legend3: { en: "Legend 3/3", ne: "लेजेन्ड ३/३" }, clutch: { en: "Clutch: scored under 1s", ne: "अन्तिम क्षणको गोल" }, daily: { en: "Daily finisher", ne: "दैनिक पूरा" }
+      legend3: { en: "Legend 3/3", ne: "लेजेन्ड ३/३" }, clutch: { en: "Clutch: scored under 1s", ne: "अन्तिम क्षणको गोल" }, daily: { en: "Daily finisher", ne: "दैनिक पूरा" },
+      iron: { en: "Iron Man: scored off the rim", ne: "रिममा लागेर गोल" }, bank: { en: "Bank shot: off the backboard", ne: "ब्याकबोर्ड गोल" },
+      moon: { en: "Moonshot: max power", ne: "चन्द्र शट" }, hothand: { en: "Hot hand: grit bonus", ne: "तातो हात" },
+      fire: { en: "Fire starter: fiery shot made", ne: "आगोको गोल" }
     };
     let badges = {}; try { badges = JSON.parse(localStorage.getItem("shotBadges")) || {}; } catch (e) {}
-    const BICON = { first3: "🎯", swish5: "💦", grit20: "💪", mvp: "🏆", legend3: "👑", clutch: "⏱️", daily: "📅" };
+    const BICON = { first3: "🎯", swish5: "💦", grit20: "💪", mvp: "🏆", legend3: "👑", clutch: "⏱️", daily: "📅", iron: "🔔", bank: "📐", moon: "🚀", hothand: "🔥", fire: "☄️" };
+    const BDESC = {
+      first3: { en: "Score all 3 shots in one round.", ne: "एउटै राउन्डमा तीनै शट गोल गर्नुहोस्।" },
+      swish5: { en: "Hit 5 clean swishes in a row.", ne: "लगातार ५ वटा सफा स्विस गर्नुहोस्।" },
+      grit20: { en: "Build up 20 grit by taking shots, hit or miss.", ne: "शट लिएर २० ग्रिट जम्मा गर्नुहोस्।" },
+      mvp: { en: "Score 4/4 including the fiery bonus shot.", ne: "आगोको बोनस शटसहित ४/४ गोल गर्नुहोस्।" },
+      legend3: { en: "Score 3 or more in a round on Legend.", ne: "लेजेन्डमा एक राउन्डमा ३ वा बढी गोल गर्नुहोस्।" },
+      clutch: { en: "Score with under 1 second left on the shot clock.", ne: "शट क्लक १ सेकेन्डभन्दा कम बाँकी हुँदा गोल गर्नुहोस्।" },
+      daily: { en: "Finish a round with the daily challenge on.", ne: "दैनिक चुनौती खोलेर राउन्ड पूरा गर्नुहोस्।" },
+      iron: { en: "Score a shot that touches the rim first.", ne: "रिममा छोएर गोल हुने शट गर्नुहोस्।" },
+      bank: { en: "Score a shot that bounces off the backboard.", ne: "ब्याकबोर्डबाट फर्किएर गोल गर्नुहोस्।" },
+      moon: { en: "Launch a max-power shot over the page.", ne: "पूरा शक्तिको शट पेजभन्दा माथि पठाउनुहोस्।" },
+      hothand: { en: "Earn the wider-rim grit bonus.", ne: "फराकिलो रिमको ग्रिट बोनस कमाउनुहोस्।" },
+      fire: { en: "Make the fiery 4th shot.", ne: "आगोको चौथो शट गोल गर्नुहोस्।" }
+    };
+    const TIERS = [1, 5, 15, 40], TNAME = ["BRONZE", "SILVER", "GOLD", "PLATINUM"], TNE = ["कांस्य", "रजत", "स्वर्ण", "प्लेटिनम"];
+    const tierOf = n => TIERS.filter(t => n >= t).length; // earn a badge 1 / 5 / 15 / 40 times to level it up
     const fmtN = n => n > 999 ? "999+" : "×" + n;
-    const paintBadges = () => {
+    const paintBadges = () => { // compact medal grid: icons only, details live in the tooltip
       const ul = court.querySelector("#cBadgeList"); if (!ul) return;
-      const keys = Object.keys(BADGES), ne = lang === "ne";
-      court.querySelector("#cBadgesT").textContent = (ne ? "ट्रफी दराज · " : "TROPHY CABINET · ") + keys.filter(k => badges[k]).length + "/" + keys.length;
-      let html = "";
-      for (let i = 0; i < keys.length; i += 3) {
-        html += '<li class="shelf">' + keys.slice(i, i + 3).map(k => {
-          const n = badges[k] | 0, nm = BADGES[k][ne ? "ne" : "en"];
-          return n ? `<span class="bd on" title="${nm} ${fmtN(n)}"><span class="bd-plate"><i>${BICON[k]}</i>${n > 1 ? `<em class="bd-n">${fmtN(n)}</em>` : ""}</span><small>${nm}</small></span>`
-                   : `<span class="bd off" title="${nm}"><span class="bd-plate"><i>🔒</i></span><small>${nm}</small></span>`;
-        }).join("") + "</li>";
-      }
-      ul.innerHTML = html;
+      const keys = Object.keys(BADGES), ne = lang === "ne", L = ne ? "ne" : "en";
+      const got = keys.filter(k => badges[k]).length;
+      court.querySelector("#cBadgesT").textContent = (ne ? "उपलब्धि" : "ACHIEVEMENTS") + "  ·  " + got + "/" + keys.length;
+      let html = '<li class="rankbar"><span><i style="width:' + Math.round(got / keys.length * 100) + '%"></i></span></li><li class="mgrid">';
+      keys.forEach(k => {
+        const n = badges[k] | 0, t = tierOf(n), nx = TIERS[t], d = BDESC[k] || {};
+        const tip = BADGES[k][L] + " — " + (d[L] || d.en || "") + (n ? "  [" + (ne ? TNE[t - 1] : TNAME[t - 1]) + (nx ? " " + n + "/" + nx : " MAX") + "]" : "");
+        html += `<span class="mdl t${t}${fresh.has(k) ? " new" : ""}" role="img" title="${tip}" aria-label="${tip}"><span class="bm"><i>${n ? BICON[k] : "🔒"}</i></span>${n > 1 ? `<em class="mn">×${fmtN(n).replace("×", "")}</em>` : ""}</span>`;
+      });
+      ul.innerHTML = html + "</li>";
+    };
+    const awardToast = (id, n) => { // slide-in trophy card + fanfare + confetti
+      const ne = lang === "ne", el = document.createElement("div");
+      el.className = "sp-award"; el.setAttribute("role", "status");
+      const t = tierOf(n), up = n > 1 && TIERS.includes(n), lab = ne ? (up ? TNE[t - 1] + " स्तर" : "नयाँ पुरस्कार") : up ? "TIER UP · " + TNAME[t - 1] : n > 1 ? "AWARD EARNED AGAIN" : "NEW AWARD";
+      el.className += " t" + t;
+      el.innerHTML = `<i>${BICON[id]}</i><span><small>${lab}</small><b></b></span>`;
+      el.querySelector("b").textContent = BADGES[id][ne ? "ne" : "en"] + (n > 1 ? " " + fmtN(n) : "");
+      court.appendChild(el); setTimeout(() => el.remove(), 3500);
+      sfx("award");
+      if (!calm) ["#ffd400", "#ff4d16", "#d7ff00", "#8e70ff"].forEach(col => burst(W / 2, 110, 8, col));
     };
     const unlock = id => {
       badges[id] = (badges[id] | 0) + 1; const n = badges[id];
       try { localStorage.setItem("shotBadges", JSON.stringify(badges)); } catch (e) {}
-      popups.push({ t: "🏅 " + BADGES[id][lang === "ne" ? "ne" : "en"] + (n > 1 ? " " + fmtN(n) : ""), c: "#0a8a43", x: W / 2, y: 150, life: 2 });
+      if (n === 1) fresh.add(id);
+      awardToast(id, n);
       paintBadges();
     };
     const LEVELS = { easy: 2200, pro: 1600, legend: 1000 };
@@ -1897,19 +2055,28 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         s.connect(f); f.connect(g); g.connect(winBus); s.start(at, Math.random() * 1.5); s.stop(at + .14);
       }
     };
-    const sfx = k => {
+    const ring = (c, f, vol, dur) => [1, 2.76, 5.4].forEach((m, i) => tone(c, f * m, f * m * .985, dur / (i + 1), vol / (i + 1), "sine")); // metal rim clang
+    const net = c => { // net swish: bright noise that falls in pitch
+      const n = noise(c, .5), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime;
+      f.type = "highpass"; f.frequency.setValueAtTime(7000, t); f.frequency.exponentialRampToValueAtTime(2200, t + .35);
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.24, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+      n.connect(f); f.connect(g); g.connect(master); n.start(t);
+    };
+    const sfx = (k, p = 1) => {
       if (muted) return;
       const c = audio(); if (!c) return;
-      if (k === "swish") { crowd(c, .32 + Math.min(.35, streak * .08), 1.6, 900, .25); crowd(c, .1, .3, 4000, .04); tone(c, 880, 1320, .2, .05, "sine"); }
-      else if (k === "rim") { tone(c, 330, 180, .25, .15, "triangle"); crowd(c, .16, .8, 500, .1); }
+      if (k === "swish") { net(c); crowd(c, .32 + Math.min(.35, streak * .08), 1.6, 900, .25); crowd(c, .1, .3, 4000, .04); tone(c, 880, 1320, .2, .05, "sine"); }
+      else if (k === "rim") { ring(c, 400 + Math.random() * 90, .13, .6); crowd(c, .1, .45, 600, .05); }
+      else if (k === "board") { tone(c, 190, 95, .24, .24, "triangle"); crowd(c, .12, .18, 1200, .02); }
       else if (k === "miss") { crowd(c, .18, 1.1, 350, .15); tone(c, 300, 140, .6, .05, "sine"); }
-      else if (k === "bounce") tone(c, 140, 70, .14, .2, "sine");
+      else if (k === "bounce") tone(c, 120 + 70 * p, 55, .16, Math.min(.32, .09 + .15 * p), "sine");
       else if (k === "shoot") crowd(c, .06, .3, 2500, .06);
       else if (k === "combo") { tone(c, 660, 990, .18, .08, "triangle"); setTimeout(() => tone(c, 990, 1480, .22, .08, "triangle"), 120); }
       else if (k === "rocket") { crowd(c, .22, .9, 3000, .08); tone(c, 200, 1500, .6, .06, "triangle"); }
       else if (k === "ignite") { crowd(c, .24, 1.3, 1800, .25); tone(c, 260, 900, .7, .05, "triangle"); }
+      else if (k === "tick") tone(c, 1300, 1150, .05, .05, "square");
+      else if (k === "award") { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(c, f, f * 1.01, .38, .09, "triangle"), i * 90)); setTimeout(() => crowd(c, .22, 1.3, 1200, .2), 260); }
     };
-
     const say = (t, k) => {
       msgEl.textContent = t; msgEl.dataset.kind = k || "";
       msgEl.classList.remove("in"); void msgEl.offsetWidth; msgEl.classList.add("in");
@@ -1944,25 +2111,25 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
     function reset() {
       timers.forEach(clearTimeout); timers = [];
-      shots = 3; score = 0; results.length = 0; applyRule(); grit = 0; hotShot = false; combo = 0; pts = 0; popups.length = 0; arcOn = arcNextRound; arcNextRound = false; if (!arcOn) lastArc = []; prevState = ""; state = "aim"; bonusUnlocked = false; bonusShotActive = false; starVisible = false; launch = null; hideOverlay(); sparks.length = 0;
+      shots = 3; score = 0; results.length = 0; dSwish = 0; dCombo = 0; dailyStarted = false; applyRule(); grit = 0; hotShot = false; combo = 0; pts = 0; popups.length = 0; arcOn = arcNextRound; arcNextRound = false; if (!arcOn) lastArc = []; prevState = ""; state = "aim"; bonusUnlocked = false; bonusShotActive = false; starVisible = false; launch = null; hideOverlay(); sparks.length = 0;
       won = false; pendingClose = false; zone.classList.remove("won"); stopWin();
       ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 };
       tStart = performance.now(); again.hidden = true; hud();
-      say(T("start") + (dailyOn ? " · " + T("daily") + ": " + ruleName() : "") + (arcOn ? (lang === "ne" ? " · दोस्रो मौका: गाइड आर्क खुला" : " · 2ND CHANCE: guide arc on") : ""));
+      say(T("start") + (dailyOn ? " · " + T("daily") + ": " + ruleName() + (lang === "ne" ? " (दिनमा एक पटक)" : " (ONE ATTEMPT)") : "") + (arcOn ? (lang === "ne" ? " · दोस्रो मौका: गाइड आर्क खुला" : " · 2ND CHANCE: guide arc on") : ""));
     }
 
     function shoot() {
       if (!open || state !== "aim") return;
-      lastLeft = makes >= 3 ? clockMs() - aimMs : 99999; curArc = []; arcN = 0;
+      lastLeft = makes >= 3 ? clockMs() - aimMs : 99999; curArc = []; arcN = 0; rimHit = false; boardHit = false; trail.length = 0; physAcc = 0; if (dailyOn) dailyStarted = true;
       const m = meter();
       kind = m < LOW ? "low" : m > HIGH ? "high" : "mid";
       const f = kind === "low" ? .42 : kind === "high" ? 1.9 : .9 + .2 * m;
       const v = VP * f;
       ball.vx = v * Math.cos(ANG); ball.vy = -v * Math.sin(ANG);
-      sfx(kind === "high" ? "rocket" : "shoot"); state = "flight"; crossed = false; scored = false; bounces = 0; frames = 0; hopAt = 0;
+      ball.w = kind === "low" ? -.04 : -.13; sfx(kind === "high" ? "rocket" : "shoot"); state = "flight"; crossed = false; scored = false; bounces = 0; frames = 0; hopAt = 0;
       miss = kind === "low" ? "low" : kind === "high" ? "gone" : "air";
       say("");
-      if (kind === "high") startLaunch();
+      if (kind === "high") { startLaunch(); unlock("moon"); }
     }
 
     function finish() {
@@ -1974,7 +2141,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       attempts++;
       if (bonusShotActive) { // the 4th, fiery shot
         results.push(scored);
-        if (scored) { score++; makes++; streak++; pts += 5 * Math.max(1, combo); popup("FIERY +" + 5 * Math.max(1, combo), "#ff4d16"); burst(RIMX, RIMY + 40, 40); pop("#cScore"); say(T("fireMake"), "good"); }
+        if (scored) { score++; makes++; streak++; pts += 5 * Math.max(1, combo); popup("FIERY +" + 5 * Math.max(1, combo), "#ff4d16"); burst(RIMX, RIMY + 40, 40); unlock("fire"); pop("#cScore"); say(T("fireMake"), "good"); }
         else { streak = 0; sfx("miss"); say(T(miss), "bad"); }
         shots = 0; hud();
         timers.push(setTimeout(next, 1300));
@@ -1984,11 +2151,13 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         score++; makes++; streak++; missRun = 0;
         if (makes === 3) popups.push({ t: lang === "ne" ? "⏱ शट घडी सुरु" : "⏱ SHOT CLOCK ON", c: "#e11d2e", x: W / 2, y: 190, life: 1.8 });
         if (shotType === "swish") { combo = Math.min(4, combo + 1); swishRun++; if (swishRun >= 5) { unlock("swish5"); swishRun = 0; } } else { combo = 0; swishRun = 0; }
-        const gain = shotType === "swish" ? 3 * combo : 2; pts += gain;
+        const gain = shotType === "swish" ? 3 * combo : 2; pts += gain; if (shotType === "swish") dSwish++; dCombo = Math.max(dCombo, combo);
         popup((shotType === "swish" ? "SWISH" : "RATTLE") + " +" + gain + (combo >= 2 ? "  ×" + combo : ""), combo >= 2 ? "#ff4d16" : "#111");
         if (combo >= 2) sfx("combo");
         if (combo === 3) popups.push({ t: "🔥 ON FIRE!", c: "#ff4d16", x: W / 2, y: 110, life: 1.7 });
         if (lastLeft < 1000) unlock("clutch");
+        if (rimHit && shotType === "rattle") unlock("iron");
+        if (boardHit) unlock("bank");
         if (navigator.vibrate) navigator.vibrate(25);
       } else { streak = 0; combo = 0; swishRun = 0; missRun++; }
       results.push(scored);
@@ -1996,7 +2165,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       const gg = scored ? 1 : (miss === "rim" ? 2 : 1); grit += gg; gritTotal += gg; // every attempt counts; near-misses count double
       try { localStorage.setItem("shotGrit", String(gritTotal)); } catch (e) {}
       if (Math.floor(gritTotal / 20) > Math.floor((gritTotal - gg) / 20)) unlock("grit20");
-      if (grit >= 4 && shots > 0 && !(rule() && rule().noGrit)) { grit -= 4; hotShot = true; HALF = HALF0 + 14; sfx("ignite"); }
+      if (grit >= 4 && shots > 0 && !(rule() && rule().noGrit)) { grit -= 4; hotShot = true; HALF = HALF0 + 14; sfx("ignite"); unlock("hothand"); }
       hud();
       if (scored) pop("#cScore");
       if (shots === 0 && score === 3) { // perfect round: unlock the fiery ball
@@ -2033,27 +2202,35 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         let bp = 0; try { bp = +localStorage.getItem("bestPts_" + level) || 0; } catch (e) {}
         const newPts = pts > bp; if (newPts) { try { localStorage.setItem("bestPts_" + level, String(pts)); } catch (e) {} }
         if (score >= 3) unlock("first3"); if (score === 4) unlock("mvp"); if (level === "legend" && score >= 3) unlock("legend3"); if (dailyOn) unlock("daily");
-        const dailyTxt = saveDaily();
+        const dailyNow = dailyOn, dailyTxt = saveDaily();
         let chanceTxt = ""; if (missRun >= 3) { arcNextRound = true; missRun = 0; chanceTxt = lang === "ne" ? " · अर्को राउन्डमा गाइड आर्क" : " · guide arc unlocked for next round"; }
         if (isBest) { best = score; try { localStorage.setItem(bestKey(), String(best)); } catch (e) {} }
         hud();
         if (isBest) pop("#cBest");
-        if (bonusUnlocked && score === 4) { startMvp(); return; }
-        say(T("final", score) + " · " + pts + (lang === "ne" ? " अंक" : " PTS") + (newPts && pts > 0 ? (lang === "ne" ? " (नयाँ उत्कृष्ट!)" : " (best points!)") : "") + dailyTxt + chanceTxt + (isBest ? " " + T("newbest") : ""));
-        again.hidden = false;
+        if (bonusUnlocked && score === 4 && level !== "legend" && !dailyNow) { startMvp(); return; } // Legend never shows the MVP screen
+        say(T("final", score) + " · " + pts + (lang === "ne" ? " अंक" : " PTS") + (newPts && pts > 0 ? (lang === "ne" ? " (नयाँ उत्कृष्ट!)" : " (best points!)") : "") + dailyTxt + chanceTxt + (isBest ? " " + T("newbest") : "") + (level === "legend" ? (lang === "ne" ? "  ·  अर्को राउन्ड सुरु हुँदैछ…" : "  ·  NEXT ROUND STARTING…") : ""));
+        if (dailyNow) { again.hidden = true; openCard(); } else if (level === "legend") { again.hidden = true; timers.push(setTimeout(() => { if (open && state === "done") reset(); }, 2600)); } else again.hidden = false; // Legend: endless shooting
       }
     }
 
-    const burst = (x, y, n) => { for (let i = 0; i < n; i++) sparks.push({ x: x + (Math.random() - .5) * 18, y: y + (Math.random() - .5) * 18, vx: (Math.random() - .5) * 2.4, vy: -Math.random() * 2.6 - .4, life: 1, s: 4 + Math.random() * 9 }); };
+    const burst = (x, y, n, c) => { for (let i = 0; i < n; i++) sparks.push({ x: x + (Math.random() - .5) * 18, y: y + (Math.random() - .5) * 18, vx: (Math.random() - .5) * 2.4, vy: -Math.random() * 2.6 - .4, life: 1, s: 4 + Math.random() * 9, c, g: c ? .07 : 0 }); };
 
     function paintMvp(n) {
       if (n != null) lastCount = n;
       $("#mvpSub").textContent = T("mvpSub"); $("#mvpCount").textContent = T("mvpCount", lastCount);
     }
     // 4/4: the whole game area becomes MVP, crowd cheers, then the game reloads after 10 s
+    const confetti = () => { // paper confetti falls over the MVP screen
+      if (calm) return;
+      const box = document.createElement("div"); box.className = "sp-confbox"; mvpEl.appendChild(box);
+      box.style.setProperty("--h", (box.offsetHeight + 30) + "px");
+      const cols = ["#ffd400", "#ff4d16", "#d7ff00", "#8e70ff", "#111"];
+      for (let i = 0; i < 56; i++) { const c = document.createElement("i"); c.className = "sp-conf"; c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % 5]};--x:${(Math.random() - .5) * 160}px;--r:${360 + Math.random() * 720}deg;--d:${2.6 + Math.random() * 2.2}s;--w:${Math.random() * 2.4}s`; box.appendChild(c); }
+      setTimeout(() => box.remove(), 8500);
+    };
     function startMvp() {
       won = true; zone.classList.add("won"); again.hidden = true; paintMvp(10);
-      const bar = $("#mvpBar"); bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+      const bar = $("#mvpBar"); bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run"); confetti();
       winSound();
       let n = 10;
       const tick = () => {
@@ -2067,40 +2244,65 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
     function step(dt) {
       const entering = state === "aim" && prevState !== "aim"; prevState = state;
-      if (entering) { newWind(); aimMs = 0; }
+      if (entering) { newWind(); aimMs = 0; trail.length = 0; }
       hoopDy = hoopMoves() ? Math.sin(performance.now() / 900) * 34 : 0; RIMY = RIMY0 + hoopDy;
       if (state !== "aim" && clockShown) setClock(0, false);
       mark.style.left = (meter() * 100) + "%";
-      for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= .035 * dt; if (p.life <= 0) sparks.splice(i, 1); }
+      sqz *= Math.pow(.8, dt); shake *= Math.pow(.86, dt); rimShake *= Math.pow(.92, dt); netAmp *= Math.pow(.95, dt);
+      for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.vy += (p.g || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= .035 * dt; if (p.life <= 0) sparks.splice(i, 1); }
       for (let i = popups.length - 1; i >= 0; i--) { const q = popups[i]; q.y -= 1.1 * dt; q.life -= .012 * dt; if (q.life <= 0) popups.splice(i, 1); }
       if (state === "aim") {
         ball.y = Y0 + Math.sin(performance.now() / 260) * 3; if (bonusShotActive && Math.random() < .6) burst(ball.x, ball.y + 6, 1);
         if (makes >= 3) { // the clock only switches on after 3 baskets
           aimMs += dt * 16.667; const ms = clockMs(), left = ms - aimMs;
           setClock(Math.max(0, left / ms), left < 1500);
+          if (left < 1500 && left > 0 && performance.now() - lastTick > 320) { lastTick = performance.now(); sfx("tick"); }
           if (left <= 0) { popup(lang === "ne" ? "घडी!" : "CLOCK!", "#e11d2e"); shoot(); }
         } else setClock(null);
         return;
       }
       if (state === "launch") { stepLaunch(dt / 60); return; }
       if (state !== "flight") return;
-      const py = ball.y, px = ball.x;
-      ball.vy += G * dt; if (kind === "mid") ball.vx += wind * dt; ball.x += ball.vx * dt; ball.y += ball.vy * dt;
-      ball.rot += ball.vx * .03 * dt; frames += dt;
+      physAcc += dt; const n = Math.min(6, Math.floor(physAcc / HFIX)), h = HFIX; physAcc -= n * HFIX;
+      /* sub-stepped physics: air drag, spin, iron-rim + backboard bounces, floor squash */
+      for (let sub = 0; sub < n; sub++) {
+        const py = ball.y, px = ball.x;
+        ball.vy += G * h; if (kind === "mid") ball.vx += wind * h;
+        const drag = 1 - .0009 * h; ball.vx *= drag; ball.vy *= drag;
+        ball.x += ball.vx * h; ball.y += ball.vy * h; ball.rot += (ball.w || 0) * h; frames += h;
+        if (kind === "mid") for (const rx of [RIMX - HALF - 8, RIMX + HALF + 8]) { // the two iron ends of the rim
+          const ddx = ball.x - rx, ddy = ball.y - RIMY, d = Math.hypot(ddx, ddy), rr = R * .5 + 3;
+          if (d < rr && d > .001) {
+            const nx = ddx / d, ny = ddy / d, vn = ball.vx * nx + ball.vy * ny;
+            ball.x = rx + nx * rr; ball.y = RIMY + ny * rr;
+            if (vn < 0) {
+              ball.vx -= REST * vn * nx; ball.vy -= REST * vn * ny; ball.w = -(ball.w || 0) * .6 + nx * .09;
+              if (!rimHit || Math.abs(vn) > 2.5) sfx("rim");
+              rimHit = true; rimShake = Math.min(1, Math.abs(vn) / 9); shake = Math.max(shake, Math.min(4, Math.abs(vn) * .45)); burst(rx, RIMY, 4);
+            }
+          }
+        }
+        if (!crossed && ball.vy > 0 && py < RIMY && ball.y >= RIMY) {
+          crossed = true;
+          const cx = px + (ball.x - px) * ((RIMY - py) / (ball.y - py));
+          const off = cx - RIMX;
+          if (kind === "mid" && Math.abs(off) <= HALF) { scored = true; shotType = Math.abs(off) <= HALF * .45 && !rimHit ? "swish" : "rattle"; ball.vx *= .25; netAmp = 1; if (shotType === "rattle") sfx("rim"); sfx("swish"); burst(RIMX, RIMY + 30, shotType === "swish" ? 18 : 6); }
+          else if (kind === "mid") { miss = Math.abs(off) < HALF + 22 ? "rim" : off < 0 ? "short" : "long"; if (miss === "rim" && !rimHit) sfx("rim"); }
+        }
+        if (scored && ball.y > RIMY && ball.y < RIMY + 70) { ball.vx *= .96; ball.vy *= .985; } // the net slows the ball
+        if (kind !== "high" && ball.x + R >= 788 && ball.y > 95 + hoopDy - R * .3 && ball.y < 235 + hoopDy + R * .3 && ball.vx > 0) { // backboard
+          ball.x = 788 - R; ball.vx *= -.6; ball.w = -(ball.w || 0) * .5 - .05; boardHit = true; sfx("board"); shake = Math.max(shake, 3);
+        }
+        if (ball.y + R >= FLOOR && ball.vy > 0) {
+          const imp = ball.vy;
+          ball.y = FLOOR - R; ball.vy *= -.58; ball.vx *= .88; ball.w = ball.vx / R; bounces++; sqz = Math.min(.3, imp / 40); sfx("bounce", Math.min(1.5, imp / 10));
+          if (imp > 6 && !calm) burst(ball.x, FLOOR - 2, 3, "#bdb5a5");
+          if (kind === "low" && bounces === 1) { hopAt = frames; ball.vy = -4.2; ball.vx *= .5; } // exactly one hop
+        }
+      }
       if ((arcN++ & 1) === 0 && kind !== "high") curArc.push({ x: ball.x, y: ball.y });
       if (kind === "high" || bonusShotActive) burst(ball.x, ball.y, 1);
-      if (!crossed && ball.vy > 0 && py < RIMY && ball.y >= RIMY) {
-        crossed = true;
-        const cx = px + (ball.x - px) * ((RIMY - py) / (ball.y - py));
-        const off = cx - RIMX;
-        if (kind === "mid" && Math.abs(off) <= HALF) { scored = true; shotType = Math.abs(off) <= HALF * .45 ? "swish" : "rattle"; ball.vx *= .25; if (shotType === "rattle") sfx("rim"); sfx("swish"); burst(RIMX, RIMY + 30, shotType === "swish" ? 18 : 6); }
-        else if (kind === "mid") { miss = Math.abs(off) < HALF + 22 ? "rim" : off < 0 ? "short" : "long"; if (miss === "rim") sfx("rim"); }
-      }
-      if (kind !== "high" && ball.x + R >= 788 && ball.y > 95 + hoopDy && ball.y < 235 + hoopDy && ball.vx > 0) { ball.x = 788 - R; ball.vx *= -.45; }
-      if (ball.y + R >= FLOOR) {
-        ball.y = FLOOR - R; ball.vy *= -.55; ball.vx *= .85; bounces++; sfx("bounce");
-        if (kind === "low" && bounces === 1) { hopAt = frames; ball.vy = -4.2; ball.vx *= .5; } // exactly one hop
-      }
+      if (!calm) { trail.push({ x: ball.x, y: ball.y }); if (trail.length > 9) trail.shift(); }
       const gone = ball.x > W + 40 || ball.y < -320;
       if (gone && kind === "high") miss = "gone";
       if (gone || bounces >= 2 || frames > 260 || (kind === "low" && hopAt && frames - hopAt > 34)) finish();
@@ -2108,7 +2310,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
     function drawBall(x, y, rot, fire, sc = 1, g = ctx, r = R) {
       const k = r / R;
-      g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc);
+      g.save(); g.translate(x, y); if (g === ctx && sqz > .01 && !calm) g.scale(1 + sqz * .55, 1 - sqz); g.rotate(rot); g.scale(sc, sc);
       if (fire) { g.shadowColor = "#ff4d16"; g.shadowBlur = 34 * k; }
       g.fillStyle = fire ? "#ff7a1a" : "#111"; g.strokeStyle = fire ? "#111" : "#F47B20"; g.lineWidth = 3 * k;
       g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
@@ -2179,6 +2381,9 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     }
 
     function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.save();
+      if (shake > .05 && !calm) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
+      const tNow = performance.now(), rimOff = calm ? 0 : Math.sin(tNow / 28) * rimShake * 3.5, sway = calm ? 0 : Math.sin(tNow / 55) * netAmp * 7, stretch = netAmp * 12;
       ctx.clearRect(0, 0, W, H);
       ctx.strokeStyle = "#111"; ctx.fillStyle = "#111"; ctx.lineCap = "round";
       ctx.lineWidth = 5;
@@ -2189,7 +2394,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       ctx.beginPath(); ctx.moveTo(792, 235 + hoopDy); ctx.lineTo(792, FLOOR); ctx.stroke();
       ctx.lineWidth = 8;
       ctx.beginPath(); ctx.moveTo(792, 95 + hoopDy); ctx.lineTo(792, 235 + hoopDy);
-      ctx.moveTo(RIMX - HALF - 8, RIMY); ctx.lineTo(RIMX + HALF + 8, RIMY); ctx.stroke();
+      ctx.moveTo(RIMX - HALF - 8, RIMY + rimOff); ctx.lineTo(RIMX + HALF + 8, RIMY + rimOff); ctx.stroke();
 
       const fire = bonusShotActive;
       if (!fire && state !== "launch") {
@@ -2198,7 +2403,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       }
       sparks.forEach(p => {
         ctx.globalAlpha = Math.max(0, p.life);
-        ctx.fillStyle = p.life > .6 ? "#ffd400" : p.life > .3 ? "#ff7a1a" : "#e0300a";
+        ctx.fillStyle = p.c || (p.life > .6 ? "#ffd400" : p.life > .3 ? "#ff7a1a" : "#e0300a");
         ctx.beginPath(); ctx.arc(p.x, p.y, p.s * p.life, 0, 7); ctx.fill();
       });
       ctx.globalAlpha = 1;
@@ -2215,19 +2420,21 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       }
       if (state !== "launch") {
         const ap = Math.min(1, (performance.now() - appearAt) / 380), e = ap < 1 ? 1 + 2.70158 * (ap - 1) ** 3 + 1.70158 * (ap - 1) ** 2 : 1;
+        if (!calm && trail.length && state === "flight") { trail.forEach((q, i) => { ctx.globalAlpha = (i + 1) / trail.length * .2; ctx.fillStyle = fire || kind === "high" ? "#ff7a1a" : "#111"; ctx.beginPath(); ctx.arc(q.x, q.y, R * (.4 + .5 * (i + 1) / trail.length), 0, 7); ctx.fill(); }); ctx.globalAlpha = 1; }
         drawBall(ball.x, ball.y, ball.rot, fire || (kind === "high" && state === "flight"), e);
       }
 
       ctx.strokeStyle = "rgba(17,17,17,.75)"; ctx.lineWidth = 2; ctx.beginPath();
       for (let i = 0; i <= 4; i++) {
         const a = RIMX - HALF - 4 + i * (HALF * 2 + 8) / 4, b = RIMX - HALF + 8 + i * (HALF * 2 - 16) / 4;
-        ctx.moveTo(a, RIMY + 4); ctx.lineTo(b, RIMY + 62);
+        ctx.moveTo(a, RIMY + 4 + rimOff); ctx.lineTo(b + sway, RIMY + 62 + stretch);
       }
       for (let j = 1; j <= 3; j++) {
-        const yy = RIMY + j * 18, inset = j * 5;
+        const yy = RIMY + j * 18 + rimOff + stretch * j / 3, inset = j * 5;
         ctx.moveTo(RIMX - HALF - 4 + inset, yy); ctx.lineTo(RIMX + HALF + 4 - inset, yy);
       }
       ctx.stroke();
+      ctx.restore();
       drawOverlay();
     }
 
@@ -2245,6 +2452,9 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     }
     function closeGame(force) {
       if (!open) return;
+      if (!force && dailyOn && dailyStarted) return; // a started daily keeps the game open
+      if (force && dailyOn && dailyStarted) finalizeDaily(true);
+      hideCard();
       if (won && !force) { pendingClose = true; return; } // let the MVP screen finish its 10 s
       open = false; won = false; pendingClose = false; zone.classList.remove("playing", "won");
       cancelAnimationFrame(raf); timers.forEach(clearTimeout); stopWin(); launch = null; hideOverlay();
@@ -2266,19 +2476,50 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (e.key === "Escape") closeGame(true);
       else if (e.code === "Space" && !e.target.closest("button") && badgePanel.hidden) { e.preventDefault(); shoot(); }
     });
+    /* Daily scorecard */
+    const card = document.createElement("div");
+    card.className = "court-card"; card.hidden = true; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Daily scorecard");
+    court.appendChild(card);
+    card.addEventListener("pointerdown", e => e.stopPropagation());
+    let cardTimer = 0;
+    const cdText = () => { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), t = Math.max(0, Math.floor((m - n) / 1000)); return pad2(Math.floor(t / 3600)) + ":" + pad2(Math.floor(t % 3600 / 60)) + ":" + pad2(t % 60); };
+    function hideCard() { card.hidden = true; clearInterval(cardTimer); }
+    function openCard() {
+      const r = doneToday(); if (!r) return;
+      const ne = lang === "ne", L = ne ? "ne" : "en", m = metaGet(), tx = (a, b) => ne ? b : a;
+      const names = r.ids.map(id => MODS.find(x => x.id === id)[L]), stars = "★".repeat(r.stars) + "☆".repeat(3 - r.stars);
+      const dt = new Date(r.d + "T00:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }).toUpperCase();
+      const st = [[tx("SCORE", "स्कोर"), r.score + "/" + r.res.length], [tx("POINTS", "अंक"), r.pts], [tx("ACCURACY", "शुद्धता"), r.acc + "%"], [tx("SWISHES", "स्विस"), r.swish], [tx("BEST COMBO", "कम्बो"), "×" + Math.max(1, r.combo)]];
+      card.innerHTML = `<button type="button" class="dc-x" aria-label="${tx("Close", "बन्द")}">×</button>
+        <div class="dc-top"><span>${tx("DAILY", "दैनिक")} #${r.n}/100</span><span>${dt}</span></div>
+        <h3 class="dc-name">${names.join(" + ")}</h3><div class="dc-stars" aria-label="${r.stars}/3">${stars}</div>
+        <div class="dc-main"><div class="dc-grade g-${r.grade}"><b>${r.grade}</b><small>${tx("GRADE", "ग्रेड")}</small></div>
+          <dl class="dc-stats">${st.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div>
+        <div class="dc-shots">${r.res.map(b => `<i class="${b ? "ok" : "no"}">${b ? "●" : "○"}</i>`).join("")}${r.partial ? `<em>${tx("ENDED EARLY", "बीचमै रोकियो")}</em>` : ""}</div>
+        <div class="dc-foot"><span>🔥 ${tx("STREAK", "लगातार")} ${m.streak} · ${tx("BEST", "उत्कृष्ट")} ${m.best}</span><span>${tx("NEXT IN", "अर्को")} <b class="dc-cd">${cdText()}</b></span><button type="button" class="dc-share">${tx("SHARE", "सेयर")}</button></div>`;
+      card.hidden = false; clearInterval(cardTimer);
+      const cd = card.querySelector(".dc-cd"); cardTimer = setInterval(() => { cd.textContent = cdText(); }, 1000);
+      card.querySelector(".dc-x").addEventListener("click", e => { e.stopPropagation(); hideCard(); });
+      card.querySelector(".dc-share").addEventListener("click", async e => {
+        e.stopPropagation();
+        const txt = `🏀 3PT Daily #${r.n} · ${names.join(" + ")} ${stars}\n${r.score}/${r.res.length} · ${r.pts} pts · ${tx("Grade", "ग्रेड")} ${r.grade} · 🔥${m.streak}\n${tx("Can you beat it?", "के तपाईंले जित्न सक्नुहुन्छ?")} ${location.href.split("#")[0]}`;
+        try { await navigator.clipboard.writeText(txt); } catch (x) { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (y) {} t.remove(); }
+        e.target.textContent = tx("COPIED ✓", "कपी भयो ✓"); setTimeout(() => { e.target.textContent = tx("SHARE", "सेयर"); }, 1600);
+      });
+    }
     const lvBtns = $$(".court-levels button", court), zoneEl = $(".court-zone", court), sndBtn = $("#cSnd", court);
     const dailyBtn = $("#cDaily", court), badgeBtn = $("#cBadgeBtn", court), shareBtn = $("#cShare", court), badgePanel = $("#cBadges", court);
     const paintOpts = () => {
       lvBtns.forEach(b => { b.setAttribute("aria-pressed", b.dataset.level === level); b.textContent = T(b.dataset.level); });
       zoneEl.style.visibility = level === "legend" ? "hidden" : "visible";
       sndBtn.textContent = T(muted ? "sndOff" : "sndOn"); sndBtn.setAttribute("aria-pressed", !muted);
-      const dl = T("daily") + (dailyOn ? ": " + ruleName() : "");
-      dailyBtn.textContent = "📅" + (dailyOn ? " ✓" : ""); dailyBtn.title = dl; dailyBtn.setAttribute("aria-label", dl); dailyBtn.setAttribute("aria-pressed", dailyOn);
+      const dn = !!doneToday(), dl = T("daily") + (dn ? (lang === "ne" ? " ✓ आजको पूरा" : " ✓ DONE TODAY") : dailyOn ? ": " + ruleName() : ""); court.classList.toggle("daily-on", dailyOn);
+      dailyBtn.textContent = dn ? "✅" : "📅" + (dailyOn ? " ●" : ""); dailyBtn.title = dl; dailyBtn.setAttribute("aria-label", dl); dailyBtn.setAttribute("aria-pressed", dailyOn);
       badgeBtn.textContent = "🏆 " + Object.keys(badges).length + "/" + Object.keys(BADGES).length; badgeBtn.title = badgeBtn.ariaLabel = T("badges");
       shareBtn.textContent = "↗"; shareBtn.title = T("share"); shareBtn.setAttribute("aria-label", T("share")); paintBadges();
     };
     lvBtns.forEach(b => b.addEventListener("click", e => {
-      e.stopPropagation(); level = b.dataset.level;
+      e.stopPropagation(); if (dailyOn) return; level = b.dataset.level;
       try { localStorage.setItem("shotLevel", level); } catch (x) {}
       loadBest(); reset(); paintOpts();
     }));
@@ -2288,9 +2529,18 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       paintOpts(); if (!muted) sfx("bounce");
     });
     badgePanel.addEventListener("pointerdown", e => e.stopPropagation());
-    dailyBtn.addEventListener("click", e => { e.stopPropagation(); dailyOn = !dailyOn; try { localStorage.setItem("shotDaily", dailyOn ? "1" : "0"); } catch (x) {} reset(); paintOpts(); });
+    dailyBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      if (doneToday()) { openCard(); return; }                           // already played today: show the scorecard
+      if (dailyOn && dailyStarted) { finalizeDaily(true); openCard(); paintOpts(); return; } // leaving a started daily uses the attempt
+      dailyOn = !dailyOn;
+      if (!dailyOn && prevLevel) { level = prevLevel; prevLevel = null; loadBest(); }
+      try { localStorage.setItem("shotDaily", dailyOn ? "1" : "0"); } catch (x) {}
+      reset(); paintOpts();
+    });
     badgeBtn.addEventListener("click", e => { e.stopPropagation(); badgePanel.hidden = !badgePanel.hidden; paintBadges(); });
     $("#cBadgeX", court).addEventListener("click", e => { e.stopPropagation(); badgePanel.hidden = true; });
+    badgePanel.addEventListener("pointerdown", e => e.stopPropagation()); // tapping the cabinet must not shoot
     shareBtn.addEventListener("click", async e => {
       e.stopPropagation();
       const den = bonusUnlocked ? 4 : 3, lv = T(level), url = location.href.split("#")[0];
@@ -2812,6 +3062,24 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
     mark(top > 0 ? best : null);
   }, { threshold: [0, .1, .25, .5, .75, 1], rootMargin: "-30% 0px -30% 0px" });
   ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+<script id="sp-analytics">
+(() => {
+  /* Cookie-free visitor stats with GoatCounter (free). 1) Sign up at goatcounter.com 2) put your site code here, e.g. "safal" */
+  const GOATCOUNTER_CODE = "";
+  if (!GOATCOUNTER_CODE || navigator.doNotTrack === "1") return;
+  if (location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname)) return;
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count";
+  document.head.appendChild(s);
+  /* count clicks on contact buttons and experience cards as events */
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".contact-link, .experience-card"); if (!a || !window.goatcounter || !goatcounter.count) return;
+    const name = (a.querySelector(".contact-label, h3") || a).textContent.trim().toLowerCase().replace(/\s+/g, "-").slice(0, 40);
+    goatcounter.count({ path: "click-" + name, title: "Click: " + name, event: true });
+  });
 })();
 </script>
 </body>
