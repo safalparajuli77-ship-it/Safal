@@ -85,8 +85,7 @@ h1,h2,h3{font-weight:900}
 .letter:hover{transform:translateY(-18px) rotate(-5deg) scale(1.05)}
 .photo-wrap{flex:0 0 min(290px,22vw);margin:0 1vw 0 0;position:relative;perspective:1200px}
 .photo{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--ink);border:1px solid var(--ink);box-shadow:18px 18px 0 var(--lime);transition:transform .15s ease}
-.photo::after{content:"SP";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(80px,9vw,150px);font-weight:900;letter-spacing:-.08em;color:var(--lime)}
-.photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.05);transition:transform .6s var(--ease);filter:contrast(1.08) saturate(.9)}
+.photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transform:scale(1.05);transition:transform .6s var(--ease);filter:contrast(1.08) saturate(.9)}
 .photo:hover img{transform:scale(1.12)}
 .photo-meta{position:absolute;right:-34px;bottom:0;writing-mode:vertical-rl;font:9px var(--mono);letter-spacing:.1em}
 .hero-info{position:absolute;left:6vw;right:6vw;bottom:6vh;display:flex;justify-content:space-between;gap:20px;padding-top:18px;border-top:1px solid var(--ink);font:10px/1.8 var(--mono);letter-spacing:.08em;z-index:10}
@@ -808,6 +807,18 @@ html[lang="ne"] .timeline-item:hover .timeline-title{letter-spacing:0}
 .court-badges button{position:absolute;top:8px;right:8px;z-index:5;width:28px;height:28px;border:1.5px solid rgba(238,234,226,.55);color:#eeeae2;font:700 14px var(--mono);transition:background .25s,color .25s}
 .court-badges button:hover,.court-badges button:focus-visible{background:var(--lime);color:#111;border-color:var(--lime)}
 </style>
+<style id="sp-dots-css">
+.sp-dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:950;display:flex;flex-direction:column;gap:16px;mix-blend-mode:difference;transition:opacity .3s}
+.sp-dots a{position:relative;display:block;width:10px;height:10px;border:1px solid #fff;border-radius:50%;transition:transform .3s,background .3s}
+.sp-dots a::before{content:"";position:absolute;inset:-9px}
+.sp-dots a.on{background:#fff;transform:scale(1.5)}
+.sp-dots a span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font:10px var(--mono);letter-spacing:.1em;color:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+.sp-dots a:hover span,.sp-dots a:focus-visible span{opacity:1}
+.menu-links a.sp-cur{transform:translateX(25px) skewX(-8deg)}
+body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
+@media(max-width:700px){.sp-dots{right:8px;gap:12px}.sp-dots a span{display:none}}
+@media print{.sp-dots{display:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#overview">Skip to content</a>
@@ -866,6 +877,7 @@ html[lang="ne"] .timeline-item:hover .timeline-title{letter-spacing:0}
   </div>
 </div>
 
+<nav class="sp-dots" id="spDots" aria-label="Page sections"><a href="#overview" data-id="overview" aria-label="Go to section 01"><span></span></a><a href="#interests" data-id="interests" aria-label="Go to section 02"><span></span></a><a href="#education" data-id="education" aria-label="Go to section 03"><span></span></a><a href="#skills" data-id="skills" aria-label="Go to section 04"><span></span></a><a href="#experiments" data-id="experiments" aria-label="Go to section 05"><span></span></a><a href="#contact" data-id="contact" aria-label="Go to section 06"><span></span></a></nav>
 <main>
 <section class="hero">
   <div class="hero-grid"></div>
@@ -878,7 +890,7 @@ html[lang="ne"] .timeline-item:hover .timeline-title{letter-spacing:0}
       <span class="name-row" aria-hidden="true"><span class="letter">P</span><span class="letter">A</span><span class="letter">R</span><span class="letter">A</span><span class="letter">J</span><span class="letter">U</span><span class="letter">L</span><span class="letter">I</span></span>
     </h1>
 
-    <!-- Keep safal.jpg.png beside index.html -->
+    <!-- ===== YOUR PHOTO: save your picture as safal.png beside index.html (or change src below). A background-less PNG works best ===== -->
     <div class="photo-wrap">
       <div class="photo" id="photo"><img src="safal.png" alt="Portrait of Safal Parajuli" width="620" height="775" fetchpriority="high" decoding="async" onerror="this.remove()"></div>
       <div class="photo-meta">SAFAL PARAJULI / 2026</div>
@@ -2492,9 +2504,7 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
   const nb = document.createElement("button");
   nb.type = "button"; nb.className = "ask-btn"; nb.id = "askBtn"; nb.setAttribute("aria-haspopup", "dialog"); nb.setAttribute("aria-expanded", "false");
   nb.innerHTML = "<i></i><span></span>";
-  const lang = $("#langBtn");
-  if (lang && lang.parentNode) lang.parentNode.insertBefore(nb, lang);
-  else { const nr = $(".nav-right") || $("nav"); (nr || document.body).appendChild(nb); }
+  /* ASK ME button removed from the nav (kept detached so the chat code still works) */
 
   const fab = document.createElement("button");
   fab.type = "button"; fab.className = "sa-fab"; fab.id = "saFab"; fab.setAttribute("aria-expanded", "false"); fab.innerHTML = ICON.chat + ICON.x;
@@ -2767,6 +2777,41 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
   const upd = () => { q = false; if (scrollY > innerHeight * 2) return; root.style.setProperty("--sp-s", Math.min(1.5, scrollY / Math.max(1, innerHeight)).toFixed(3)); };
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
+})();
+</script>
+<script id="sp-easy-js">
+(() => {
+  /* 1. Repeat visits in the same session skip the loading screen */
+  try {
+    const l = document.getElementById("loader");
+    if (sessionStorage.getItem("spSeen") && l) { l.style.display = "none"; l.classList.add("hide"); }
+    sessionStorage.setItem("spSeen", "1");
+  } catch (e) {}
+})();
+</script>
+<script id="sp-dots-js">
+(() => {
+  /* Side dots + menu highlight show which section you are in */
+  const ids = ["overview", "interests", "education", "skills", "experiments", "contact"];
+  const dots = [...document.querySelectorAll(".sp-dots a")];
+  const link = id => document.querySelector('.menu-links a[href="#' + id + '"]');
+  const labels = () => dots.forEach(d => { const l = link(d.dataset.id), sp = d.querySelector("span"); if (l && sp) sp.textContent = l.textContent.trim(); });
+  labels();
+  new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  const mark = cur => dots.forEach(d => {
+    const on = d.dataset.id === cur, l = link(d.dataset.id);
+    d.classList.toggle("on", on);
+    if (on) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+    if (l) l.classList.toggle("sp-cur", on);
+  });
+  const seen = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target.id, e.intersectionRatio));
+    let best = null, top = 0;
+    seen.forEach((v, k) => { if (v > top) { top = v; best = k; } });
+    mark(top > 0 ? best : null);
+  }, { threshold: [0, .1, .25, .5, .75, 1], rootMargin: "-30% 0px -30% 0px" });
+  ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 })();
 </script>
 </body>
