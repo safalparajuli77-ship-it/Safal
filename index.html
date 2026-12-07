@@ -886,6 +886,29 @@ html:not([data-theme="dark"]) .role{color:#b3270a}
 .court-card .dc-share{margin-left:auto;padding:8px 14px;background:var(--lime);color:#111;border:0;font:900 10px var(--mono);letter-spacing:.14em}
 @media (max-width:560px){.dc-main{flex-direction:column;align-items:flex-start}.dc-stats{width:100%}}
 </style>
+<style id="sp-field-css">
+/* 3D field: top-down court, basket in the north, turns to face the shooter before every shot */
+.fld{position:absolute;right:6px;top:50px;z-index:3;width:84px;height:92px;perspective:320px;pointer-events:none}
+.fld-stage{width:100%;height:100%;display:grid;place-items:center;transform-style:preserve-3d}
+.fld[data-view="north"]{--fa:0deg}.fld[data-view="east"]{--fa:90deg}
+.fld-svg{width:70px;height:77px;overflow:visible;transform:rotateX(52deg) rotateZ(var(--fa,0deg));filter:drop-shadow(0 5px 3px rgba(0,0,0,.35))}
+.fld.turn .fld-svg{animation:fldTurn .75s cubic-bezier(.2,.8,.2,1)}
+.fld.spin .fld-svg{animation:fldRoll .95s cubic-bezier(.3,.7,.3,1)}
+@keyframes fldTurn{from{transform:rotateX(52deg) rotateZ(calc(var(--fa,0deg) + 180deg))}to{transform:rotateX(52deg) rotateZ(var(--fa,0deg))}}
+@keyframes fldRoll{from{transform:rotateX(52deg) rotateZ(var(--fa,0deg))}to{transform:rotateX(52deg) rotateZ(calc(var(--fa,0deg) + 720deg))}}
+.court canvas.turn{animation:cvTurn .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes cvTurn{from{transform:rotate(-90deg) scale(.7);opacity:.3}to{transform:none;opacity:1}}
+.fld .fl{fill:rgba(255,255,255,.55);stroke:#111;stroke-width:4}
+.fld circle{stroke:#111;stroke-width:3;fill:rgba(17,17,17,.1);transition:fill .15s}
+.fld .hoop{fill:#111}
+.fld .lane{fill:none;stroke:#111;stroke-width:3}
+.fld .arrow{fill:none;stroke:#111;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fld .zt{font:900 20px Arial,Helvetica,sans-serif;text-anchor:middle;fill:#111}
+.fld[data-line="3"] .z3,.fld[data-line="2"] .z2,.fld[data-line="1"] .z1{fill:var(--lime)}
+.fld-tag{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font:900 10px var(--mono);letter-spacing:.14em;color:#111}
+.fld.mix .fld-tag{color:#0b6b2e}
+@media (max-width:560px){.fld{top:46px;width:70px;height:78px}.fld-svg{width:58px;height:64px}}
+</style>
 <style id="sp-dots-css">
 .sp-dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:950;display:flex;flex-direction:column;gap:16px;mix-blend-mode:difference;transition:opacity .3s}
 .sp-dots a{position:relative;display:block;width:10px;height:10px;border:1px solid #fff;border-radius:50%;transition:transform .3s,background .3s}
@@ -1795,9 +1818,9 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
     const cv = $("#cCanvas"), ctx = cv.getContext("2d");
     const clockBar = $("#cClockBar"), mark = $("#cMark"), msgEl = $("#cMsg"), again = $("#cAgain"), closeBtn = $(".court-close", court);
-    const W = 900, H = 450, FLOOR = 400, ANG = 52 * Math.PI / 180;
-    let R = 22, G = .35, REST = 1.55, VP = 0, physAcc = 0; const HFIX = .5; // fixed physics step (120 Hz): same shot on every screen
-    const X0 = 130, Y0 = 320, RIMX = 750, RIMY0 = 190; let RIMY = RIMY0, HALF0 = 30, hoopDy = 0; let HALF = HALF0;
+    const W = 900, H = 450, FLOOR = 400; let ANG = 52 * Math.PI / 180;
+    let R = 22, G = .35, REST = 1.55, VP = 0, physAcc = 0; const HFIX = .25; // fixed physics step (240 Hz): same sharp shot on every screen
+    let X0 = 130; const Y0 = 320, RIMX = 750, RIMY0 = 190; let RIMY = RIMY0, HALF0 = 30, hoopDy = 0; let HALF = HALF0;
     const LOW = .12, HIGH = .92; // meter edges: tap-low hop / power shot off-screen
     const dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = W * dpr; cv.height = H * dpr;
@@ -1805,7 +1828,66 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
     // speed that drops a shot dead-centre through the rim
     const dx = RIMX - X0, dy = Y0 - RIMY;
-    const calcVP = () => { VP = Math.sqrt(G * dx * dx / (2 * Math.cos(ANG) ** 2 * (dx * Math.tan(ANG) - dy))); }; calcVP(); // power that drops a shot dead-centre
+    /*PHYS-START*/
+    const MAGNUS = .012;
+    const integ = (b, h, wnd) => { // one physics step: gravity, wind, spin (Magnus) lift, air drag
+      const ax = (wnd || 0) - MAGNUS * b.w * b.vy, ay = G + MAGNUS * b.w * b.vx;
+      b.vx += ax * h; b.vy += ay * h;
+      const dr = 1 - .0009 * h; b.vx *= dr; b.vy *= dr; b.w *= 1 - .0004 * h;
+      b.x += b.vx * h; b.y += b.vy * h; b.rot += b.w * h;
+    };
+    const calcVP = () => { // find the exact launch power that drops a centre release through the middle of the rim
+      let lo = 6, hi = 34;
+      for (let it = 0; it < 30; it++) {
+        const v = (lo + hi) / 2, b = { x: X0, y: Y0, vx: v * Math.cos(ANG), vy: -v * Math.sin(ANG), w: -.13, rot: 0 };
+        let cx = -1e9;
+        for (let i = 0; i < 6000 && b.y < FLOOR + 60; i++) { const px = b.x, py = b.y; integ(b, HFIX, 0); if (b.vy > 0 && py < RIMY0 && b.y >= RIMY0) { cx = px + (b.x - px) * ((RIMY0 - py) / (b.y - py)); break; } }
+        if (cx < RIMX) lo = v; else hi = v;
+      }
+      VP = (lo + hi) / 2;
+    };
+    calcVP();
+    /*PHYS-END*/
+    /* Camera: behind the shooter (south), looking north at the basket. Physics stays the same; only the picture changes. */
+    const VD = 1200, VK = 405, VH = 60, VCX = W / 2;
+    const vsc = x => 1 / (1 + x / VD);                 // things further north look smaller
+    const vgy = x => VH + VK * vsc(x);                 // screen y of the floor at depth x
+    const vP = (x, y) => { const s = vsc(x); return { x: VCX, y: vgy(x) - (FLOOR - y) * s, s }; };
+    /* Shooting lines: normal rounds are all 3PT; about once every 10-15 rounds a MIXED round brings random 2PT and 1PT lines (closer = steeper arc, fewer points) */
+    const LINES = [{ n: 3, x: 130, a: 52, w: .34 }, { n: 2, x: 340, a: 60, w: .36 }, { n: 1, x: 540, a: 68, w: .3 }];
+    let viewMode = "east"; let lineN = 3, lastArcLine = 0, mixedRound = false, lineSeq = [3, 3, 3], rollT = 0, mixIn = 12;
+    try { const v = localStorage.getItem("shotMixIn"); mixIn = v === null ? 10 + Math.floor(Math.random() * 6) : Math.max(0, parseInt(v, 10) || 0); } catch (e) {}
+    const saveMix = () => { try { localStorage.setItem("shotMixIn", String(mixIn)); } catch (e) {} };
+    const buildSeq = () => { // three random lines for a mixed round, never the same twice in a row, at least one 2PT or 1PT
+      const r = dailyOn ? mulberry(dailyIdx() * 17 + 99) : Math.random; let q;
+      do {
+        q = [];
+        for (let i = 0; i < 3; i++) {
+          const pool = LINES.filter(x => !q.length || x.n !== q[q.length - 1]); let t = r() * pool.reduce((a, x) => a + x.w, 0), l = pool[pool.length - 1];
+          for (const x of pool) { if ((t -= x.w) < 0) { l = x; break; } }
+          q.push(l.n);
+        }
+      } while (!q.some(n => n < 3));
+      lineSeq = q;
+    };
+    const startRound = () => { // called when a new round begins
+      mixedRound = dailyOn ? dailyIdx() % 12 === 6 : mixIn <= 0; // the daily has a mixed day about every 12 days
+      if (mixedRound) buildSeq();
+    };
+    const endRound = () => { if (dailyOn) return; if (mixedRound) mixIn = 10 + Math.floor(Math.random() * 6); else mixIn = Math.max(0, mixIn - 1); saveMix(); };
+    const pickView = force => { // normal rounds stay west -> east; extreme rounds (mixed lines, 3-star daily) randomly turn the court south -> north
+      const r = dailyOn ? rule() : null, extreme = mixedRound || !!(r && r.stars === 3);
+      let v = "east";
+      if (extreme && !force) v = (dailyOn ? mulberry(dailyIdx() * 29 + shots)() : Math.random()) < .55 ? "north" : "east";
+      if (v !== viewMode) { viewMode = v; cv.classList.remove("turn"); void cv.offsetWidth; cv.classList.add("turn"); } // the court turns like a chess board
+    };
+    const pickLine = force => {
+      const n = force || !mixedRound ? 3 : lineSeq[Math.max(0, Math.min(2, 3 - shots))], l = LINES.find(x => x.n === n);
+      lineN = n; X0 = l.x; ANG = l.a * Math.PI / 180; calcVP(); pickView(force);
+      if (lastArcLine !== n) lastArc = [];
+      paintField(n, mixedRound && !force);
+      if (mixedRound && !force) popups.push({ t: n + (lang === "ne" ? " अंक लाइन" : " POINT LINE"), c: n === 3 ? "#111" : "#0b6b2e", x: viewMode === "north" ? 200 : l.x + 80, y: viewMode === "north" ? 215 : Y0 - 110, life: 1.1 });
+    };
 
     let open = false, raf = 0, last = 0, tStart = 0, timers = [];
     let state = "aim", shots = 3, score = 0, scored = false, crossed = false, bounces = 0, frames = 0, miss = "air", kind = "mid", hopAt = 0;
@@ -1945,6 +2027,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       el.className += " t" + t;
       el.innerHTML = `<i>${BICON[id]}</i><span><small>${lab}</small><b></b></span>`;
       el.querySelector("b").textContent = BADGES[id][ne ? "ne" : "en"] + (n > 1 ? " " + fmtN(n) : "");
+      if (!card.hidden) el.style.top = card.offsetHeight + 12 + "px";
       court.appendChild(el); setTimeout(() => el.remove(), 3500);
       sfx("award");
       if (!calm) ["#ffd400", "#ff4d16", "#d7ff00", "#8e70ff"].forEach(col => burst(W / 2, 110, 8, col));
@@ -1954,7 +2037,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       try { localStorage.setItem("shotBadges", JSON.stringify(badges)); } catch (e) {}
       if (n === 1) fresh.add(id);
       awardToast(id, n);
-      paintBadges();
+      paintBadges(); paintOpts();
     };
     const LEVELS = { easy: 2200, pro: 1600, legend: 1000 };
     let level = "pro";
@@ -2066,8 +2149,8 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (muted) return;
       const c = audio(); if (!c) return;
       if (k === "swish") { net(c); crowd(c, .32 + Math.min(.35, streak * .08), 1.6, 900, .25); crowd(c, .1, .3, 4000, .04); tone(c, 880, 1320, .2, .05, "sine"); }
-      else if (k === "rim") { ring(c, 400 + Math.random() * 90, .13, .6); crowd(c, .1, .45, 600, .05); }
-      else if (k === "board") { tone(c, 190, 95, .24, .24, "triangle"); crowd(c, .12, .18, 1200, .02); }
+      else if (k === "rim") { ring(c, 400 + Math.random() * 90 + 50 * (p - 1), Math.min(.2, .07 + .06 * p), .6); crowd(c, .1, .45, 600, .05); }
+      else if (k === "board") { tone(c, 190, 95, .24, Math.min(.34, .12 + .12 * p), "triangle"); crowd(c, .12, .18, 1200, .02); }
       else if (k === "miss") { crowd(c, .18, 1.1, 350, .15); tone(c, 300, 140, .6, .05, "sine"); }
       else if (k === "bounce") tone(c, 120 + 70 * p, 55, .16, Math.min(.32, .09 + .15 * p), "sine");
       else if (k === "shoot") crowd(c, .06, .3, 2500, .06);
@@ -2113,7 +2196,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       timers.forEach(clearTimeout); timers = [];
       shots = 3; score = 0; results.length = 0; dSwish = 0; dCombo = 0; dailyStarted = false; applyRule(); grit = 0; hotShot = false; combo = 0; pts = 0; popups.length = 0; arcOn = arcNextRound; arcNextRound = false; if (!arcOn) lastArc = []; prevState = ""; state = "aim"; bonusUnlocked = false; bonusShotActive = false; starVisible = false; launch = null; hideOverlay(); sparks.length = 0;
       won = false; pendingClose = false; zone.classList.remove("won"); stopWin();
-      ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 };
+      startRound(); pickLine(); ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 };
       tStart = performance.now(); again.hidden = true; hud();
       say(T("start") + (dailyOn ? " · " + T("daily") + ": " + ruleName() + (lang === "ne" ? " (दिनमा एक पटक)" : " (ONE ATTEMPT)") : "") + (arcOn ? (lang === "ne" ? " · दोस्रो मौका: गाइड आर्क खुला" : " · 2ND CHANCE: guide arc on") : ""));
     }
@@ -2135,7 +2218,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     function finish() {
       state = "result";
       if (hotShot) { hotShot = false; HALF = HALF0; }
-      lastArc = curArc;
+      lastArc = curArc; lastArcLine = lineN;
       if (kind === "high") { ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 }; appearAt = performance.now(); }
       if (miss === "air" && bounces > 0) miss = "short";
       attempts++;
@@ -2151,7 +2234,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         score++; makes++; streak++; missRun = 0;
         if (makes === 3) popups.push({ t: lang === "ne" ? "⏱ शट घडी सुरु" : "⏱ SHOT CLOCK ON", c: "#e11d2e", x: W / 2, y: 190, life: 1.8 });
         if (shotType === "swish") { combo = Math.min(4, combo + 1); swishRun++; if (swishRun >= 5) { unlock("swish5"); swishRun = 0; } } else { combo = 0; swishRun = 0; }
-        const gain = shotType === "swish" ? 3 * combo : 2; pts += gain; if (shotType === "swish") dSwish++; dCombo = Math.max(dCombo, combo);
+        const gain = shotType === "swish" ? lineN * combo : Math.max(1, lineN - 1); pts += gain; if (shotType === "swish") dSwish++; dCombo = Math.max(dCombo, combo);
         popup((shotType === "swish" ? "SWISH" : "RATTLE") + " +" + gain + (combo >= 2 ? "  ×" + combo : ""), combo >= 2 ? "#ff4d16" : "#111");
         if (combo >= 2) sfx("combo");
         if (combo === 3) popups.push({ t: "🔥 ON FIRE!", c: "#ff4d16", x: W / 2, y: 110, life: 1.7 });
@@ -2178,7 +2261,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         }, 450));
         timers.push(setTimeout(() => {
           if (!open) return;
-          appearAt = performance.now();
+          pickLine(true); appearAt = performance.now();
           ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 };
           state = "aim"; tStart = performance.now(); burst(X0, Y0, 30); sfx("ignite");
         }, 1200));
@@ -2192,7 +2275,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     function next() {
       if (!open) return;
       if (shots > 0) {
-        if (ball.x !== X0 || ball.y !== Y0) appearAt = performance.now();
+        pickLine(); if (ball.x !== X0 || ball.y !== Y0) appearAt = performance.now();
         ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 };
         state = "aim"; tStart = performance.now();
         say(T("shot", 4 - shots) + (hotShot ? (lang === "ne" ? " · 🔥 प्रयास बोनस: रिम फराकिलो!" : " · 🔥 GRIT BONUS: wider rim!") : ""));
@@ -2202,18 +2285,18 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         let bp = 0; try { bp = +localStorage.getItem("bestPts_" + level) || 0; } catch (e) {}
         const newPts = pts > bp; if (newPts) { try { localStorage.setItem("bestPts_" + level, String(pts)); } catch (e) {} }
         if (score >= 3) unlock("first3"); if (score === 4) unlock("mvp"); if (level === "legend" && score >= 3) unlock("legend3"); if (dailyOn) unlock("daily");
-        const dailyNow = dailyOn, dailyTxt = saveDaily();
+        endRound(); const dailyNow = dailyOn, dailyTxt = saveDaily();
         let chanceTxt = ""; if (missRun >= 3) { arcNextRound = true; missRun = 0; chanceTxt = lang === "ne" ? " · अर्को राउन्डमा गाइड आर्क" : " · guide arc unlocked for next round"; }
         if (isBest) { best = score; try { localStorage.setItem(bestKey(), String(best)); } catch (e) {} }
         hud();
         if (isBest) pop("#cBest");
         if (bonusUnlocked && score === 4 && level !== "legend" && !dailyNow) { startMvp(); return; } // Legend never shows the MVP screen
         say(T("final", score) + " · " + pts + (lang === "ne" ? " अंक" : " PTS") + (newPts && pts > 0 ? (lang === "ne" ? " (नयाँ उत्कृष्ट!)" : " (best points!)") : "") + dailyTxt + chanceTxt + (isBest ? " " + T("newbest") : "") + (level === "legend" ? (lang === "ne" ? "  ·  अर्को राउन्ड सुरु हुँदैछ…" : "  ·  NEXT ROUND STARTING…") : ""));
-        if (dailyNow) { again.hidden = true; openCard(); } else if (level === "legend") { again.hidden = true; timers.push(setTimeout(() => { if (open && state === "done") reset(); }, 2600)); } else again.hidden = false; // Legend: endless shooting
+        if (dailyNow) { again.hidden = true; paintOpts(); openCard(); } else if (level === "legend") { again.hidden = true; timers.push(setTimeout(() => { if (open && state === "done") reset(); }, 2600)); } else again.hidden = false; // Legend: endless shooting
       }
     }
 
-    const burst = (x, y, n, c) => { for (let i = 0; i < n; i++) sparks.push({ x: x + (Math.random() - .5) * 18, y: y + (Math.random() - .5) * 18, vx: (Math.random() - .5) * 2.4, vy: -Math.random() * 2.6 - .4, life: 1, s: 4 + Math.random() * 9, c, g: c ? .07 : 0 }); };
+    const burst = (x, y, n, c) => { for (let i = 0; i < n; i++) sparks.push({ x: x + (Math.random() - .5) * 18, y: y + (Math.random() - .5) * 18, vx: (Math.random() - .5) * 2.4, vy: -Math.random() * 2.6 - .4, life: 1, s: 4 + Math.random() * 9, c, g: c ? .07 : 0, z: (Math.random() - .5) * 60 }); };
 
     function paintMvp(n) {
       if (n != null) lastCount = n;
@@ -2263,21 +2346,22 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       }
       if (state === "launch") { stepLaunch(dt / 60); return; }
       if (state !== "flight") return;
-      physAcc += dt; const n = Math.min(6, Math.floor(physAcc / HFIX)), h = HFIX; physAcc -= n * HFIX;
+      physAcc += dt; const n = Math.min(12, Math.floor(physAcc / HFIX)), h = HFIX; physAcc -= n * HFIX;
       /* sub-stepped physics: air drag, spin, iron-rim + backboard bounces, floor squash */
       for (let sub = 0; sub < n; sub++) {
         const py = ball.y, px = ball.x;
-        ball.vy += G * h; if (kind === "mid") ball.vx += wind * h;
-        const drag = 1 - .0009 * h; ball.vx *= drag; ball.vy *= drag;
-        ball.x += ball.vx * h; ball.y += ball.vy * h; ball.rot += (ball.w || 0) * h; frames += h;
+        integ(ball, h, kind === "mid" ? wind : 0); frames += h;
         if (kind === "mid") for (const rx of [RIMX - HALF - 8, RIMX + HALF + 8]) { // the two iron ends of the rim
           const ddx = ball.x - rx, ddy = ball.y - RIMY, d = Math.hypot(ddx, ddy), rr = R * .5 + 3;
           if (d < rr && d > .001) {
             const nx = ddx / d, ny = ddy / d, vn = ball.vx * nx + ball.vy * ny;
             ball.x = rx + nx * rr; ball.y = RIMY + ny * rr;
             if (vn < 0) {
-              ball.vx -= REST * vn * nx; ball.vy -= REST * vn * ny; ball.w = -(ball.w || 0) * .6 + nx * .09;
-              if (!rimHit || Math.abs(vn) > 2.5) sfx("rim");
+              const tx = -ny, ty = nx, vt = ball.vx * tx + ball.vy * ty + ball.w * R * .4; // sliding speed at the contact, spin included
+              const e = Math.abs(vn) < .6 ? 0 : REST - 1;                                   // resting on the iron: no jitter
+              ball.vx -= (1 + e) * vn * nx; ball.vy -= (1 + e) * vn * ny;
+              const jt = -vt * .24; ball.vx += jt * tx; ball.vy += jt * ty; ball.w += jt / R * 1.6; // iron friction turns sliding into spin
+              if (Math.abs(vn) > .8) sfx("rim", Math.min(1.6, Math.abs(vn) / 6));
               rimHit = true; rimShake = Math.min(1, Math.abs(vn) / 9); shake = Math.max(shake, Math.min(4, Math.abs(vn) * .45)); burst(rx, RIMY, 4);
             }
           }
@@ -2289,13 +2373,13 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
           if (kind === "mid" && Math.abs(off) <= HALF) { scored = true; shotType = Math.abs(off) <= HALF * .45 && !rimHit ? "swish" : "rattle"; ball.vx *= .25; netAmp = 1; if (shotType === "rattle") sfx("rim"); sfx("swish"); burst(RIMX, RIMY + 30, shotType === "swish" ? 18 : 6); }
           else if (kind === "mid") { miss = Math.abs(off) < HALF + 22 ? "rim" : off < 0 ? "short" : "long"; if (miss === "rim" && !rimHit) sfx("rim"); }
         }
-        if (scored && ball.y > RIMY && ball.y < RIMY + 70) { ball.vx *= .96; ball.vy *= .985; } // the net slows the ball
+        if (scored && ball.y > RIMY && ball.y < RIMY + 70) { ball.vx *= 1 - .08 * h; ball.vy *= 1 - .03 * h; } // the net slows the ball
         if (kind !== "high" && ball.x + R >= 788 && ball.y > 95 + hoopDy - R * .3 && ball.y < 235 + hoopDy + R * .3 && ball.vx > 0) { // backboard
-          ball.x = 788 - R; ball.vx *= -.6; ball.w = -(ball.w || 0) * .5 - .05; boardHit = true; sfx("board"); shake = Math.max(shake, 3);
+          const hit = ball.vx; ball.x = 788 - R; ball.vx *= -.62; ball.vy = ball.vy * .96 + ball.w * 1.6; ball.w = -(ball.w || 0) * .5 - .05; boardHit = true; sfx("board", Math.min(1.6, hit / 8)); shake = Math.max(shake, Math.min(4, hit * .35));
         }
         if (ball.y + R >= FLOOR && ball.vy > 0) {
           const imp = ball.vy;
-          ball.y = FLOOR - R; ball.vy *= -.58; ball.vx *= .88; ball.w = ball.vx / R; bounces++; sqz = Math.min(.3, imp / 40); sfx("bounce", Math.min(1.5, imp / 10));
+          ball.y = FLOOR - R; ball.vy *= imp < 2.4 ? -.3 : -.6; ball.vx = ball.vx * .9 + ball.w * R * .12; ball.w = ball.vx / R; bounces++; sqz = Math.min(.3, imp / 40); sfx("bounce", Math.min(1.5, imp / 10));
           if (imp > 6 && !calm) burst(ball.x, FLOOR - 2, 3, "#bdb5a5");
           if (kind === "low" && bounces === 1) { hopAt = frames; ball.vy = -4.2; ball.vx *= .5; } // exactly one hop
         }
@@ -2328,7 +2412,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     function startLaunch() {
       state = "launch";
       const rect = cv.getBoundingClientRect(), sc = Math.min(rect.width / W, rect.height / H);
-      const x0 = rect.left + ball.x * sc, y0 = rect.top + (rect.height - H * sc) / 2 + ball.y * sc, rad = R * sc;
+      const bp = vP(ball.x, ball.y), x0 = rect.left + bp.x * sc, y0 = rect.top + (rect.height - H * sc) / 2 + bp.y * sc, rad = R * bp.s * sc;
       if (!ovCv) {
         ovCv = document.createElement("canvas");
         ovCv.setAttribute("aria-hidden", "true");
@@ -2380,16 +2464,84 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       g.globalAlpha = 1;
     }
 
-    function draw() {
+    function drawNorth() { // behind the shooter, basket in the north
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.save();
+      if (shake > .05 && !calm) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
+      const tNow = performance.now(), rimOff = calm ? 0 : Math.sin(tNow / 28) * rimShake * 3.5, sway = calm ? 0 : Math.sin(tNow / 55) * netAmp * 7, stretch = netAmp * 12;
+      ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111"; ctx.fillStyle = "#111";
+      /* court seen from behind the shooter: you are in the south (bottom), the basket is far away in the north (top) */
+      const HW = 230, END = 840, s0 = vsc(0), sE = vsc(END);
+      ctx.fillStyle = "rgba(17,17,17,.07)"; ctx.beginPath();
+      ctx.moveTo(VCX - HW * s0, vgy(0)); ctx.lineTo(VCX - HW * sE, vgy(END)); ctx.lineTo(VCX + HW * sE, vgy(END)); ctx.lineTo(VCX + HW * s0, vgy(0)); ctx.closePath(); ctx.fill();
+      ctx.lineWidth = 3; ctx.beginPath();
+      ctx.moveTo(VCX - HW * s0, vgy(0)); ctx.lineTo(VCX - HW * sE, vgy(END)); ctx.lineTo(VCX + HW * sE, vgy(END)); ctx.lineTo(VCX + HW * s0, vgy(0)); ctx.stroke();
+      ctx.save(); ctx.globalAlpha = .55; ctx.lineWidth = 2; ctx.beginPath(); // the paint
+      ctx.moveTo(VCX - 50 * vsc(600), vgy(600)); ctx.lineTo(VCX + 50 * vsc(600), vgy(600));
+      ctx.moveTo(VCX - 50 * vsc(600), vgy(600)); ctx.lineTo(VCX - 50 * sE, vgy(END)); ctx.moveTo(VCX + 50 * vsc(600), vgy(600)); ctx.lineTo(VCX + 50 * sE, vgy(END)); ctx.stroke(); ctx.restore();
+      LINES.forEach(l => {
+        const on = l.n === lineN, y = vgy(l.x), w = HW * vsc(l.x);
+        ctx.globalAlpha = on ? 1 : .4; ctx.lineWidth = on ? 5 : 2.5; ctx.beginPath(); ctx.moveTo(VCX - w, y); ctx.lineTo(VCX + w, y); ctx.stroke();
+        ctx.font = "700 " + Math.round(27 * vsc(l.x)) + "px ui-monospace,Menlo,monospace"; ctx.textAlign = "right"; ctx.fillText(l.n + "PT", VCX - w - 10, y + 7);
+      });
+      ctx.globalAlpha = 1; ctx.textAlign = "left";
+      /* backboard, stanchion and the far half of the rim */
+      const bs = vsc(792), bw = 85 * bs, yT = vgy(792) - (FLOOR - 95 - hoopDy) * bs, yB = vgy(792) - (FLOOR - 235 - hoopDy) * bs;
+      ctx.lineWidth = 5 * bs + 1; ctx.beginPath(); ctx.moveTo(VCX, yB); ctx.lineTo(VCX, vgy(792)); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.4)"; ctx.fillRect(VCX - bw, yT, bw * 2, yB - yT);
+      ctx.lineWidth = 8 * bs; ctx.strokeRect(VCX - bw, yT, bw * 2, yB - yT);
+      ctx.lineWidth = 3.5 * bs; ctx.strokeRect(VCX - 24 * bs, yB - 52 * bs, 48 * bs, 34 * bs);
+      ctx.fillStyle = "#111";
+      const rs = vsc(RIMX), nr = vP(RIMX - HALF - 8, RIMY), fr = vP(RIMX + HALF + 8, RIMY), rcy = (nr.y + fr.y) / 2 + rimOff, rrx = (HALF + 8) * rs, rry = Math.max(3, Math.abs(nr.y - fr.y) / 2);
+      ctx.lineWidth = 8 * rs; ctx.beginPath(); ctx.ellipse(VCX, rcy, rrx, rry, 0, Math.PI, Math.PI * 2); ctx.stroke();
+
+      const fire = bonusShotActive, bp = vP(ball.x, ball.y);
+      if (!fire && state !== "launch") {
+        ctx.fillStyle = "rgba(17,17,17,.2)"; ctx.beginPath();
+        ctx.ellipse(VCX, vgy(ball.x), R * bp.s * (1 - Math.min(.5, (FLOOR - ball.y) / 700)), 7 * bp.s, 0, 0, 7); ctx.fill();
+      }
+      sparks.forEach(p => {
+        const q = vP(p.x, p.y); ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.c || (p.life > .6 ? "#ffd400" : p.life > .3 ? "#ff7a1a" : "#e0300a");
+        ctx.beginPath(); ctx.arc(VCX + (p.z || 0) * q.s, q.y, Math.max(1, p.s * p.life * q.s), 0, 7); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      popups.forEach(q => { ctx.globalAlpha = Math.max(0, Math.min(1, q.life * 1.4)); ctx.fillStyle = q.c; ctx.font = "900 30px Arial,Helvetica,sans-serif"; ctx.textAlign = "center"; ctx.fillText(q.t, Math.min(W - 120, q.x), q.y); });
+      ctx.globalAlpha = 1; ctx.textAlign = "left";
+      if (arcOn && state === "aim" && lastArc.length) { ctx.fillStyle = "rgba(17,17,17,.3)"; lastArc.forEach(a => { if (a.y > -30) { const q = vP(a.x, a.y); ctx.beginPath(); ctx.arc(q.x, q.y, 3 * q.s + 1, 0, 7); ctx.fill(); } }); }
+      const ws = windStrength();
+      if (ws && (state === "aim" || state === "flight")) { // wind blows along the court: arrow up = tailwind (north), down = headwind
+        const f = wind / ws, dd = f < 0 ? 1 : -1, x0 = 70, y0 = 150, ty = y0 + dd * Math.abs(f) * 60;
+        ctx.save(); ctx.fillStyle = ctx.strokeStyle = "#111"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.font = "700 20px ui-monospace,Menlo,monospace";
+        ctx.fillText(lang === "ne" ? "हावा" : "WIND", 30, 52);
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, ty); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x0, ty + dd * 6); ctx.lineTo(x0 - 9, ty - dd * 8); ctx.lineTo(x0 + 9, ty - dd * 8); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+      if (state !== "launch") {
+        const ap = Math.min(1, (performance.now() - appearAt) / 380), e = ap < 1 ? 1 + 2.70158 * (ap - 1) ** 3 + 1.70158 * (ap - 1) ** 2 : 1;
+        if (!calm && trail.length && state === "flight") { trail.forEach((q, i) => { const m = vP(q.x, q.y); ctx.globalAlpha = (i + 1) / trail.length * .2; ctx.fillStyle = fire || kind === "high" ? "#ff7a1a" : "#111"; ctx.beginPath(); ctx.arc(m.x, m.y, R * m.s * (.4 + .5 * (i + 1) / trail.length), 0, 7); ctx.fill(); }); ctx.globalAlpha = 1; }
+        drawBall(bp.x, bp.y, ball.rot, fire || (kind === "high" && state === "flight"), e * bp.s);
+      }
+      /* near half of the rim and the net hang in front of the ball */
+      ctx.strokeStyle = "#111"; ctx.lineWidth = 8 * rs; ctx.beginPath(); ctx.ellipse(VCX, rcy, rrx, rry, 0, 0, Math.PI); ctx.stroke();
+      ctx.strokeStyle = "rgba(17,17,17,.75)"; ctx.lineWidth = Math.max(1.2, 2 * rs); ctx.beginPath();
+      const nh = (62 + stretch) * rs, bx = rrx * .55, by = rry * .55;
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a); ctx.moveTo(VCX + ca * rrx, rcy + sa * rry); ctx.lineTo(VCX + ca * bx + sway * rs, rcy + nh + sa * by); }
+      for (let j = 1; j <= 2; j++) { const f = j / 3, cy2 = rcy + nh * f, rx2 = rrx + (bx - rrx) * f, ry2 = rry + (by - rry) * f; ctx.moveTo(VCX + rx2 + sway * rs * f, cy2); ctx.ellipse(VCX + sway * rs * f, cy2, rx2, ry2, 0, 0, Math.PI * 2); }
+      ctx.stroke();
+      ctx.restore();
+      drawOverlay();
+    }
+
+    function drawEast() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.save();
       if (shake > .05 && !calm) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
       const tNow = performance.now(), rimOff = calm ? 0 : Math.sin(tNow / 28) * rimShake * 3.5, sway = calm ? 0 : Math.sin(tNow / 55) * netAmp * 7, stretch = netAmp * 12;
       ctx.clearRect(0, 0, W, H);
       ctx.strokeStyle = "#111"; ctx.fillStyle = "#111"; ctx.lineCap = "round";
       ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(0, FLOOR); ctx.lineTo(W, FLOOR); ctx.moveTo(X0, FLOOR); ctx.lineTo(X0, FLOOR + 26); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, FLOOR); ctx.lineTo(W, FLOOR); LINES.forEach(l => { ctx.moveTo(l.x, FLOOR); ctx.lineTo(l.x, FLOOR + (l.n === lineN ? 26 : 14)); }); ctx.stroke();
       ctx.font = "700 24px ui-monospace,Menlo,monospace"; ctx.textAlign = "left";
-      ctx.fillText("3PT", X0 + 14, FLOOR + 32);
+      LINES.forEach(l => { ctx.globalAlpha = l.n === lineN ? 1 : .4; ctx.fillText(l.n + "PT", l.x + 14, FLOOR + 32); }); ctx.globalAlpha = 1;
       ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(792, 235 + hoopDy); ctx.lineTo(792, FLOOR); ctx.stroke();
       ctx.lineWidth = 8;
@@ -2438,6 +2590,8 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       drawOverlay();
     }
 
+    function draw() { if (viewMode === "north") drawNorth(); else drawEast(); } // west to east (default) or south to north (extreme rounds)
+
     function loop(t) {
       if (!open) return;
       const dt = Math.min(2, (t - (last || t)) / 16.667); last = t;
@@ -2453,7 +2607,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     function closeGame(force) {
       if (!open) return;
       if (!force && dailyOn && dailyStarted) return; // a started daily keeps the game open
-      if (force && dailyOn && dailyStarted) finalizeDaily(true);
+      if (force && dailyOn && dailyStarted) { finalizeDaily(true); paintOpts(); }
       hideCard();
       if (won && !force) { pendingClose = true; return; } // let the MVP screen finish its 10 s
       open = false; won = false; pendingClose = false; zone.classList.remove("playing", "won");
@@ -2476,6 +2630,22 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (e.key === "Escape") closeGame(true);
       else if (e.code === "Space" && !e.target.closest("button") && badgePanel.hidden) { e.preventDefault(); shoot(); }
     });
+    /* Rotating 3D field: shows all lines (3 outer ring, 2 middle ring, 1 inner ring), lights up the current one, spins like a roulette on mixed rounds */
+    court.insertAdjacentHTML("beforeend", `<div class="fld" aria-hidden="true" data-line="3"><div class="fld-stage"><svg viewBox="0 0 200 220" class="fld-svg">
+      <defs><clipPath id="fldClip"><rect x="8" y="6" width="184" height="208" rx="12"/></clipPath></defs>
+      <rect class="fl" x="8" y="6" width="184" height="208" rx="12"/>
+      <g clip-path="url(#fldClip)"><circle class="z3" cx="100" cy="30" r="104"/><circle class="z2" cx="100" cy="30" r="68"/><circle class="z1" cx="100" cy="30" r="34"/></g>
+      <rect class="lane" x="78" y="6" width="44" height="76"/><circle class="hoop" cx="100" cy="30" r="6"/>
+      <text x="100" y="66" class="zt">1</text><text x="100" y="100" class="zt">2</text><text x="100" y="134" class="zt">3</text>
+      <path class="arrow" d="M100 204 V160 M90 172 L100 160 L110 172"/></svg></div><span class="fld-tag">3PT</span></div>`);
+    const fld = court.querySelector(".fld");
+    const paintField = (n, roll) => {
+      fld.dataset.line = n; fld.dataset.view = viewMode; fld.classList.toggle("mix", mixedRound); fld.classList.remove("turn"); void fld.offsetWidth; fld.classList.add("turn"); // the board turns to face you, like a chess board
+      fld.querySelector(".fld-tag").textContent = n + "PT" + (mixedRound ? "  ·  MIX" : "") + "  ·  " + (viewMode === "north" ? "N" : "E");
+      clearInterval(rollT);
+      if (roll) { fld.classList.add("spin"); let k = 0; rollT = setInterval(() => { fld.dataset.line = 1 + Math.floor(Math.random() * 3); if (++k > 7) { clearInterval(rollT); fld.dataset.line = n; fld.classList.remove("spin"); } }, 90); }
+      else fld.classList.remove("spin");
+    };
     /* Daily scorecard */
     const card = document.createElement("div");
     card.className = "court-card"; card.hidden = true; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Daily scorecard");
@@ -2498,6 +2668,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         <div class="dc-shots">${r.res.map(b => `<i class="${b ? "ok" : "no"}">${b ? "●" : "○"}</i>`).join("")}${r.partial ? `<em>${tx("ENDED EARLY", "बीचमै रोकियो")}</em>` : ""}</div>
         <div class="dc-foot"><span>🔥 ${tx("STREAK", "लगातार")} ${m.streak} · ${tx("BEST", "उत्कृष्ट")} ${m.best}</span><span>${tx("NEXT IN", "अर्को")} <b class="dc-cd">${cdText()}</b></span><button type="button" class="dc-share">${tx("SHARE", "सेयर")}</button></div>`;
       card.hidden = false; clearInterval(cardTimer);
+      court.querySelectorAll(".sp-award").forEach(t => { t.style.top = card.offsetHeight + 12 + "px"; });
       const cd = card.querySelector(".dc-cd"); cardTimer = setInterval(() => { cd.textContent = cdText(); }, 1000);
       card.querySelector(".dc-x").addEventListener("click", e => { e.stopPropagation(); hideCard(); });
       card.querySelector(".dc-share").addEventListener("click", async e => {
