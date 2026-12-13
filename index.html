@@ -1026,8 +1026,20 @@ html[data-theme="dark"] .hero-info{border-top-color:rgba(238,234,226,.28)}
 .gallery-card img{filter:saturate(.95);transition:transform 1.2s var(--calm)}
 .gallery-index{border-radius:999px;padding:7px 12px;background:rgba(17,17,17,.55)}
 .gc-zoom{border-radius:50%;background:rgba(17,17,17,.55)}
-.gc-back{background:linear-gradient(160deg,#1c1b2b,#2b2140)}
+.gc-back{background:linear-gradient(160deg,#1c1b2b,#2b2140),#1f1c30}
 .gc-back a{border-radius:999px;padding:9px 16px}
+/* soothing flip: slow, soft landing, lifted shadow, glowing back face */
+.gallery-card{perspective:1400px}
+.gc-inner{transition:transform 1.3s var(--calm);will-change:transform}
+.gallery-card.flipped{box-shadow:0 52px 84px -34px rgba(0,0,0,.85),0 0 0 6px rgba(255,255,255,.1)}
+.gc-back{gap:14px;padding:30px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.gc-back::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 46% at 30% 0%,rgba(255,255,255,.16),transparent 70%),radial-gradient(60% 40% at 90% 100%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%)}
+.gc-back>*{position:relative}
+.gc-back b{color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.4)}
+.gc-back .gb-rule{width:56px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),rgba(255,255,255,.4))}
+.gc-back .gb-theme{padding:9px 18px;border-radius:999px}
+.gc-front::after{content:"\21BB  FLIP";position:absolute;right:14px;top:14px;z-index:9;padding:6px 11px;border-radius:999px;background:rgba(17,17,17,.5);color:#fff;font:700 9px var(--mono);letter-spacing:.12em;opacity:0;transform:translateY(-5px);transition:opacity .7s var(--calm),transform .7s var(--calm);pointer-events:none}
+.gallery-card:hover .gc-front::after{opacity:1;transform:none}
 
 /* ---------- CONTACT ---------- */
 .contact{color:#1d1830;background:radial-gradient(52% 46% at 88% 8%,rgba(255,255,255,.55),transparent 70%),radial-gradient(48% 46% at 8% 92%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%),linear-gradient(160deg,color-mix(in srgb,var(--violet) 34%,#f7f3ff),color-mix(in srgb,var(--violet) 52%,#e8e0ff) 60%,color-mix(in srgb,var(--violet) 28%,#ffeadf)),#d9cfff}
@@ -1040,7 +1052,58 @@ html[data-theme="dark"] .hero-info{border-top-color:rgba(238,234,226,.28)}
 .contact-icon{background:rgba(255,255,255,.7);border-color:rgba(17,17,17,.18);animation-duration:6s}
 .mail-card{border-radius:18px;background:#1f1b33;box-shadow:0 24px 44px -20px rgba(30,20,80,.65)}
 .mail-card::before{background:#1f1b33}
-.footer{background:linear-gradient(180deg,#17171d,#111116);letter-spacing:.08em}
+.footer{background:linear-gradient(180deg,#17171d,#111116),#14141a;letter-spacing:.08em}
+</style>
+<style id="sp-soothe3-css">
+/* ===== Soothing skin, part 3: Menu, Clock, Chat (light touches, no heavy blur layers) ===== */
+/* ---------- NAV + MENU ---------- */
+.menu-button,.lang-btn{border-radius:999px;padding:6px 15px;transition:background .5s var(--calm),color .5s var(--calm)}
+.clock:hover{transform:scale(1.05)}
+.menu{background:radial-gradient(46% 50% at 80% 12%,rgba(255,255,255,.6),transparent 70%),radial-gradient(50% 54% at 6% 94%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%),linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,#fff8ef),color-mix(in srgb,var(--accent) 38%,#ffe7d5)),#ffe3cf;
+  transform:none;opacity:0;clip-path:circle(0% at calc(100% - 64px) 38px);transition:clip-path 1.15s var(--calm),opacity .8s var(--calm),visibility 1.15s}
+.menu.open{opacity:1;clip-path:circle(150% at calc(100% - 64px) 38px)}
+.menu-links{counter-reset:mn}
+.menu-links li{counter-increment:mn;border-bottom-color:rgba(17,17,17,.1)}
+.menu-links a{color:#2a2230;font-weight:800;letter-spacing:-.07em;transition:transform .8s var(--calm),opacity .6s var(--calm)}
+.menu-links a::before{content:counter(mn,decimal-leading-zero);display:inline-block;vertical-align:top;margin-right:16px;transform:translateY(1.1em);font:700 12px var(--mono);letter-spacing:.14em;opacity:.45}
+.menu-links a:hover,.menu-links a:focus-visible,.menu-links a.sp-cur{transform:translateX(14px)}
+.menu-links:hover a:not(:hover):not(:focus-visible){opacity:.32}
+.menu.open .menu-links a{animation-name:calmLetter;animation-duration:1.3s;animation-timing-function:var(--calm)}
+.menu-tools .mode-btn{padding:9px 18px;border-radius:999px;border:1px solid rgba(17,17,17,.25);background:rgba(255,255,255,.55);transition:background .5s var(--calm)}
+.menu-tools .mode-btn:hover{background:#fff}
+.menu-tools .swatch{box-shadow:0 8px 16px -8px rgba(0,0,0,.45)}
+
+/* ---------- CLOCK (full screen) ---------- */
+.clock-full{transition:opacity .9s var(--calm),visibility .9s;background:radial-gradient(circle at 12% 90%,rgba(255,120,80,.22),transparent 48%),radial-gradient(circle at 90% 10%,rgba(142,112,255,.26),transparent 50%),linear-gradient(160deg,#14151f,#1b1830 55%,#161422),#14151f}
+.clock-full::before{background-image:radial-gradient(circle at 50% 50%,rgba(142,112,255,.18),transparent 55%);background-size:100% 100%;animation:calmBreathe 11s ease-in-out infinite}
+.cf-digital{font-weight:800;text-shadow:0 0 70px rgba(142,112,255,.4)}
+.cf-analog svg{filter:drop-shadow(0 0 26px rgba(142,112,255,.35))}
+.cf-stage .cf-view{transition:opacity .9s var(--calm),transform 1.1s var(--calm),visibility .9s}
+.cf-modes button{border-color:rgba(238,234,226,.3);background:rgba(255,255,255,.06);transition:background .5s var(--calm),border-color .5s var(--calm)}
+.cf-modes button[aria-pressed="true"]{background:color-mix(in srgb,var(--lime) 92%,#fff);color:#171717}
+.cf-exit{border:0;border-radius:999px;box-shadow:0 14px 28px -14px rgba(0,0,0,.7);padding:14px 26px;transition:transform .6s var(--calm)}
+.cf-exit:hover,.cf-exit:focus-visible{transform:translateY(-3px)}
+
+/* ---------- CHAT (its CSS is added by script at load time, so these use "html" for extra weight) ---------- */
+html .sa-fab{background:linear-gradient(145deg,#2b2540,color-mix(in srgb,var(--accent,#F47B20) 72%,#2b2540));border:2px solid rgba(255,255,255,.7);box-shadow:0 14px 30px -12px rgba(30,20,60,.55);transition:transform .7s var(--calm)}
+html .sa-fab:hover{transform:scale(1.06)}
+html .sa-fab:not(.open){animation:saCalm 5s ease-in-out infinite}
+@keyframes saCalm{0%,100%{box-shadow:0 14px 30px -12px rgba(30,20,60,.55),0 0 0 0 color-mix(in srgb,var(--accent,#F47B20) 40%,transparent)}50%{box-shadow:0 14px 30px -12px rgba(30,20,60,.55),0 0 0 14px rgba(0,0,0,0)}}
+html .sa-tip{border-radius:18px 18px 4px 18px;box-shadow:0 18px 34px -16px rgba(30,20,60,.5);transition:opacity .9s var(--calm),transform 1s var(--calm)}
+html .sa{border-radius:28px;background:linear-gradient(180deg,#fbf8f3,#f2ede5);box-shadow:0 34px 80px -28px rgba(30,20,60,.55),0 0 0 1px rgba(17,17,17,.06);transition:transform .9s var(--calm),opacity .7s var(--calm),visibility .9s}
+html .sa-strip{flex-basis:3px;opacity:.8}
+html .sa-head{background:linear-gradient(135deg,#2a2438,#3b2f55)}
+html .sa-head::before{opacity:.2}
+html .sa-row{animation-duration:.8s;animation-timing-function:var(--calm)}
+html .sa-b{border-radius:6px 20px 20px 20px;box-shadow:0 8px 20px -14px rgba(30,20,60,.35)}
+html .sa-row.me .sa-b{border-radius:20px 20px 6px 20px}
+html .sa-opt{border-color:rgba(17,17,17,.2);background:rgba(255,255,255,.6);transition:background .5s var(--calm),transform .6s var(--calm),color .4s,border-color .4s}
+html .sa-opt:hover{transform:translateX(3px)}
+html .sa-form{background:rgba(255,255,255,.55)}
+html .sa-form input{border-color:rgba(17,17,17,.12)}
+html .sa-send.on{background:#2a2438}
+html .sa-foot{background:rgba(255,255,255,.55)}
+html .sa-typing i{animation-duration:1.6s}
 </style>
 <style id="sp-dots-css">
 .sp-dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:950;display:flex;flex-direction:column;gap:16px;mix-blend-mode:difference;transition:opacity .3s}
