@@ -1051,7 +1051,7 @@ html[data-theme="dark"] .hero-info{border-top-color:rgba(238,234,226,.28)}
 .clock:hover{transform:scale(1.05)}
 .menu{background:radial-gradient(46% 50% at 80% 12%,rgba(255,255,255,.6),transparent 70%),radial-gradient(50% 54% at 6% 94%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%),linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,#fff8ef),color-mix(in srgb,var(--accent) 38%,#ffe7d5)),#ffe3cf;
   transform:none;opacity:0;clip-path:circle(0% at calc(100% - 64px) 38px);transition:clip-path 1.15s var(--calm),opacity .8s var(--calm),visibility 1.15s}
-.menu.open{opacity:1;clip-path:circle(150% at calc(100% - 64px) 38px)}
+.menu.open{opacity:1;clip-path:circle(138% at calc(100% - 64px) 38px)}
 .menu-links{counter-reset:mn}
 .menu-links li{counter-increment:mn;border-bottom-color:rgba(17,17,17,.1)}
 .menu-links a{color:#2a2230;font-weight:800;letter-spacing:-.07em;font-size:clamp(44px,min(10vw,11.5vh),150px);transition:transform .8s var(--calm),opacity .6s var(--calm)}
@@ -1127,6 +1127,46 @@ html[data-theme="dark"] .skills-section .skill-word{color:#eeeae2}
 .ach-card .yr{display:inline-block;margin:18px 0 8px;padding:5px 12px;border-radius:999px;background:rgba(17,17,17,.07);font:700 11px var(--mono);letter-spacing:.1em}
 .ach-card h3{font-size:clamp(20px,2.2vw,26px);line-height:1.1;letter-spacing:-.03em}
 .ach-card p{margin-top:10px;font-size:14px;line-height:1.6;opacity:.82}
+/* ===== Glitch fixes ===== */
+/* MENU: stays fully opaque while the circle grows and shrinks, so no ghost text over the page when it closes */
+.menu{opacity:1;visibility:hidden;clip-path:circle(0% at calc(100% - 64px) 38px);transition:clip-path 1s cubic-bezier(.55,0,.3,1),visibility 0s linear 1.05s}
+.menu.open{opacity:1;visibility:visible;clip-path:circle(138% at calc(100% - 64px) 38px);transition:clip-path 1.15s var(--calm),visibility 0s}
+/* CLOCK: the old view fades out first, then the new one fades in (no more overlapping digits and dial) */
+.cf-stage .cf-view{transition:opacity .3s ease,transform .45s var(--calm),visibility .3s}
+.cf-stage .cf-view.on{transition-delay:.28s}
+.cf-digital{text-shadow:none}
+.cf-analog svg{filter:none}
+/* CURSOR ON THE CLOCK: the clock uses real full screen, which hides everything outside it (including the custom cursor) while the system cursor was turned off.
+   So inside the clock we bring back the normal cursor and add a glowing ring that follows it. */
+html.clock-on,html.clock-on *{cursor:auto!important}
+html.clock-on .cf-modes button,html.clock-on .cf-exit,html.clock-on .cf-stage,html.clock-on .cf-stage *{cursor:pointer!important}
+html.clock-on .cursor{display:none!important}
+.cf-ring{position:fixed;left:0;top:0;z-index:50;width:44px;height:44px;border:2px solid rgba(215,255,0,.9);border-radius:50%;background:rgba(215,255,0,.1);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 26px rgba(215,255,0,.5);pointer-events:none;opacity:0;transition:opacity .3s,width .35s var(--calm),height .35s var(--calm),background .35s}
+.cf-ring.on{opacity:1}
+.cf-ring.big{width:68px;height:68px;background:rgba(215,255,0,.22)}
+/* EXPERIENCE CARDS: the card box never moves (so the hover area is stable); only its contents lift, and the shadow deepens */
+.playground .experience-card{animation:none;transition:box-shadow .9s var(--calm),opacity .7s var(--calm)}
+.playground .experience-card>*{transition:translate .9s var(--calm)}
+.playground .experience-card:hover,.playground .experience-card:focus-visible{transform:none;box-shadow:0 52px 74px -34px rgba(0,0,0,.85),0 0 0 6px rgba(255,255,255,.1),inset 0 1px 0 #fff}
+.playground .experience-card:hover>*,.playground .experience-card:focus-visible>*{translate:0 -7px}
+.playground .experience-grid:hover .experience-card:not(:hover):not(:focus-visible){opacity:1;filter:none}
+.playground .experience-grid:has(.experience-card:hover) .experience-card:not(:hover){opacity:.72}
+/* GALLERY: hover pauses the swing where it is (no snap); the card box stays put and the photo itself lifts */
+.gallery-card{border-bottom:0;background:transparent;transition:box-shadow .9s var(--calm),filter .4s}
+.gc-inner{transition:transform 1.3s var(--calm),translate .9s var(--calm),scale .9s var(--calm)}
+.gallery-card:hover{animation-name:hang;animation-play-state:paused;transform:rotate(var(--a,0deg));box-shadow:0 46px 70px -32px rgba(0,0,0,.8)}
+.gallery-card:hover .gc-inner{translate:0 -8px;scale:1.012}
+.gallery-card.flipped{box-shadow:0 52px 84px -34px rgba(0,0,0,.85)}
+/* MENU hover: links answer straight away (shorter entrance) and the hover is clear: indigo colour, underline sweep, arrow, slide, others fade */
+.menu.open .menu-links a{animation-duration:.8s}
+.menu.open .menu-links li:nth-child(1) a{animation-delay:.05s}.menu.open .menu-links li:nth-child(2) a{animation-delay:.1s}.menu.open .menu-links li:nth-child(3) a{animation-delay:.15s}
+.menu.open .menu-links li:nth-child(4) a{animation-delay:.2s}.menu.open .menu-links li:nth-child(5) a{animation-delay:.25s}.menu.open .menu-links li:nth-child(6) a{animation-delay:.3s}.menu.open .menu-links li:nth-child(7) a{animation-delay:.35s}
+.menu .menu-links a{background:linear-gradient(currentColor,currentColor) 0 94%/0 4px no-repeat;transition:transform .5s var(--calm),opacity .5s var(--calm),color .4s var(--calm),background-size .6s var(--calm)}
+.menu .menu-links a::after{content:"\2197";display:inline-block;margin-left:.16em;font-size:.36em;vertical-align:top;opacity:0;translate:-12px 0;transition:opacity .5s var(--calm),translate .5s var(--calm)}
+.menu .menu-links a:hover,.menu .menu-links a:focus-visible{color:#4a3fa0;background-size:100% 4px;transform:translateX(22px)}
+.menu .menu-links a:hover::after,.menu .menu-links a:focus-visible::after{opacity:1;translate:0 0}
+.menu .menu-links a:hover::before,.menu .menu-links a:focus-visible::before{opacity:1;color:#4a3fa0}
+.menu .menu-links:hover a:not(:hover):not(:focus-visible){opacity:.28}
 </style>
 <style id="sp-dots-css">
 .sp-dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:950;display:flex;flex-direction:column;gap:16px;mix-blend-mode:difference;transition:opacity .3s}
@@ -1450,7 +1490,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         cursor.style.left = ev.clientX + "px";
         cursor.style.top = ev.clientY + "px";
 
-        const near = letters.some(l => {
+        const near = !menu.classList.contains("open") && letters.some(l => { // no age pop-up while the menu covers the page
           const r = l.getBoundingClientRect();
           if (!r.width) return false;
           return Math.hypot(ev.clientX - (r.left + r.width / 2), ev.clientY - (r.top + r.height / 2)) < 85;
@@ -3540,6 +3580,15 @@ const ACHIEVEMENTS = [];
 const SITE = { linkedin: "", cvPdf: "Safal-Parajuli-CV.pdf" };
 
 (() => {
+  /* glowing ring that follows the pointer inside the full-screen clock */
+  if (document.getElementById("clockFull")) {
+    const box = document.getElementById("clockFull"), ring = document.createElement("div"); ring.className = "cf-ring"; ring.setAttribute("aria-hidden", "true"); box.appendChild(ring);
+    box.addEventListener("pointermove", e => { ring.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px) translate(-50%,-50%)"; ring.classList.add("on"); ring.classList.toggle("big", !!e.target.closest("button, .cf-stage")); }, { passive: true });
+    box.addEventListener("pointerleave", () => ring.classList.remove("on"));
+  }
+  /* the cursor gets extra visible while the full-screen clock is open */
+  const cfEl = document.getElementById("clockFull");
+  if (cfEl) new MutationObserver(() => document.documentElement.classList.toggle("clock-on", cfEl.classList.contains("open"))).observe(cfEl, { attributes: true, attributeFilter: ["class"] });
   /* LinkedIn button only appears with a real address */
   const li = document.getElementById("liLink");
   if (li && SITE.linkedin) { li.href = SITE.linkedin; li.hidden = false; }
