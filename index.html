@@ -1161,12 +1161,36 @@ html.clock-on .cursor{display:none!important}
 .menu.open .menu-links a{animation-duration:.8s}
 .menu.open .menu-links li:nth-child(1) a{animation-delay:.05s}.menu.open .menu-links li:nth-child(2) a{animation-delay:.1s}.menu.open .menu-links li:nth-child(3) a{animation-delay:.15s}
 .menu.open .menu-links li:nth-child(4) a{animation-delay:.2s}.menu.open .menu-links li:nth-child(5) a{animation-delay:.25s}.menu.open .menu-links li:nth-child(6) a{animation-delay:.3s}.menu.open .menu-links li:nth-child(7) a{animation-delay:.35s}
-.menu .menu-links a{background:linear-gradient(currentColor,currentColor) 0 94%/0 4px no-repeat;transition:transform .5s var(--calm),opacity .5s var(--calm),color .4s var(--calm),background-size .6s var(--calm)}
+.menu .menu-links a{transition:transform .5s var(--calm),opacity .5s var(--calm),color .4s var(--calm)}
 .menu .menu-links a::after{content:"\2197";display:inline-block;margin-left:.16em;font-size:.36em;vertical-align:top;opacity:0;translate:-12px 0;transition:opacity .5s var(--calm),translate .5s var(--calm)}
-.menu .menu-links a:hover,.menu .menu-links a:focus-visible{color:#4a3fa0;background-size:100% 4px;transform:translateX(22px)}
+.menu .menu-links a:hover,.menu .menu-links a:focus-visible{color:#4a3fa0;transform:translateX(22px)}
 .menu .menu-links a:hover::after,.menu .menu-links a:focus-visible::after{opacity:1;translate:0 0}
 .menu .menu-links a:hover::before,.menu .menu-links a:focus-visible::before{opacity:1;color:#4a3fa0}
 .menu .menu-links:hover a:not(:hover):not(:focus-visible){opacity:.28}
+/* ===== Ask-me upgrade: answer cards ===== */
+.sa-t .sp-card{min-width:230px}
+.sp-ct{margin-bottom:10px;font:700 10px var(--mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+.sp-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.sp-ct+.sp-row{border-top:0;padding-top:2px}
+.sp-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--accent,#F47B20);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,#F47B20) 24%,transparent)}
+.sp-row b{display:block;font-size:14px;line-height:1.25}
+.sp-row span{display:block;margin-top:2px;font:600 11px var(--mono,ui-monospace,monospace);opacity:.65}
+.sp-row em{margin-left:auto;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent,#F47B20) 22%,transparent);font:700 10px var(--mono,ui-monospace,monospace);font-style:normal}
+.sp-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sp-chips span{margin:0;padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);background:color-mix(in srgb,currentColor 8%,transparent);font:700 12.5px Arial,Helvetica,"Noto Sans Devanagari",sans-serif;opacity:1}
+.sp-age{display:flex;align-items:center;gap:14px}
+.sp-big{font:900 56px/1 Arial,Helvetica,sans-serif;letter-spacing:-.05em;background:linear-gradient(145deg,var(--accent,#F47B20),#8e70ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-age b{display:block;font-size:15px}
+.sp-age span{display:block;margin-top:3px;font:600 11px var(--mono,ui-monospace,monospace);opacity:.65}
+.sp-btns{display:flex;flex-wrap:wrap;gap:8px}
+.sp-btns a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1.5px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:999px;color:inherit;font:700 13px Arial,Helvetica,sans-serif;text-decoration:none;word-break:break-all;transition:background .4s,transform .4s,color .3s}
+.sp-btns a:hover{border-color:var(--accent,#F47B20);background:var(--accent,#F47B20);color:#fff;transform:translateY(-2px)}
+.sp-pin{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800}
+.sp-pin i{font-size:22px;font-style:normal}
+.sp-hl{padding-left:12px;border-left:3px solid var(--accent,#F47B20)}
+.sp-more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sp-more button{padding:7px 13px;border:1.5px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:999px;background:transparent;color:inherit;font:700 12px Arial,Helvetica,"Noto Sans Devanagari",sans-serif;transition:background .4s,color .3s,transform .4s}
+.sp-more button:hover{border-color:var(--accent,#F47B20);background:var(--accent,#F47B20);color:#fff;transform:translateY(-2px)}
 </style>
 <style id="sp-dots-css">
 .sp-dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:950;display:flex;flex-direction:column;gap:16px;mix-blend-mode:difference;transition:opacity .3s}
@@ -3054,23 +3078,62 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
   /* ---------- Answer engine ("server") ---------- */
   const norm = s => s.toLowerCase().replace(/[^\p{L}\p{N}+#\s]/gu, " ").replace(/\s+/g, " ").trim();
+  /* Rich answer cards: some answers are shown as small visual cards instead of plain text */
+  const CARD = {
+    edu: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "शिक्षा" : "Education"}</div>
+      <div class="sp-row"><i class="sp-dot"></i><div><b>Narayani English Public School</b><span>2067–2080 B.S.</span></div><em>SEE</em></div>
+      <div class="sp-row"><i class="sp-dot"></i><div><b>Narayani Public College</b><span>2080–2082 B.S.</span></div><em>+2</em></div></div>`,
+    contact: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "सम्पर्क" : "Get in touch"}</div><div class="sp-btns">
+      <a href="mailto:${EMAIL}">✉ ${EMAIL}</a><a href="${IG}" target="_blank" rel="noopener noreferrer">◎ @xxpshuffle</a><a href="cv.html" target="_blank" rel="noopener">↓ CV</a></div></div>`,
+    skills: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "सीप" : "Skills"}</div><div class="sp-chips">${(isNe()
+      ? ["नेतृत्व", "सञ्चार", "टोली कार्य", "कार्यक्रम समन्वय", "समस्या समाधान", "सार्वजनिक भाषण"]
+      : ["Leadership", "Communication", "Teamwork", "Event coordination", "Problem solving", "Public speaking"]).map(t => `<span>${t}</span>`).join("")}</div></div>`,
+    age: () => `<div class="sp-card sp-age"><div class="sp-big">${age()}</div><div><b>${isNe() ? "वर्ष" : "years old"}</b><span>${isNe() ? "जन्म" : "Born"} 30 July 2007</span></div></div>`,
+    where: () => `<div class="sp-card"><div class="sp-pin"><i>📍</i><div>Chitwan, Nepal</div></div></div>`,
+    gallery: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "ग्यालरी" : "Gallery"}</div><div class="sp-chips">${["Jomsom (Mustang)", "Saga (Bhaktapur)", "Bhaktapur Durbar Square", "Muktinath Temple"].map(t => `<span>📍 ${t}</span>`).join("")}</div></div>`
+  };
+  const HL = { ncc: ["🎖️", "NCC", "एनसीसी"], lead: ["🧭", "Leadership", "नेतृत्व"], club: ["🔬", "Science & Technology Club", "विज्ञान तथा प्रविधि क्लब"], env: ["🌿", "Community & environment", "समुदाय र वातावरण"] };
+  const SECT = { edu: "education", ncc: "experiments", lead: "experiments", club: "experiments", env: "experiments", skills: "skills", gallery: "interests", contact: "contact", insta: "contact", cv: "contact", game: "overview" };
+  const SECN = { education: ["Education", "शिक्षा"], experiments: ["Experience", "अनुभव"], skills: ["Skills", "सीप"], interests: ["Gallery", "ग्यालरी"], contact: ["Contact", "सम्पर्क"], overview: ["Overview", "परिचय"] };
+  /* buttons under an answer: open the matching section, or email the question when there is no answer */
+  const addMore = (r, key, q) => {
+    const box = document.createElement("div"); box.className = "sp-more";
+    if (SECT[key]) { const id = SECT[key], b = document.createElement("button"); b.type = "button"; b.textContent = isNe() ? SECN[id][1] + " खोल्नुहोस् ↗" : "Open " + SECN[id][0] + " ↗";
+      b.addEventListener("click", () => { if (innerWidth < 760 && window.AskSafal) window.AskSafal.close(); document.getElementById(id).scrollIntoView({ behavior: "smooth" }); }); box.appendChild(b); }
+    if (key === "fallback" && q) { const b = document.createElement("button"); b.type = "button"; b.textContent = isNe() ? "यो प्रश्न इमेल गर्नुहोस् ✉" : "Email this question ✉";
+      b.addEventListener("click", () => { location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Question from your website") + "&body=" + encodeURIComponent(q + "\n\n"); }); box.appendChild(b); }
+    if (box.children.length) $(".sa-t", r).appendChild(box);
+  };
+  /* "Did you mean...?": when nothing matches, offer the 3 closest topics instead of a dead end */
+  const spDist = (a, b) => { const m = a.length, n = b.length; if (!m || !n) return Math.max(m, n); let p = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; };
+  const spGuess = q => {
+    const toks = norm(q).split(" ").filter(t => t.length > 2 && /^[a-z+]+$/.test(t) && !SP_STOP.has(t)), sc = [];
+    for (const key in KB) {
+      if (key === "hi" || key === "thanks") continue; let best = 0;
+      KB[key].k.forEach(w => { const kw = norm(w); if (!/^[a-z+ ]+$/.test(kw)) return;
+        kw.split(" ").forEach(part => toks.forEach(t => { if (part.length < 3) return; const sim = 1 - spDist(t, part) / Math.max(t.length, part.length), pre = (part.startsWith(t) || t.startsWith(part)) ? .8 : 0; best = Math.max(best, sim, pre); })); });
+      if (best >= .62) sc.push([best, key]);
+    }
+    return sc.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+  };
   const localAnswerBase = q => {
     const n = " " + norm(q) + " ";
     let best = null, bs = 0;
     for (const key in KB) {
       let s = 0;
-      KB[key].k.forEach(w => { const t = norm(w); if (t && (/[^\x00-\x7f]/.test(t) ? n.includes(t) : n.includes(" " + t + " ") || (t.length > 3 && n.includes(" " + t)))) s += t.length + (t.includes(" ") ? 6 : 0); });
+      KB[key].k.forEach(w => { const t = norm(w); if (!t) return; const wide = /[^\x00-\x7f]/.test(t), exact = wide ? n.includes(t) : n.includes(" " + t + " "), part = !wide && !exact && t.length > 3 && n.includes(" " + t); if (exact || part) { const v = t.length + (t.includes(" ") ? 6 : 0); s += exact ? v : Math.ceil(v / 3); } }); // whole-word matches beat partial ones
       if (s > bs) { bs = s; best = key; }
     }
-    if (!best) return { text: L().fallback, chips: ["who", "edu", "contact"] };
+    if (!best) { const g = spGuess(q); return { text: L().fallback + (g.length ? "<br><br>" + (isNe() ? "तपाईंले यी मध्ये केही भन्न खोज्नुभएको हो?" : "Did you mean one of these?") : ""), chips: g.length ? g : ["who", "edu", "contact"], key: "fallback" }; }
     const e = KB[best], v = e[isNe() ? "ne" : "en"];
-    return { text: typeof v === "function" ? v() : v, chips: e.chips };
+    return { text: typeof v === "function" ? v() : v, chips: e.chips, key: best };
   };
   /* SP upgrade: typo tolerance, synonyms, "more" follow-ups */
   const SP_SYN = {hobby:"gallery travel",hobbies:"gallery travel",job:"skills",jobs:"skills",work:"ncc leadership club",experience:"ncc leadership club",achievement:"leadership club",achievements:"leadership club",award:"leadership club",projects:"club environment",project:"club environment",phone:"contact email",number:"contact email",whatsapp:"contact",linkedin:"cv",resume:"cv",name:"who",student:"who",qualification:"education",qualifications:"education",university:"education",studies:"education",birthday:"age",birthdate:"age",hometown:"where",address:"where",nature:"environment",climate:"environment",coding:"science technology",programming:"science technology",tech:"science technology",sports:"basketball game",sport:"basketball game",pictures:"gallery",images:"gallery",tour:"gallery travel"};
   const spVocab = (() => { const v = new Set(Object.keys(SP_SYN)); for (const k in KB) KB[k].k.forEach(w => norm(w).split(" ").forEach(t => { if (t.length >= 4 && /^[a-z]+$/.test(t)) v.add(t); })); return [...v]; })();
   const spLev = (a, b) => { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; };
-  const spFix = q => norm(q).split(" ").map(t => { if (t.length < 4 || !/^[a-z]+$/.test(t) || spVocab.includes(t)) return t; let bw = t, bd = (t.length >= 7 ? 2 : 1) + 1; spVocab.forEach(w => { const d = spLev(t, w); if (d < bd) { bd = d; bw = w; } }); return bw; }).join(" ");
+  const SP_STOP = new Set(["your","yours","tell","what","about","this","that","with","from","have","show","where","which","there","their","them","they","does","please","like","know","give","more","some","would","could","into","much","many","also","just","here","only","when","will","been","were","than","then","want","need","can","study"]); // common words are never "corrected"
+  const spFix = q => norm(q).split(" ").map(t => { if (t.length < 4 || !/^[a-z]+$/.test(t) || spVocab.includes(t) || SP_STOP.has(t)) return t; let bw = t, bd = (t.length >= 7 ? 2 : 1) + 1; spVocab.forEach(w => { const d = spLev(t, w); if (d < bd) { bd = d; bw = w; } }); return bw; }).join(" ");
   let spLast = null, spShown = new Set();
   const localAnswer = q => {
     const n = " " + norm(q) + " ";
@@ -3078,7 +3141,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       const nxt = (KB[spLast].chips || []).find(k => !spShown.has(k)) || "who";
       spShown.add(nxt); spLast = nxt;
       const e = KB[nxt], v = e[isNe() ? "ne" : "en"];
-      return { text: typeof v === "function" ? v() : v, chips: e.chips };
+      return { text: typeof v === "function" ? v() : v, chips: e.chips, key: nxt };
     }
     const fixed = spFix(q), extra = fixed.split(" ").map(t => SP_SYN[t] || "").join(" ");
     let r = localAnswerBase(q + " " + fixed + " " + extra);
@@ -3246,24 +3309,26 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
       box.style.setProperty("--sa-on", (.2126 * l[0] + .7152 * l[1] + .0722 * l[2]) > .5 ? "#111" : "#fff");
     }
   };
-  const botRow = html => {
+  const botRow = (html, key, q) => {
     const r = document.createElement("div"); r.className = "sa-row bot";
     r.innerHTML = `<i class="sa-ico">SP</i><div class="sa-b"><div class="sa-t"></div><time>${now()}</time></div>`;
-    $(".sa-t", r).innerHTML = html; bodyEl.appendChild(r); scroll(); return r;
+    if (key) r.dataset.key = key; const card = key && CARD[key] ? CARD[key]().replace(/\n\s*/g, "") : null, hl = key && HL[key];
+    $(".sa-t", r).innerHTML = card || (hl ? `<div class="sp-hl"><div class="sp-ct">${hl[0]} ${hl[isNe() ? 2 : 1]}</div>${html}</div>` : html);
+    addMore(r, key, q); bodyEl.appendChild(r); scroll(); return r;
   };
   const userRow = text => {
     const r = document.createElement("div"); r.className = "sa-row me";
     r.innerHTML = `<div class="sa-b"><div class="sa-t"></div><time>${now()}</time></div>`;
     $(".sa-t", r).textContent = text; bodyEl.appendChild(r); scroll(); return r;
   };
-  const say = async (html, id) => {
+  const say = async (html, id, key, q) => {
     av.classList.add("talk");
     const t = document.createElement("div"); t.className = "sa-row bot sa-typing"; t.innerHTML = '<i class="sa-ico">SP</i><div class="sa-b"><i></i><i></i><i></i></div>';
     bodyEl.appendChild(t); scroll();
     await sleep(450 + Math.min(900, html.length * 6));
     t.remove();
     if (id !== runId) return;
-    botRow(html);
+    botRow(html, key, q);
     setTimeout(() => av.classList.remove("talk"), Math.min(2400, 300 + html.length * 14));
   };
   const options = (list, id) => {
@@ -3302,7 +3367,7 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
     q = String(q || "").trim(); if (!q || busy) return;
     const id = runId; userRow(q); busy = true; av.classList.add("talk");
     const r = await answer(q);
-    await say(r.text, id); busy = false;
+    await say(r.text, id, r.key, q); busy = false;
     lastChips = r.chips && r.chips.length ? r.chips : lastChips;
     options(topicOptions(lastChips), id);
   };
@@ -3426,7 +3491,7 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
     let rec = null;
     mic.addEventListener("click", () => {
       if (rec) { rec.stop(); return; }
-      rec = new Srule(); rec.lang = ne() ? "ne-NP" : "en-US"; rec.interimResults = false;
+      rec = new SR(); rec.lang = ne() ? "ne-NP" : "en-US"; rec.interimResults = false;
       rec.onresult = e => { input.value = e.results[0][0].transcript; input.dispatchEvent(new Event("input")); send.click(); };
       rec.onend = rec.onerror = () => { mic.classList.remove("rec"); rec = null; };
       mic.classList.add("rec"); try { rec.start(); } catch (e) { mic.classList.remove("rec"); rec = null; }
@@ -3625,6 +3690,25 @@ const SITE = { linkedin: "", cvPdf: "Safal-Parajuli-CV.pdf" };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
     grid.querySelectorAll(".ach-card").forEach((c, i) => { c.style.transitionDelay = (i * .12) + "s"; io.observe(c); });
   }
+})();
+</script>
+<script id="sp-ask-js">
+/* Ask me: "/" opens the chat; up/down arrows bring back earlier questions */
+(() => {
+  const api = window.AskSafal, body = document.getElementById("saBody"), input = document.getElementById("saIn");
+  if (!api || !body || !input) return;
+  const hist = []; let hi = 0;
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && n.matches(".sa-row.me")) { hist.push(n.querySelector(".sa-t").textContent); hi = hist.length; } }))).observe(body, { childList: true });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp" && hist.length) { e.preventDefault(); hi = Math.max(0, hi - 1); input.value = hist[hi]; input.dispatchEvent(new Event("input")); }
+    else if (e.key === "ArrowDown" && hist.length && hi < hist.length) { e.preventDefault(); hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ""; input.dispatchEvent(new Event("input")); }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target; if (t && (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable)) return;
+    if (document.querySelector(".title-zone.playing")) return;
+    e.preventDefault(); api.open(); setTimeout(() => input.focus(), 500);
+  });
 })();
 </script>
 </body>
