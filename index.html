@@ -1192,9 +1192,43 @@ html.clock-on .cursor{display:none!important}
 .sp-more button{padding:7px 13px;border:1.5px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:999px;background:transparent;color:inherit;font:700 12px Arial,Helvetica,"Noto Sans Devanagari",sans-serif;transition:background .4s,color .3s,transform .4s}
 .sp-more button:hover{border-color:var(--accent,#F47B20);background:var(--accent,#F47B20);color:#fff;transform:translateY(-2px)}
 /* ===== Chat avatars use your photo (safal.png) once it exists; the cartoon and "SP" stay as the fallback ===== */
-html.has-photo body .sa-ico{background:url("safal.png") 50% 4%/135% auto no-repeat,linear-gradient(160deg,#ffe3cf,#e6dcff);color:transparent;font-size:0}
-html.has-photo .sa-av .pic{background:url("safal.png") 50% 4%/135% auto no-repeat,linear-gradient(160deg,#ffe3cf,#e6dcff)}
+html.has-photo body .sa-ico{background:var(--me) var(--mepos,center)/var(--mesz,cover) no-repeat,linear-gradient(160deg,#ffe3cf,#e6dcff);color:transparent;font-size:0}
+html.has-photo .sa-av .pic{background:var(--me) var(--mepos,center)/var(--mesz,cover) no-repeat,linear-gradient(160deg,#ffe3cf,#e6dcff)}
 html.has-photo .sa-av .pic svg{opacity:0}
+/* ===== Intro photo: fitted exactly (the frame takes the picture's own shape; no zoom-crop) ===== */
+.photo img{transform:none;object-fit:cover;object-position:50% 8%;filter:none}
+.photo:hover img{transform:scale(1.03)}
+
+/* ===== Professional menu: left = sections, right = profile card ===== */
+.menu{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);align-items:center;justify-content:normal;gap:clamp(28px,5vw,96px);padding:clamp(92px,13vh,128px) clamp(24px,6vw,100px) clamp(28px,5vh,56px);overflow:auto}
+.menu-links{text-align:left;max-width:860px}
+.menu-links li{overflow:hidden}
+.menu .menu-links a{display:flex;align-items:baseline;gap:.4em;padding:.14em 0;font-size:clamp(36px,min(6.6vw,9.2vh),92px);font-weight:800;line-height:1.02;letter-spacing:-.045em}
+.menu .menu-links a::before{display:inline-block;flex:none;min-width:2.6em;margin:0;vertical-align:baseline;transform:none;font:600 12px var(--mono);letter-spacing:.14em;opacity:.45}
+.menu .menu-links a::after{margin:0 0 0 auto;font-size:.4em;align-self:center}
+.menu .menu-links a:hover,.menu .menu-links a:focus-visible{transform:translateX(12px)}
+.menu .menu-links a.sp-cur{transform:none;color:#4a3fa0}
+.menu .menu-links a.sp-cur::before{opacity:1;color:#4a3fa0}
+.menu.many .menu-links a{font-size:clamp(32px,min(5.6vw,7.6vh),78px)}
+.menu-side{align-self:center;padding:26px;border:1px solid rgba(255,255,255,.85);border-radius:26px;background:rgba(255,255,255,.58);box-shadow:0 34px 60px -38px rgba(60,30,20,.5),inset 0 1px 0 #fff;color:#2a2230}
+.ms-id{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid rgba(17,17,17,.1)}
+.ms-av{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#ffe3cf,#e6dcff);box-shadow:0 0 0 3px #fff,0 12px 20px -10px rgba(60,30,20,.5);font:900 18px Arial;color:#8a4b12}
+html.has-photo .ms-av{background:var(--me) var(--mepos,center)/var(--mesz,cover) no-repeat,linear-gradient(160deg,#ffe3cf,#e6dcff);color:transparent;font-size:0}
+.ms-id b{display:block;font-size:18px;letter-spacing:-.02em}
+.ms-id small{display:block;margin-top:2px;font:600 12px var(--mono);opacity:.7}
+.ms-sec{padding:18px 0 0}
+.ms-h{display:block;margin-bottom:11px;font:700 10px var(--mono);letter-spacing:.16em;opacity:.6}
+.ms-links{display:flex;flex-wrap:wrap;gap:8px}
+.ms-links a{padding:9px 15px;border:1px solid rgba(17,17,17,.2);border-radius:999px;background:rgba(255,255,255,.7);color:#2a2230;font:700 12.5px Arial,Helvetica,"Noto Sans Devanagari",sans-serif;transition:background .4s var(--calm),color .3s,transform .4s var(--calm)}
+.ms-links a:hover,.ms-links a:focus-visible{background:#4a3fa0;border-color:#4a3fa0;color:#fff;transform:translateY(-2px)}
+.menu-side .menu-tools{position:static;transform:none;width:auto;justify-content:flex-start;gap:10px;font:700 11px var(--mono);letter-spacing:.1em;animation:none}
+.menu-side .mt-label{display:none}
+.ms-foot{margin-top:20px;padding-top:14px;border-top:1px solid rgba(17,17,17,.1);font:600 11px var(--mono);opacity:.6}
+@media (max-width:900px){
+  .menu{grid-template-columns:1fr;align-items:start;gap:26px;padding-top:96px}
+  .menu .menu-links a{font-size:clamp(32px,10.5vw,58px)}
+  .menu.many .menu-links a{font-size:clamp(28px,9vw,50px)}
+}
 </style>
 <style id="sp-dots-css">
 .sp-dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:950;display:flex;flex-direction:column;gap:16px;mix-blend-mode:difference;transition:opacity .3s}
@@ -3667,25 +3701,68 @@ const SITE = { linkedin: "", cvPdf: "Safal-Parajuli-CV.pdf" };
   /* the cursor gets extra visible while the full-screen clock is open */
   const cfEl = document.getElementById("clockFull");
   if (cfEl) new MutationObserver(() => document.documentElement.classList.toggle("clock-on", cfEl.classList.contains("open"))).observe(cfEl, { attributes: true, attributeFilter: ["class"] });
+  /* Menu: profile card with quick links; the existing theme / dark-mode controls move into it */
+  const menu = document.getElementById("menu"), tools = menu && menu.querySelector(".menu-tools");
+  if (menu && tools) {
+    const ne = () => document.documentElement.lang === "ne", T = (en, np) => ne() ? np : en;
+    const side = document.createElement("aside"); side.className = "menu-side";
+    side.innerHTML = '<div class="ms-id"><span class="ms-av">SP</span><div><b>Safal Parajuli</b><small data-r></small><small>Chitwan, Nepal</small></div></div>'
+      + '<div class="ms-sec"><span class="ms-h" data-c></span><div class="ms-links"></div></div>'
+      + '<div class="ms-sec"><span class="ms-h" data-a></span><div class="ms-tools"></div></div>'
+      + '<div class="ms-foot">© 2026 Safal Parajuli</div>';
+    side.querySelector(".ms-tools").appendChild(tools); menu.appendChild(side);
+    const paint = () => {
+      side.querySelector("[data-r]").textContent = T("Student leader · NCC cadet", "विद्यार्थी नेता · एनसीसी क्याडेट");
+      side.querySelector("[data-c]").textContent = T("CONNECT", "सम्पर्क");
+      side.querySelector("[data-a]").textContent = T("APPEARANCE", "स्वरूप");
+      const L = side.querySelector(".ms-links"); L.innerHTML = "";
+      const add = (label, href, ext) => { const a = document.createElement("a"); a.textContent = label; a.href = href; if (ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; } L.appendChild(a); };
+      add(T("Email", "इमेल"), "mailto:officeofsafalparajuli@gmail.com", false);
+      add("Instagram", "https://www.instagram.com/xxpshuffle/", true);
+      const li = document.getElementById("liLink"); if (li && !li.hidden && li.getAttribute("href") && li.getAttribute("href") !== "#contact") add("LinkedIn", li.href, true);
+      const cv = document.getElementById("cvLink"); if (cv) add("CV", cv.getAttribute("href"), true);
+    };
+    paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    ["liLink", "cvLink"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(paint).observe(el, { attributes: true }); });
+  }
   /* LinkedIn button only appears with a real address */
   const li = document.getElementById("liLink");
   if (li && SITE.linkedin) { li.href = SITE.linkedin; li.hidden = false; }
   /* CV button: use the PDF when it exists */
   const cv = document.getElementById("cvLink");
   if (cv && SITE.cvPdf && location.protocol !== "file:") fetch(SITE.cvPdf, { method: "HEAD" }).then(r => { if (r.ok) { cv.href = SITE.cvPdf; cv.setAttribute("download", SITE.cvPdf); } }).catch(() => {});
-  /* Favicon: your own photo (round crop of safal.png); the "SP" icon stays if the photo is missing */
+  /* Photo: the INTRO photo is the single source. It is measured once, then used (a) to size the intro frame exactly, and
+     (b) for a face-centred square crop on the chat avatars, the menu portrait and the tab icon. */
+  const heroImg = document.querySelector(".photo img"), photoEl = document.getElementById("photo");
   const ph = new Image();
   ph.onload = () => {
+    const w0 = ph.naturalWidth, h0 = ph.naturalHeight, root = document.documentElement;
+    if (!w0 || !h0) return;
+    if (photoEl) photoEl.style.aspectRatio = Math.min(1.05, Math.max(.62, w0 / h0)).toFixed(4); /* frame matches the picture: nothing cut off, no gaps */
+    let box = { x: 0, y: 0, w: w0, h: h0 }, canvasOk = false;
+    try { /* find where the person is (non-transparent pixels) */
+      const sc = Math.min(1, 240 / w0), cw = Math.max(1, Math.round(w0 * sc)), ch = Math.max(1, Math.round(h0 * sc));
+      const c = document.createElement("canvas"); c.width = cw; c.height = ch; const g = c.getContext("2d"); g.drawImage(ph, 0, 0, cw, ch);
+      const d = g.getImageData(0, 0, cw, ch).data; let x0 = cw, y0 = ch, x1 = -1, y1 = -1;
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (d[(y * cw + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 > x0 && y1 > y0) box = { x: x0 / sc, y: y0 / sc, w: (x1 - x0 + 1) / sc, h: (y1 - y0 + 1) / sc };
+      canvasOk = true;
+    } catch (e) {}
+    const side = Math.min(box.w, box.h * .6, w0, h0), sx = Math.min(Math.max(0, box.x + box.w / 2 - side / 2), w0 - side), sy = Math.min(Math.max(0, box.y - side * .04), h0 - side);
+    const mk = n => { const c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, n, n);
+      gr.addColorStop(0, "#ffe3cf"); gr.addColorStop(1, "#e6dcff"); g.fillStyle = gr; g.fillRect(0, 0, n, n); g.drawImage(ph, sx, sy, side, side, 0, 0, n, n); return c.toDataURL("image/png"); };
     try {
-      const mk = n => { const c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d"), w = ph.naturalWidth;
-        g.fillStyle = "#efe7ff"; g.fillRect(0, 0, n, n); g.save(); g.beginPath(); g.arc(n / 2, n / 2, n / 2, 0, 7); g.clip();
-        g.drawImage(ph, 0, ph.naturalHeight * .02, w, w, 0, 0, n, n); g.restore(); return c.toDataURL("image/png"); };
+      if (!canvasOk) throw 0;
+      root.style.setProperty("--me", 'url("' + mk(192) + '")'); root.style.setProperty("--mepos", "center"); root.style.setProperty("--mesz", "cover");
       let ic = document.querySelector('link[rel="icon"]'); if (!ic) { ic = document.createElement("link"); ic.rel = "icon"; document.head.appendChild(ic); }
       ic.type = "image/png"; ic.removeAttribute("sizes"); ic.href = mk(64);
       const ap = document.createElement("link"); ap.rel = "apple-touch-icon"; ap.href = mk(180); document.head.appendChild(ap);
-    } catch (e) {}
+    } catch (e) { /* file:// or blocked canvas: plain CSS crop of the same photo */
+      root.style.setProperty("--me", 'url("' + ph.src + '")'); root.style.setProperty("--mepos", "50% 4%"); root.style.setProperty("--mesz", "135% auto");
+    }
+    root.classList.add("has-photo");
   };
-  ph.src = "safal.png";
+  ph.src = heroImg ? (heroImg.currentSrc || heroImg.getAttribute("src")) : "safal.png";
   /* Achievements */
   const sec = document.getElementById("achievements"), grid = document.getElementById("achGrid");
   if (sec && grid && ACHIEVEMENTS.length) {
@@ -3710,7 +3787,6 @@ const SITE = { linkedin: "", cvPdf: "Safal-Parajuli-CV.pdf" };
 (() => {
   const api = window.AskSafal, body = document.getElementById("saBody"), input = document.getElementById("saIn");
   if (!api || !body || !input) return;
-  const ph = new Image(); ph.onload = () => document.documentElement.classList.add("has-photo"); ph.src = "safal.png";
   const hist = []; let hi = 0;
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && n.matches(".sa-row.me")) { hist.push(n.querySelector(".sa-t").textContent); hi = hist.length; } }))).observe(body, { childList: true });
   input.addEventListener("keydown", e => {
