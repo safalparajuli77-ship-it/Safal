@@ -1212,12 +1212,8 @@ html.has-photo .sa-av .pic svg{opacity:0}
 .menu .menu-links a.sp-cur::before{opacity:1;color:#4a3fa0}
 .menu.many .menu-links a{font-size:clamp(32px,min(5.6vw,7.6vh),78px)}
 .menu-side{align-self:center;padding:26px;border:1px solid rgba(255,255,255,.85);border-radius:26px;background:rgba(255,255,255,.58);box-shadow:0 34px 60px -38px rgba(60,30,20,.5),inset 0 1px 0 #fff;color:#2a2230}
-.ms-id{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid rgba(17,17,17,.1)}
-.ms-av{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#ffe3cf,#e6dcff);box-shadow:0 0 0 3px #fff,0 12px 20px -10px rgba(60,30,20,.5);font:900 18px Arial;color:#8a4b12}
-html.has-photo .ms-av{background:var(--me) var(--mepos,center)/var(--mesz,cover) no-repeat,linear-gradient(160deg,#ffe3cf,#e6dcff);color:transparent;font-size:0}
-.ms-id b{display:block;font-size:18px;letter-spacing:-.02em}
-.ms-id small{display:block;margin-top:2px;font:600 12px var(--mono);opacity:.7}
-.ms-sec{padding:18px 0 0}
+html.has-photo .ms-sec{padding:18px 0 0}
+.ms-first{padding-top:0}
 .ms-h{display:block;margin-bottom:11px;font:700 10px var(--mono);letter-spacing:.16em;opacity:.6}
 .ms-links{display:flex;flex-wrap:wrap;gap:8px}
 .ms-links a{padding:9px 15px;border:1px solid rgba(17,17,17,.2);border-radius:999px;background:rgba(255,255,255,.7);color:#2a2230;font:700 12.5px Arial,Helvetica,"Noto Sans Devanagari",sans-serif;transition:background .4s var(--calm),color .3s,transform .4s var(--calm)}
@@ -3707,13 +3703,11 @@ const SITE = { linkedin: "", cvPdf: "Safal-Parajuli-CV.pdf" };
   if (menu && tools) {
     const ne = () => document.documentElement.lang === "ne", T = (en, np) => ne() ? np : en;
     const side = document.createElement("aside"); side.className = "menu-side";
-    side.innerHTML = '<div class="ms-id"><span class="ms-av">SP</span><div><b>Safal Parajuli</b><small data-r></small><small>Chitwan, Nepal</small></div></div>'
-      + '<div class="ms-sec"><span class="ms-h" data-c></span><div class="ms-links"></div></div>'
+    side.innerHTML = '<div class="ms-sec ms-first"><span class="ms-h" data-c></span><div class="ms-links"></div></div>'
       + '<div class="ms-sec"><span class="ms-h" data-a></span><div class="ms-tools"></div></div>'
       + '<div class="ms-foot">© 2026 Safal Parajuli</div>';
     side.querySelector(".ms-tools").appendChild(tools); menu.appendChild(side);
     const paint = () => {
-      side.querySelector("[data-r]").textContent = T("Student leader · NCC cadet", "विद्यार्थी नेता · एनसीसी क्याडेट");
       side.querySelector("[data-c]").textContent = T("CONNECT", "सम्पर्क");
       side.querySelector("[data-a]").textContent = T("APPEARANCE", "स्वरूप");
       const L = side.querySelector(".ms-links"); L.innerHTML = "";
