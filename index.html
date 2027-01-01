@@ -93,14 +93,6 @@ h1,h2,h3{font-weight:900}
 .hero-info{position:absolute;left:6vw;right:6vw;bottom:6vh;display:flex;justify-content:space-between;gap:20px;padding-top:18px;border-top:1px solid var(--ink);font:10px/1.8 var(--mono);letter-spacing:.08em;z-index:10}
 .hero-label{position:absolute;left:6vw;top:100px;z-index:10;margin:0}
 
-/* Name counter */
-.counter{position:fixed;width:310px;padding:18px;background:var(--ink);color:var(--paper);z-index:900;display:none;pointer-events:none;box-shadow:10px 10px 0 var(--lime)}
-.counter.show{display:block}
-.counter-small{font:9px var(--mono);color:#888;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
-.counter-date{font:10px var(--mono);color:var(--lime);margin-bottom:18px}
-.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.counter-number{font-size:25px;font-weight:900}
-.counter-unit{display:block;font:7px var(--mono);text-transform:uppercase;color:#777;margin-top:4px}
 
 /* Marquee */
 .marquee{overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--paper);padding:17px 0}
@@ -464,6 +456,17 @@ html[data-theme="dark"] .cursor.big{background:#fff}
   .ov-word,.ov-copy-line{opacity:1;transform:none}
   .js .reveal{opacity:1;transform:none}
 }
+/* Name counter */
+.counter{position:fixed;width:310px;padding:18px;background:var(--ink);color:var(--paper);z-index:900;display:none;pointer-events:none;box-shadow:10px 10px 0 var(--lime)}
+.counter.show{display:block}
+.counter-small{font:9px var(--mono);color:#888;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.counter-date{font:10px var(--mono);color:var(--lime);margin-bottom:18px}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.counter-number{font-size:25px;font-weight:900}
+.counter-unit{display:block;font:7px var(--mono);text-transform:uppercase;color:#777;margin-top:4px}
+.gallery-card:nth-child(4) .gc-front img{transform:scale(1.18)}
+.gallery-card:nth-child(4):hover .gc-front img{transform:scale(1.22)}
+.gc-inner{will-change:auto}
 </style>
 <style id="sp-upgrade">
 /* ---------- Foundations ---------- */
@@ -487,7 +490,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#121212}
 
 /* ---------- Navigation: bigger touch targets, calmer hover ---------- */
 .nav{padding-top:max(20px,env(safe-area-inset-top));padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}
-.lang-btn,.menu-button,.ask-btn{min-height:34px;transition:background .3s var(--sp-ease),color .3s var(--sp-ease),transform .3s var(--sp-ease)}
+.lang-btn,.menu-button{min-height:34px;transition:background .3s var(--sp-ease),color .3s var(--sp-ease),transform .3s var(--sp-ease)}
 .lang-btn:hover,.menu-button:hover{background:#fff;color:#111}
 .menu-button{padding:4px 10px;border:1px solid rgba(255,255,255,.7)}
 .clock{transition:transform .4s var(--sp-ease)}
@@ -578,7 +581,7 @@ html[data-theme="dark"] .skill-word:hover{color:var(--lime)}
 /* ---------- Phones ---------- */
 @media(max-width:700px){
   .nav{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-  .lang-btn,.menu-button,.ask-btn{min-height:40px}
+  .lang-btn,.menu-button{min-height:40px}
   .hero{min-height:100svh}
   .hero-info{font-size:10px}
   .overview-copy .ov-copy-line{padding:.22em 0}
@@ -1178,10 +1181,6 @@ html.clock-on .cursor{display:none!important}
 .sp-row em{margin-left:auto;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent,#F47B20) 22%,transparent);font:700 10px var(--mono,ui-monospace,monospace);font-style:normal}
 .sp-chips{display:flex;flex-wrap:wrap;gap:7px}
 .sp-chips span{margin:0;padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);background:color-mix(in srgb,currentColor 8%,transparent);font:700 12.5px Arial,Helvetica,"Noto Sans Devanagari",sans-serif;opacity:1}
-.sp-age{display:flex;align-items:center;gap:14px}
-.sp-big{font:900 56px/1 Arial,Helvetica,sans-serif;letter-spacing:-.05em;background:linear-gradient(145deg,var(--accent,#F47B20),#8e70ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sp-age b{display:block;font-size:15px}
-.sp-age span{display:block;margin-top:3px;font:600 11px var(--mono,ui-monospace,monospace);opacity:.65}
 .sp-btns{display:flex;flex-wrap:wrap;gap:8px}
 .sp-btns a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1.5px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:999px;color:inherit;font:700 13px Arial,Helvetica,sans-serif;text-decoration:none;word-break:break-all;transition:background .4s,transform .4s,color .3s}
 .sp-btns a:hover{border-color:var(--accent,#F47B20);background:var(--accent,#F47B20);color:#fff;transform:translateY(-2px)}
@@ -1189,6 +1188,10 @@ html.clock-on .cursor{display:none!important}
 .sp-pin i{font-size:22px;font-style:normal}
 .sp-hl{padding-left:12px;border-left:3px solid var(--accent,#F47B20)}
 .sp-more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sp-age{display:flex;align-items:center;gap:14px}
+.sp-big{font:900 56px/1 Arial,Helvetica,sans-serif;letter-spacing:-.05em;background:linear-gradient(145deg,var(--accent,#F47B20),#8e70ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-age b{display:block;font-size:15px}
+.sp-age span{display:block;margin-top:3px;font:600 11px var(--mono,ui-monospace,monospace);opacity:.65}
 .sp-more button{padding:7px 13px;border:1.5px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:999px;background:transparent;color:inherit;font:700 12px Arial,Helvetica,"Noto Sans Devanagari",sans-serif;transition:background .4s,color .3s,transform .4s}
 .sp-more button:hover{border-color:var(--accent,#F47B20);background:var(--accent,#F47B20);color:#fff;transform:translateY(-2px)}
 /* ===== Chat avatars use your photo (safal.png) once it exists; the cartoon and "SP" stay as the fallback ===== */
@@ -1366,6 +1369,12 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       <div class="timeline-title">NARAYANI PUBLIC COLLEGE</div>
       <div class="timeline-info">+2</div>
     </div>
+    <div class="timeline-item reveal" id="beItem" style="display:none">
+      <div class="timeline-year">2026 – 2030 AD</div>
+      <div class="timeline-title">OXFORD COLLEGE OF ENGINEERING AND MANAGEMENT</div>
+      <div class="timeline-info">B.E. CIVIL</div>
+    </div>
+    <script>if (Date.now() >= Date.parse("2030-01-01T00:00:00+05:45")) document.getElementById("beItem").style.display = "";</script>
   </div>
 </section>
 
@@ -1531,8 +1540,8 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
   Promise.all([minTime, loaded]).then(hideLoader);
   setTimeout(hideLoader, 4000); // safety net
 
-  /* Cursor + name counter + photo tilt (one mousemove listener) */
-  const cursor = $("#cursor"), counter = $("#counter"), photo = $("#photo");
+  /* Cursor + photo tilt (one mousemove listener) */
+  const cursor = $("#cursor"), photo = $("#photo"), counter = $("#counter");
   const letters = $$(".letter");
   if (fine) {
     $$("a,button,.letter,.gallery-card").forEach(el => {
@@ -1567,7 +1576,8 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
           const r = photo.getBoundingClientRect();
           const px = (ev.clientX - r.left) / r.width - .5;
           const py = (ev.clientY - r.top) / r.height - .5;
-          photo.style.transform = `rotateY(${px * 5}deg) rotateX(${py * -5}deg) translateZ(10px)`;
+          const mx = ev.clientX / innerWidth - .5, my = ev.clientY / innerHeight - .5;
+          photo.style.transform = `translate(${mx * 36}px, ${my * 24}px) rotateY(${mx * 10}deg) rotateX(${my * -10}deg)`;
         }
       });
     });
@@ -1954,6 +1964,8 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     [".photo-meta", ["सफल पराजुली / 2026"]],
     [".footer span:nth-child(1)", ["सफल पराजुली®"]],
     [".menu-links a", ["परिचय", "ग्यालरी", "शिक्षा", "सीप", "अनुभव", "सम्पर्क"]],
+    [".counter-small", ["समय बितेको"]],
+    [".counter-unit", ["दिन", "घण्टा", "मिनेट", "सेकेन्ड"]]
     [".section-number", ["00 / सुरुवात", "01 / परिचय", "02 / ग्यालरी", "03 / शिक्षा", "04 / सीप", "05 / अनुभव", "06 / सम्पर्क"]],
     ["#iam", ["म एक"]],
     [".hero-info > span:last-child", ["नेपाल / चितवन"]],
@@ -1961,7 +1973,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     [".ov-copy-line", ["अनुशासनले क्याडेट।", "जिज्ञासाले खोजकर्ता।", "रोजाइले नेता।"]],
     [".horizontal-title", ["मेरो<br>ग्यालरी।"]],
     [".education-title", ["सिक।<br>बनाऊ।<br>दोहोर्याऊ।"]],
-    [".timeline-title", ["नारायणी इङ्ग्लिस पब्लिक स्कुल", "नारायणी पब्लिक कलेज"]],
+    [".timeline-title", ["नारायणी इङ्ग्लिस पब्लिक स्कुल", "नारायणी पब्लिक कलेज", "अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्ट"]],
     [".skill-word", ["नेतृत्व", "सञ्चार", "टोली कार्य", "कार्यक्रम समन्वय", "समस्या समाधान", "सार्वजनिक वक्तृत्व"]],
     [".playground-title", ["मैले<br>गरेका<br>कामहरू।"]],
     [".experience-card h3", ["एनसीसी", "सामुदायिक तथा वातावरणीय पहलहरू", "विद्यार्थी नेतृत्व", "विज्ञान र प्रविधि"]],
@@ -1979,8 +1991,6 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     [".contact-label", ["इमेल", "INSTAGRAM", "LINKEDIN", "सीभी हेर्नुहोस्"]],
     [".footer span:nth-child(2)", ["डिजाइन / विकास: सफल"]],
     [".mt-label", ["थिम"]],
-    [".counter-small", ["समय बितेको"]],
-    [".counter-unit", ["दिन", "घण्टा", "मिनेट", "सेकेन्ड"]]
   ];
   const applyLang = l => NE.forEach(([sel, arr]) => $$(sel).forEach((el, i) => {
     if (arr[i] == null) return;
@@ -3069,7 +3079,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
   ASK ABOUT SAFAL — floating chat widget
   Paste this whole block just BEFORE </body> in index.html.
   • Round chat button at the bottom-right + an "ASK ME" button in the top bar
-  • Flow: greeting → Yes / No → asks the visitor's name → answers questions
+  • Flow: greeting → topic buttons → answers questions
   • Matches the site: accent colours, dark mode, EN/नेपाली, cursor
   • Keep parajuli.png.jpg beside index.html (Jomsom photo in the header)
   • Edit the KB list below to change/add answers
@@ -3077,20 +3087,24 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 <script>
 (() => {
   "use strict";
-  const SERVER_URL = ""; // optional: your own answer server (POST {q, lang} -> {answer}). Empty = built-in answers.
   const JOMSOM_PHOTO = "parajuli.png.jpg"; // Jomsom, Mustang photo from the gallery
   const EMAIL = "officeofsafalparajuli@gmail.com", IG = "https://www.instagram.com/xxpshuffle/";
   const $ = (s, c = document) => c.querySelector(s);
   const isNe = () => document.documentElement.lang === "ne";
-  const age = () => { const n = new Date(), b = new Date(2007, 6, 30); let a = n.getFullYear() - 2007; if (n < new Date(n.getFullYear(), 6, 30)) a--; return a; };
 
   /* ---------- Knowledge base (only facts that are on the website) ---------- */
+  /* Bachelor appears in the Education answer only from 2030-01-01 (same date as the page timeline) */
+  const age = () => { const n = new Date(), b = new Date(2007, 6, 30); let a = n.getFullYear() - 2007; if (n < new Date(n.getFullYear(), 6, 30)) a--; return a; };
+  const showBE = () => Date.now() >= Date.parse("2030-01-01T00:00:00+05:45");
   const KB = {
     hi: { k: ["hello", "hi", "hey", "namaste", "good morning", "good afternoon", "good evening", "good day", "नमस्ते", "हेलो", "सुप्रभात"], en: "Hello! 👋 Ask me about my school, NCC, the science club, skills or how to reach me.", ne: "नमस्ते! 👋 मेरो पढाइ, एनसीसी, विज्ञान क्लब, सीप वा सम्पर्कबारे सोध्नुहोस्।", chips: ["who", "edu", "contact"] },
     who: { k: ["who are you", "who is safal", "about you", "about safal", "introduce", "yourself", "को हुनुहुन्छ", "परिचय", "तिम्रो बारे", "तपाईंको बारे"], en: "I'm Safal Parajuli — a student leader and cadet from Chitwan, Nepal. Cadet by discipline, explorer by curiosity, leader by choice.", ne: "म सफल पराजुली — चितवन, नेपालको विद्यार्थी नेता र क्याडेट हुँ। अनुशासनले क्याडेट, जिज्ञासाले खोजकर्ता, रोजाइले नेता।", chips: ["edu", "ncc", "club"] },
     where: { k: ["where", "live", "from", "location", "city", "country", "chitwan", "कहाँ", "चितवन", "ठेगाना"], en: "I'm from Chitwan, Nepal.", ne: "म चितवन, नेपालबाट हुँ।", chips: ["gallery", "edu"] },
+    summary: { k: ["summary", "overview", "quick intro", "background", "strengths", "why should", "why hire", "hire you", "highlights", "सारांश", "पृष्ठभूमि"], en: "Safal Parajuli, from Chitwan, Nepal:\n• NCC cadet: discipline, teamwork and responsibility\n• Founding Secretary (2080–2081), NPC Science & Technology Club\n• Skills: leadership, communication, event coordination, problem solving, public speaking", ne: "सफल पराजुली, चितवन, नेपाल:\n• एनसीसी क्याडेट: अनुशासन, टोली भावना र जिम्मेवारी\n• संस्थापक सचिव (२०८०–२०८१), एनपीसी विज्ञान तथा प्रविधि क्लब\n• सीप: नेतृत्व, सञ्चार, कार्यक्रम समन्वय, समस्या समाधान, सार्वजनिक भाषण", chips: ["lead", "club", "contact"] },
+    collab: { k: ["collaborate", "collaboration", "work with you", "work together", "opportunity", "opportunities", "invite", "internship", "सहकार्य"], en: "For collaborations, events or opportunities, please email officeofsafalparajuli@gmail.com with a short note about what you have in mind.", ne: "सहकार्य, कार्यक्रम वा अवसरका लागि officeofsafalparajuli@gmail.com मा छोटो विवरणसहित इमेल गर्नुहोस्।", chips: ["contact", "cv", "summary"] },
     age: { k: ["age", "old", "birthday", "born", "birth", "date of birth", "उमेर", "जन्म"], en: () => `I was born on 30 July 2007, so I'm ${age()} years old.`, ne: () => `मेरो जन्म ३० जुलाई २००७ मा भएको हो, अहिले ${age()} वर्ष।`, chips: ["who", "edu"] },
-    edu: { k: ["education", "school", "college", "study", "studying", "learn", "see", "+2", "grade", "class", "पढाइ", "स्कुल", "कलेज", "शिक्षा", "पढ्"], en: "School: Narayani English Public School, 2067–2080 B.S. (SEE).\nCollege: Narayani Public College, 2080–2082 B.S. (+2).", ne: "स्कुल: नारायणी इङ्ग्लिस पब्लिक स्कुल, २०६७–२०८० साल (एसईई)।\nकलेज: नारायणी पब्लिक कलेज, २०८०–२०८२ साल (+२)।", chips: ["club", "skills"] },
+    edunow: { k: ["currently enrolled", "enrolled", "enrollment", "enrolment", "currently pursuing", "pursuing", "doing now", "currently doing", "doing these days", "doing now related to education", "related to education", "doing now in education", "doing in education", "education now", "studying now", "what are you studying", "what do you study", "currently studying", "still studying", "current study", "current education", "bachelor", "engineering", "civil engineering", "major", "अहिले के पढ्दै", "के पढ्दै", "इन्जिनियरिङ"], en: "I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030.", ne: "म अहिले अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्टमा सिभिल इन्जिनियरिङमा स्नातक पढ्दैछु। सन् २०२६ मा भर्ना भएँ र २०३० मा पूरा गर्ने अपेक्षा छ।", chips: ["edu", "skills", "contact"] },
+    edu: { k: ["education", "school", "college", "study", "studying", "learn", "see", "+2", "grade", "class", "पढाइ", "स्कुल", "कलेज", "शिक्षा", "पढ्"], en: () => "School: Narayani English Public School, 2067–2080 B.S. (SEE).\nCollege: Narayani Public College, 2080–2082 B.S. (+2)." + (showBE() ? "\nBachelor: Oxford College of Engineering and Management, Civil Engineering, 2026–2030 (pursuing)." : ""), ne: () => "स्कुल: नारायणी इङ्ग्लिस पब्लिक स्कुल, २०६७–२०८० साल (एसईई)।\nकलेज: नारायणी पब्लिक कलेज, २०८०–२०८२ साल (+२)।" + (showBE() ? "\nस्नातक: अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्ट, सिभिल इन्जिनियरिङ, २०२६–२०३० (अध्ययनरत)।" : ""), chips: ["club", "skills"] },
     ncc: { k: ["ncc", "cadet", "national cadet", "military", "discipline", "एनसीसी", "क्याडेट", "अनुशासन"], en: "I took part in the National Cadet Corps (NCC), building discipline, teamwork, responsibility and leadership through training and activities.", ne: "मैले राष्ट्रिय क्याडेट कोर (एनसीसी) मा सहभागी भई तालिम र गतिविधिमार्फत अनुशासन, टोली भावना, जिम्मेवारी र नेतृत्व सिकेँ।", chips: ["lead", "club"] },
     lead: { k: ["leadership", "leader", "student leader", "representing", "secretary", "president", "नेतृत्व", "नेता"], en: "I've served in student leadership roles, taking responsibility for representing and supporting fellow students. I was also Founding Secretary of the NPC Science & Technology Club (2080–2081).", ne: "मैले विद्यार्थी नेतृत्वका भूमिकामा रहेर सहपाठीहरूको प्रतिनिधित्व र सहयोगको जिम्मेवारी लिएँ। साथै एनपीसी विज्ञान तथा प्रविधि क्लबको संस्थापक सचिव (२०८०–२०८१) थिएँ।", chips: ["club", "skills"] },
     club: { k: ["club", "science", "technology", "npc", "npcst", "founding", "founder", "research", "क्लब", "विज्ञान", "प्रविधि", "संस्थापक"], en: "The NPC Science & Technology Club at Narayani Public College was established in 2080 B.S. to encourage students to explore science and technology through research, creativity, practical activities and student-led programs. I'm its Founding Secretary (2080–2081). Open the “Science & Technology” card in Experience to see more.", ne: "नारायणी पब्लिक कलेजको एनपीसी विज्ञान तथा प्रविधि क्लब २०८० सालमा विद्यार्थीलाई अनुसन्धान, सिर्जनशीलता, व्यावहारिक गतिविधि र विद्यार्थी-नेतृत्वका कार्यक्रममार्फत विज्ञान र प्रविधि अन्वेषण गर्न प्रेरित गर्न स्थापना भएको हो। म यसको संस्थापक सचिव (२०८०–२०८१) हुँ।", chips: ["lead", "env"] },
@@ -3107,13 +3121,13 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     howru: { k: ["how are you", "how are u", "how r u", "how do you do", "whats up", "what's up", "sup", "कस्तो छ", "के छ"], en: "I'm doing well, thank you! 😊 What would you like to know?", ne: "म ठीक छु, धन्यवाद! 😊 तपाईं के जान्न चाहनुहुन्छ?", chips: ["who", "edu", "skills"] },
     bot: { k: ["are you a bot", "are you human", "are you real", "are you ai", "are you a robot", "real person", "are you chatgpt", "रोबोट", "मान्छे हो"], en: "I'm a small chat assistant on Safal's website. My answers come from the information on this site, so I can't answer everything — for anything else, you can email him directly.", ne: "म सफलको वेबसाइटको सानो च्याट सहायक हुँ। मेरा उत्तर यही साइटको जानकारीबाट आउँछन्, त्यसैले सबै कुरा बताउन सक्दिनँ — अरू कुराका लागि उहाँलाई इमेल गर्नुहोस्।", chips: ["contact", "who"] },
     lang: { k: ["language", "languages", "speak", "english", "nepali", "bilingual", "भाषा"], en: "This website works in English and Nepali — use the नेपाली / EN button at the top. I answer in whichever language the site is set to.", ne: "यो वेबसाइट अंग्रेजी र नेपाली दुवैमा चल्छ — माथिको नेपाली / EN बटन प्रयोग गर्नुहोस्। साइटमा रोजिएको भाषामै म उत्तर दिन्छु।", chips: ["who", "contact"] },
-    student: { k: ["are you a student", "student", "still studying", "currently studying", "विद्यार्थी"], en: "Yes — I'm a student. I studied +2 at Narayani Public College (2080–2082 B.S.), and before that at Narayani English Public School (2067–2080 B.S.).", ne: "हो, म विद्यार्थी हुँ। मैले नारायणी पब्लिक कलेजमा +२ (२०८०–२०८२ वि.सं.) पढें, त्यसअघि नारायणी इंग्लिस पब्लिक स्कूलमा (२०६७–२०८०)।", chips: ["edu", "club", "ncc"] },
-    what: { k: ["what do you do", "what do u do", "what you do", "your work", "your job", "profession", "occupation", "what are you doing"], en: "I'm a student and student leader from Chitwan, Nepal — an NCC cadet, and the Founding Secretary of the NPC Science & Technology Club (2080–2081).", ne: "म चितवन, नेपालको विद्यार्थी र विद्यार्थी नेता हुँ — एनसीसी क्याडेट र एनपीसी विज्ञान तथा प्रविधि क्लबको संस्थापक सचिव (२०८०–२०८१)।", chips: ["ncc", "club", "lead"] },
-    help: { k: ["what can i ask", "what can you do", "what can you answer", "help", "topics", "options", "commands"], en: "You can ask about my education, NCC, the science club, leadership, community work, skills, the gallery, my age, where I'm from, or how to contact me. Tap a suggestion below!", ne: "मेरो शिक्षा, एनसीसी, विज्ञान क्लब, नेतृत्व, सामुदायिक काम, सीप, ग्यालरी, उमेर, ठेगाना वा सम्पर्कबारे सोध्न सक्नुहुन्छ। तलको सुझाव थिच्नुहोस्!", chips: ["edu", "ncc", "skills", "contact"] },
+    student: { k: ["are you a student", "student", "विद्यार्थी"], en: "Yes. I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030.", ne: "हो। म अहिले अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्टमा सिभिल इन्जिनियरिङमा स्नातक पढ्दैछु। सन् २०२६ मा भर्ना भएँ र २०३० मा पूरा गर्ने अपेक्षा छ।", chips: ["edu", "club", "ncc"] },
+    what: { k: ["what do you do", "what do u do", "what you do", "your work", "your job", "profession", "occupation", "what are you doing"], en: "I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030. I'm also a student leader and NCC cadet from Chitwan, Nepal.", ne: "म अहिले अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्टमा सिभिल इन्जिनियरिङमा स्नातक पढ्दैछु। सन् २०२६ मा भर्ना भएँ र २०३० मा पूरा गर्ने अपेक्षा छ।", chips: ["ncc", "club", "lead"] },
+    help: { k: ["what can i ask", "what can you do", "what can you answer", "help", "topics", "options", "commands"], en: "You can ask about my education, NCC, the science club, leadership, community work, skills, the gallery, where I'm from, or how to contact me. Tap a suggestion below!", ne: "मेरो शिक्षा, एनसीसी, विज्ञान क्लब, नेतृत्व, सामुदायिक काम, सीप, ग्यालरी, ठेगाना वा सम्पर्कबारे सोध्न सक्नुहुन्छ। तलको सुझाव थिच्नुहोस्!", chips: ["edu", "ncc", "skills", "contact"] },
     bye: { k: ["bye", "goodbye", "see you", "good night", "take care", "talk later", "बिदा"], en: "Goodbye! 👋 Thanks for stopping by — come back any time.", ne: "फेरि भेटौँला! 👋 आउनुभएकोमा धन्यवाद।", chips: ["contact"] },
     ack: { k: ["ok", "okay", "nice", "cool", "wow", "fine", "alright", "hmm"], en: "😊 Anything else you'd like to know?", ne: "😊 अरू केही जान्न चाहनुहुन्छ?", chips: ["who", "edu", "contact"] }
   };
-  const CHIP = { who: ["Who are you?", "तपाईं को हुनुहुन्छ?"], edu: ["Education", "शिक्षा"], ncc: ["NCC", "एनसीसी"], club: ["Science & Technology Club", "विज्ञान क्लब"], lead: ["Leadership", "नेतृत्व"], env: ["Community & environment", "समुदाय र वातावरण"], skills: ["Skills", "सीप"], contact: ["Contact", "सम्पर्क"], insta: ["Instagram", "इन्स्टाग्राम"], cv: ["CV", "सीभी"], where: ["Where are you from?", "कहाँबाट?"], gallery: ["Gallery", "ग्यालरी"], game: ["Play the game", "खेल"], age: ["Age", "उमेर"], site: ["This website", "यो वेबसाइट"] };
+  const CHIP = { age: ["Age", "उमेर"], summary: ["Quick summary", "छोटो सारांश"], collab: ["Work together", "सहकार्य"], who: ["Who are you?", "तपाईं को हुनुहुन्छ?"], edu: ["Education", "शिक्षा"], ncc: ["NCC", "एनसीसी"], club: ["Science & Technology Club", "विज्ञान क्लब"], lead: ["Leadership", "नेतृत्व"], env: ["Community & environment", "समुदाय र वातावरण"], skills: ["Skills", "सीप"], contact: ["Contact", "सम्पर्क"], insta: ["Instagram", "इन्स्टाग्राम"], cv: ["CV", "सीभी"], where: ["Where are you from?", "कहाँबाट?"], gallery: ["Gallery", "ग्यालरी"], game: ["Play the game", "खेल"], site: ["This website", "यो वेबसाइट"] };
   const UI = {
     en: { btn: "ASK ME", title: "Ask about Safal", sub: "Type a question — I answer right here.", online: "online", ph: "Ask about me…", send: "Send", close: "Close", hello: "Hi, I'm Safal! 👋 Ask me anything about me — school, NCC, the science club, skills or how to reach me.", fallback: "I don't have that on this site yet. Try asking about my education, NCC, leadership, the science club, skills or contact — or email me directly.", more: "Try asking:" },
     ne: { btn: "सोध्नुहोस्", title: "सफललाई सोध्नुहोस्", sub: "प्रश्न लेख्नुहोस् — म यहीँ जवाफ दिन्छु।", online: "अनलाइन", ph: "मेरो बारे सोध्नुहोस्…", send: "पठाउ", close: "बन्द", hello: "नमस्ते, म सफल! 👋 मेरो पढाइ, एनसीसी, विज्ञान क्लब, सीप वा सम्पर्कबारे जे पनि सोध्नुहोस्।", fallback: "यो जानकारी अहिले यो साइटमा छैन। मेरो शिक्षा, एनसीसी, नेतृत्व, विज्ञान क्लब, सीप वा सम्पर्कबारे सोध्नुहोस् — वा सिधै इमेल गर्नुहोस्।", more: "यी सोधेर हेर्नुहोस्:" }
@@ -3126,13 +3140,14 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
   const CARD = {
     edu: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "शिक्षा" : "Education"}</div>
       <div class="sp-row"><i class="sp-dot"></i><div><b>Narayani English Public School</b><span>2067–2080 B.S.</span></div><em>SEE</em></div>
-      <div class="sp-row"><i class="sp-dot"></i><div><b>Narayani Public College</b><span>2080–2082 B.S.</span></div><em>+2</em></div></div>`,
+      <div class="sp-row"><i class="sp-dot"></i><div><b>Narayani Public College</b><span>2080–2082 B.S.</span></div><em>+2</em></div>
+      ${showBE() ? `<div class="sp-row"><i class="sp-dot"></i><div><b>Oxford College of Engineering and Management</b><span>2026–2030 AD · pursuing</span></div><em>B.E. Civil</em></div>` : ""}</div>`,
+    age: () => `<div class="sp-card sp-age"><div class="sp-big">${age()}</div><div><b>${isNe() ? "वर्ष" : "years old"}</b><span>${isNe() ? "जन्म" : "Born"} 30 July 2007</span></div></div>`,
     contact: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "सम्पर्क" : "Get in touch"}</div><div class="sp-btns">
       <a href="mailto:${EMAIL}">✉ ${EMAIL}</a><a href="${IG}" target="_blank" rel="noopener noreferrer">◎ @xxpshuffle</a><a href="cv.html" target="_blank" rel="noopener">↓ CV</a></div></div>`,
     skills: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "सीप" : "Skills"}</div><div class="sp-chips">${(isNe()
       ? ["नेतृत्व", "सञ्चार", "टोली कार्य", "कार्यक्रम समन्वय", "समस्या समाधान", "सार्वजनिक भाषण"]
       : ["Leadership", "Communication", "Teamwork", "Event coordination", "Problem solving", "Public speaking"]).map(t => `<span>${t}</span>`).join("")}</div></div>`,
-    age: () => `<div class="sp-card sp-age"><div class="sp-big">${age()}</div><div><b>${isNe() ? "वर्ष" : "years old"}</b><span>${isNe() ? "जन्म" : "Born"} 30 July 2007</span></div></div>`,
     where: () => `<div class="sp-card"><div class="sp-pin"><i>📍</i><div>Chitwan, Nepal</div></div></div>`,
     gallery: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "ग्यालरी" : "Gallery"}</div><div class="sp-chips">${["Jomsom (Mustang)", "Saga (Bhaktapur)", "Bhaktapur Durbar Square", "Muktinath Temple"].map(t => `<span>📍 ${t}</span>`).join("")}</div></div>`
   };
@@ -3173,7 +3188,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     return { text: typeof v === "function" ? v() : v, chips: e.chips, key: best };
   };
   /* SP upgrade: typo tolerance, synonyms, "more" follow-ups */
-  const SP_SYN = {hobby:"gallery travel",hobbies:"gallery travel",job:"skills",jobs:"skills",work:"ncc leadership club",experience:"ncc leadership club",achievement:"leadership club",achievements:"leadership club",award:"leadership club",projects:"club environment",project:"club environment",phone:"contact email",number:"contact email",whatsapp:"contact",linkedin:"cv",resume:"cv",name:"who",student:"who",qualification:"education",qualifications:"education",university:"education",studies:"education",birthday:"age",birthdate:"age",hometown:"where",address:"where",nature:"environment",climate:"environment",coding:"science technology",programming:"science technology",tech:"science technology",sports:"basketball game",sport:"basketball game",pictures:"gallery",images:"gallery",tour:"gallery travel"};
+  const SP_SYN = {birthday:"age",birthdate:"age",hobby:"gallery travel",hobbies:"gallery travel",job:"skills",jobs:"skills",work:"ncc leadership club",experience:"ncc leadership club",achievement:"leadership club",achievements:"leadership club",award:"leadership club",projects:"club environment",project:"club environment",phone:"contact email",number:"contact email",whatsapp:"contact",linkedin:"cv",resume:"cv",name:"who",student:"who",qualification:"education",qualifications:"education",university:"education",studies:"education",hometown:"where",address:"where",nature:"environment",climate:"environment",coding:"science technology",programming:"science technology",tech:"science technology",sports:"basketball game",sport:"basketball game",pictures:"gallery",images:"gallery",tour:"gallery travel"};
   const spVocab = (() => { const v = new Set(Object.keys(SP_SYN)); for (const k in KB) KB[k].k.forEach(w => norm(w).split(" ").forEach(t => { if (t.length >= 4 && /^[a-z]+$/.test(t)) v.add(t); })); return [...v]; })();
   const spLev = (a, b) => { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; };
   const SP_STOP = new Set(["your","yours","tell","what","about","this","that","with","from","have","show","where","which","there","their","them","they","does","please","like","know","give","more","some","would","could","into","much","many","also","just","here","only","when","will","been","were","than","then","want","need","can","study","food","favourite","favorite","hobby","hobbies","music","movie","movies","song","colour","color"]); // common words are never "corrected"
@@ -3192,32 +3207,22 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     const key = Object.keys(KB).find(k => KB[k].chips === r.chips);
     if (key) {
       spLast = key; spShown = new Set([key]);
-      if (key === "hi" && visitor) r = { text: (isNe() ? "नमस्ते " : "Hello ") + visitor + "! " + r.text.replace(/^[^!]*!\s?/, ""), chips: r.chips };
     }
     return r;
   };
   const answer = async q => {
-    if (SERVER_URL) {
-      try {
-        const r = await fetch(SERVER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, lang: isNe() ? "ne" : "en" }) });
-        const j = await r.json(); if (j && j.answer) return { text: String(j.answer).replace(/</g, "&lt;"), chips: ["who", "edu", "contact"] };
-      } catch (e) { /* fall back to the built-in answers */ }
-    }
     return localAnswer(q);
   };
 
   /* ---------- Widget text (EN / नेपाली) ---------- */
   const W = {
-    en: { btn: "ASK ME", title: "Safal Parajuli", loc: "Chitwan, Nepal", online: "Online", hello: "Hello! 👋 I'm Safal's chat assistant.", q: "Would you like to ask something about Safal?", yes: "Yes", no: "No", askName: "Before we get started, what's your name?", nice: n => `Nice to meet you, ${n}! 😊 What would you like to know about Safal?`, noOk: "No problem! You can tap the chat button anytime to ask.", again: "Ask something now", phName: "Type your name here…", phAsk: "Ask about Safal…", foot: "Personal Assistant Chatbot", tip: "Ask about Safal 👋", refresh: "Restart chat", close: "Close", send: "Send" },
-    ne: { btn: "सोध्नुहोस्", title: "सफल पराजुली", loc: "चितवन, नेपाल", online: "अनलाइन", hello: "नमस्ते! 👋 म सफलको च्याट सहायक हुँ।", q: "के तपाईं सफलको बारेमा केही सोध्न चाहनुहुन्छ?", yes: "हो", no: "होइन", askName: "सुरु गर्नुअघि, तपाईंको नाम के हो?", nice: n => `तपाईंलाई भेटेर खुसी लाग्यो, ${n}! 😊 सफलको बारेमा के जान्न चाहनुहुन्छ?`, noOk: "ठीक छ! जुनसुकै बेला च्याट बटन थिचेर सोध्न सक्नुहुन्छ।", again: "अहिले सोध्नुहोस्", phName: "यहाँ आफ्नो नाम लेख्नुहोस्…", phAsk: "सफलको बारेमा सोध्नुहोस्…", foot: "व्यक्तिगत सहायक च्याटबट", tip: "सफलको बारेमा सोध्नुहोस् 👋", refresh: "फेरि सुरु गर्नुहोस्", close: "बन्द", send: "पठाउ" }
+    en: { title: "Safal Parajuli", loc: "Chitwan, Nepal", online: "Online", phAsk: "Ask about Safal…", foot: "Personal Assistant Chatbot", tip: "Ask about Safal 👋", refresh: "Restart chat", close: "Close", send: "Send" },
+    ne: { title: "सफल पराजुली", loc: "चितवन, नेपाल", online: "अनलाइन", phAsk: "सफलको बारेमा सोध्नुहोस्…", foot: "व्यक्तिगत सहायक च्याटबट", tip: "सफलको बारेमा सोध्नुहोस् 👋", refresh: "फेरि सुरु गर्नुहोस्", close: "बन्द", send: "पठाउ" }
   };
   const X = () => W[isNe() ? "ne" : "en"];
 
   /* ---------- Styles ---------- */
   const css = `
-.ask-btn{display:inline-flex;align-items:center;gap:8px;padding:4px 9px;border:1px solid rgba(255,255,255,.7);font:11px var(--mono,ui-monospace,monospace);letter-spacing:.08em;color:#fff;background:none;cursor:pointer;transition:background .3s,color .3s}
-.ask-btn:hover{background:#fff;color:#111}
-.ask-btn i{width:7px;height:7px;border-radius:50%;background:#16c060;animation:saPulse 1.8s infinite}
 @keyframes saPulse{0%{box-shadow:0 0 0 0 rgba(22,192,96,.6)}70%,100%{box-shadow:0 0 0 7px rgba(22,192,96,0)}}
 .to-top{bottom:100px!important}
 .sa-fab{position:fixed;right:24px;bottom:24px;z-index:99991;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#111 35%,var(--accent,#F47B20));border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 0 var(--accent,#F47B20);cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1)}
@@ -3283,8 +3288,23 @@ html[data-theme="dark"] .sa-form input{background:#262626;color:#eeeae2;border-c
 html[data-theme="dark"] .sa-send.on{background:var(--accent,#F47B20);color:var(--sa-on,#fff)}
 html[data-theme="dark"] .sa-foot b{color:#eeeae2}
 html[data-theme="dark"] .sa-typing i{background:#eeeae2}
-@media(max-width:600px){.sa{inset:0;right:0;bottom:0;width:100%;height:100%;border-radius:0}.sa-fab.open{display:none}.sa-tip{display:none}.to-top{bottom:92px!important}.ask-btn span{display:none}.ask-btn{padding:6px 9px}.ask-btn::after{content:"?";font-weight:900}}
-@media(prefers-reduced-motion:reduce){.sa-fab,.sa-eye,.sa-arm,.ask-btn i,.sa-row,.sa-opt,.sa-typing i{animation:none!important}.sa{transition-duration:.01ms}}
+@media(max-width:600px){.sa{inset:0;right:0;bottom:0;width:100%;height:100%;border-radius:0}.sa-fab.open{display:none}.sa-tip{display:none}.to-top{bottom:92px!important}}
+@media(prefers-reduced-motion:reduce){.sa-fab,.sa-eye,.sa-arm,.sa-row,.sa-opt,.sa-typing i{animation:none!important}.sa{transition-duration:.01ms}}
+/* Ask me: refined look */
+.sa{border-radius:18px;background:#f7f7f5;border:1px solid rgba(17,17,17,.1);font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
+.sa-strip{flex-basis:3px}
+.sa-head{padding:16px 18px;background:linear-gradient(135deg,#14161a,#262a33)}
+.sa-head::before{opacity:.14}
+.sa-b{font-size:14px;line-height:1.6;border:1px solid rgba(17,17,17,.07);box-shadow:0 1px 2px rgba(17,17,17,.06)}
+.sa-row.me .sa-b{background:#1d2027;color:#fff;border-color:transparent;box-shadow:none}
+.sa-opts{flex-direction:row;flex-wrap:wrap;gap:8px}
+.sa-opt{padding:8px 14px;border-width:1px;border-color:rgba(17,17,17,.18);background:#fff;font:600 13px Inter,system-ui,"Noto Sans Devanagari",sans-serif}
+.sa-opt:hover{transform:translateY(-2px)}
+html[data-theme="dark"] .sa{background:#141518;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .sa-b{border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .sa-row.me .sa-b{background:#e9e7e1;color:#111}
+html[data-theme="dark"] .sa-opt{background:#222429}
+@media(max-width:600px){.sa{border-radius:0;border:0}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -3308,11 +3328,6 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
 </svg>`;
   const ICON = { chat: '<svg class="c" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>', x: '<svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' };
 
-  const nb = document.createElement("button");
-  nb.type = "button"; nb.className = "ask-btn"; nb.id = "askBtn"; nb.setAttribute("aria-haspopup", "dialog"); nb.setAttribute("aria-expanded", "false");
-  nb.innerHTML = "<i></i><span></span>";
-  /* ASK ME button removed from the nav (kept detached so the chat code still works) */
-
   const fab = document.createElement("button");
   fab.type = "button"; fab.className = "sa-fab"; fab.id = "saFab"; fab.setAttribute("aria-expanded", "false"); fab.innerHTML = ICON.chat + ICON.x;
   const tip = document.createElement("div"); tip.className = "sa-tip"; tip.setAttribute("aria-hidden", "true");
@@ -3330,7 +3345,7 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
   const photo = new Image(); photo.onload = () => $(".sa-head", box).style.setProperty("--sa-photo", `url("${JOMSOM_PHOTO}")`); photo.src = JOMSOM_PHOTO;
 
   const bodyEl = $("#saBody"), input = $("#saIn"), send = $("#saSend"), av = $("#saAv");
-  let step = "welcome", busy = false, started = false, visitor = "", lastChips = ["who", "edu", "ncc", "club", "skills", "contact"], runId = 0;
+  let step = "welcome", busy = false, started = false, lastChips = ["who", "edu", "ncc", "club", "skills", "contact"], runId = 0;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const now = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   const scroll = () => { bodyEl.scrollTop = bodyEl.scrollHeight; };
@@ -3338,12 +3353,11 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
 
   const paintUi = () => {
     const t = X();
-    $("span", nb).textContent = t.btn; nb.setAttribute("aria-label", t.title);
     fab.setAttribute("aria-label", t.title); tip.textContent = t.tip;
     $(".sa-hd b", box).textContent = t.title; $(".sa-hd small", box).textContent = t.loc + " • " + t.online;
     $("#saRe", box).setAttribute("aria-label", t.refresh); $("#saX", box).setAttribute("aria-label", t.close); send.setAttribute("aria-label", t.send);
     $(".sa-foot", box).innerHTML = esc(t.foot) + " • <b>Safal Parajuli</b>";
-    input.placeholder = step === "name" ? t.phName : t.phAsk;
+    input.placeholder = t.phAsk;
   };
   /* user bubbles use dark text on a light accent (lime) and white text on orange / violet */
   const paintTheme = () => {
@@ -3389,23 +3403,9 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
 
   const welcome = async () => {
     const id = ++runId; step = "welcome"; busy = true; paintUi();
-    let saved = ""; try { saved = localStorage.getItem("spName") || ""; } catch (e) {}
-    if (saved) {
-      visitor = saved; step = "chat"; paintUi();
-      await say(esc(isNe() ? `फेरि स्वागत छ, ${saved}! 👋 आज के जान्न चाहनुहुन्छ?` : `Welcome back, ${saved}! 👋 What would you like to know today?`), id);
-      busy = false; options(topicOptions(["who", "edu", "ncc", "club", "skills", "contact"]), id); return;
-    }
-    await say(esc(X().hello), id); await say(esc(X().q), id);
-    busy = false; options([{ label: X().yes, fn: yes }, { label: X().no, fn: no }], id);
-  };
-  const yes = async label => {
-    const id = runId; userRow(label); busy = true; step = "name"; paintUi();
-    await say(esc(X().askName), id); busy = false; input.focus();
-  };
-  const no = async label => {
-    const id = runId; userRow(label); busy = true;
-    await say(esc(X().noOk), id); busy = false;
-    options([{ label: X().again, fn: yes }], id);
+    step = "chat"; paintUi();
+    await say(esc(isNe() ? "नमस्ते! 👋 म सफलको सहायक हुँ। उनको पृष्ठभूमि, अनुभव, सीप वा सम्पर्कबारे सोध्नुहोस्।" : "Hello! 👋 I'm Safal's assistant. Ask about his background, experience, skills or how to get in touch."), id);
+    busy = false; options(topicOptions(["summary", "edu", "lead", "skills", "contact"]), id);
   };
   const ask = async q => {
     q = String(q || "").trim(); if (!q || busy) return;
@@ -3418,22 +3418,18 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
   const submit = async () => {
     const v = input.value.trim(); if (!v || busy) return;
     input.value = ""; send.classList.remove("on");
-    if (step === "name") {
-      const id = runId; visitor = v.slice(0, 30); try { localStorage.setItem("spName", visitor); } catch (e) {} userRow(visitor); busy = true; step = "chat"; paintUi();
-      await say(esc(X().nice(visitor)), id); busy = false;
-      options(topicOptions(["who", "edu", "ncc", "club", "skills", "contact"]), id);
-    } else if (step === "chat") ask(v);
+    if (step === "chat") ask(v);
   };
-  const reset = () => { runId++; bodyEl.innerHTML = ""; visitor = ""; try { localStorage.removeItem("spName"); } catch (e) {} busy = false; started = true; welcome(); };
+  const reset = () => { runId++; bodyEl.innerHTML = ""; busy = false; started = true; welcome(); };
   const open = () => {
-    box.classList.add("open"); fab.classList.add("open"); fab.setAttribute("aria-expanded", "true"); nb.setAttribute("aria-expanded", "true"); tip.classList.remove("on");
+    box.classList.add("open"); fab.classList.add("open"); fab.setAttribute("aria-expanded", "true"); tip.classList.remove("on");
     if (!started) { started = true; welcome(); }
     setTimeout(() => input.focus(), 450);
   };
-  const close = () => { box.classList.remove("open"); fab.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); nb.setAttribute("aria-expanded", "false"); };
+  const close = () => { box.classList.remove("open"); fab.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); };
   const toggle = () => (box.classList.contains("open") ? close() : open());
 
-  fab.addEventListener("click", toggle); nb.addEventListener("click", toggle);
+  fab.addEventListener("click", toggle);
   $("#saX", box).addEventListener("click", close);
   $("#saRe", box).addEventListener("click", e => { const b = e.currentTarget; b.classList.add("spin"); setTimeout(() => b.classList.remove("spin"), 450); reset(); });
   send.addEventListener("click", submit);
@@ -3445,13 +3441,13 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
     const grow = on => ring.classList.toggle("big", on);
     box.addEventListener("mouseover", e => grow(!!e.target.closest("button,input,a")));
     box.addEventListener("mouseleave", () => grow(false));
-    [fab, nb].forEach(b => { b.addEventListener("mouseenter", () => grow(true)); b.addEventListener("mouseleave", () => grow(false)); });
+    [fab].forEach(b => { b.addEventListener("mouseenter", () => grow(true)); b.addEventListener("mouseleave", () => grow(false)); });
   }
   new MutationObserver(() => { paintUi(); paintTheme(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "style", "data-theme"] });
   paintUi(); paintTheme();
   /* a small hint bubble once per visit */
   try { if (!sessionStorage.getItem("saTip")) { setTimeout(() => { if (!box.classList.contains("open")) { tip.classList.add("on"); sessionStorage.setItem("saTip", "1"); setTimeout(() => tip.classList.remove("on"), 5000); } }, 4000); } } catch (e) {}
-  window.AskSafal = { open, close, ask, get step() { return step; }, get visitor() { return visitor; } };
+  window.AskSafal = { open, close, ask, get step() { return step; } };
 })();
 </script>
 <!-- ============ END: ASK ABOUT SAFAL ============ -->
@@ -3621,24 +3617,6 @@ html[data-theme="dark"] .sa-typing i{background:#eeeae2}
     mark(top > 0 ? best : null);
   }, { threshold: [0, .1, .25, .5, .75, 1], rootMargin: "-30% 0px -30% 0px" });
   ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
-})();
-</script>
-<script id="sp-analytics">
-(() => {
-  /* Cookie-free visitor stats with GoatCounter (free). 1) Sign up at goatcounter.com 2) put your site code here, e.g. "safal" */
-  const GOATCOUNTER_CODE = "";
-  if (!GOATCOUNTER_CODE || navigator.doNotTrack === "1") return;
-  if (location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname)) return;
-  const s = document.createElement("script");
-  s.async = true; s.src = "https://gc.zgo.at/count.js";
-  s.dataset.goatcounter = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count";
-  document.head.appendChild(s);
-  /* count clicks on contact buttons and experience cards as events */
-  document.addEventListener("click", e => {
-    const a = e.target.closest(".contact-link, .experience-card"); if (!a || !window.goatcounter || !goatcounter.count) return;
-    const name = (a.querySelector(".contact-label, h3") || a).textContent.trim().toLowerCase().replace(/\s+/g, "-").slice(0, 40);
-    goatcounter.count({ path: "click-" + name, title: "Click: " + name, event: true });
-  });
 })();
 </script>
 <script id="sp-soothe-js">
