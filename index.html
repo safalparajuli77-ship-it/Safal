@@ -467,19 +467,20 @@ html[data-theme="dark"] .cursor.big{background:#fff}
 .gallery-card:nth-child(3) .gc-front img,.gallery-card:nth-child(4) .gc-front img{transform:scale(1.18)}
 .gallery-card:nth-child(3):hover .gc-front img,.gallery-card:nth-child(4):hover .gc-front img{transform:scale(1.22)}
 .gc-inner{will-change:auto}
-.playground .experience-card.scout-card,.scout-card{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:24px}
-.scout-card>div{flex:1 1 260px}
-.scout-card img{flex:0 1 320px;width:100%;max-height:320px;object-fit:contain;border-radius:18px}
-.scout-card{min-height:300px}
+.playground .experience-card.scout-card,.scout-card{flex-direction:column}
+
+
+
 .playground .scout-card>.scout-pop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px;background:linear-gradient(120deg,color-mix(in srgb,var(--lime) 35%,#f7f9e8),#ffe3cf 55%,#e3dbff);color:#1d1b17;border-radius:inherit;opacity:0;visibility:hidden;translate:0 14px;transition:opacity .35s,translate .35s,visibility .35s}
 .playground .scout-card:hover>.scout-pop,.playground .scout-card:focus>.scout-pop{opacity:1;visibility:visible;translate:0 0}
-.scout-pop>div{max-width:380px;display:flex;flex-direction:column;gap:10px;font:15px/1.6 system-ui,sans-serif}
+.scout-pop>div{max-width:380px;display:flex;flex-direction:column;gap:10px;font:12px/1.5 system-ui,sans-serif}
 .scout-pop small{opacity:.65}
-.scout-pop strong{font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.03em}
-.scout-card .scout-pop img{flex:0 1 180px;min-width:0;max-height:240px;border-radius:0}
+.scout-pop strong{font-size:clamp(28px,3.6vw,48px);line-height:1;letter-spacing:-.03em}
+.scout-card .scout-pop img{flex:0 0 30%;width:30%;height:100%;min-height:0;object-fit:contain}
 .scout-pop .ne,html[lang="ne"] .scout-pop .en{display:none}
 html[lang="ne"] .scout-pop .ne{display:inline}
-@media(max-width:600px){.scout-card{min-height:420px}.playground .scout-card>.scout-pop{flex-direction:column;justify-content:center;padding:20px}.scout-card .scout-pop img{flex:0 0 auto;width:110px;max-height:140px}}
+@media(max-width:600px){.playground .scout-card>.scout-pop{padding:16px;gap:10px}}
+.playground .experience-grid{grid-auto-rows:1fr}
 </style>
 <style id="sp-upgrade">
 /* ---------- Foundations ---------- */
@@ -1450,7 +1451,6 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         <h3>SCOUTING</h3>
         <p>Rover with the R/R Badge. I joined Scouting at school and continue in the Chitwan Smart Scout Crew.</p>
       </div>
-      <img src="scout.png" alt="Safal Parajuli in Scouting" loading="lazy" decoding="async" onerror="this.remove()">
       <div class="scout-pop">
         <div>
           <small><span class="en">Scout</span><span class="ne">स्काउट</span></small>
@@ -1458,7 +1458,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
           <span class="en">Currently serving as a Rover in the Scout movement, developing through service, discipline, teamwork and community involvement.</span>
           <span class="ne">हाल स्काउट अभियानमा रोभरका रूपमा आबद्ध, सेवा, अनुशासन, टोली भावना र सामुदायिक सहभागितामार्फत सिक्दै।</span>
         </div>
-        <img src="scout.png" alt="" loading="lazy" onerror="this.remove()">
+        <img src="scout%20safal.png" alt="Safal Parajuli in Scout uniform" loading="lazy" onerror="this.remove()">
       </div>
     </div>
   </div>
