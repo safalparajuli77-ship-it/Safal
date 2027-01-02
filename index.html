@@ -236,18 +236,7 @@ h1,h2,h3{font-weight:900}
 .paused,.paused *,.paused::before,.paused::after{animation-play-state:paused!important}
 .gallery-section,.education,.skills-section,.playground,.contact{content-visibility:auto;contain-intrinsic-size:auto 100vh}
 
-/* Language switch + Nepali typography (Devanagari needs normal spacing and taller lines) */
 .nav-right{display:flex;align-items:center;gap:18px}
-.lang-btn{padding:4px 9px;border:1px solid rgba(255,255,255,.7);font:11px var(--mono);letter-spacing:.08em;color:#fff}
-html[lang="ne"] :is(.overview-title,.horizontal-title,.education-title,.playground-title,.contact-title,.skill-word,.experience-card h3,.menu-links a,.timeline-title,.overview-copy){letter-spacing:0!important;line-height:1.15!important}
-html[lang="ne"] .overview-title{font-size:clamp(52px,8vw,120px)}
-html[lang="ne"] :is(.horizontal-title,.education-title,.playground-title){font-size:clamp(56px,10vw,150px)}
-html[lang="ne"] .contact-title{font-size:clamp(56px,9vw,130px)}
-html[lang="ne"] .skill-word{font-size:clamp(40px,7vw,100px)}
-html[lang="ne"] .experience-card h3{font-size:clamp(24px,3vw,42px)}
-html[lang="ne"] .menu-links a{font-size:clamp(46px,8vw,120px)}
-html[lang="ne"] .ov-line{padding-top:.12em}
-html[lang="ne"] .name{letter-spacing:0!important;line-height:1.12!important;font-size:clamp(58px,9vw,150px)!important}
 
 /* Gallery photo viewer */
 .gallery-card{cursor:pointer}
@@ -477,10 +466,17 @@ html[data-theme="dark"] .cursor.big{background:#fff}
 .scout-pop small{opacity:.65}
 .scout-pop strong{font-size:clamp(28px,3.6vw,48px);line-height:1;letter-spacing:-.03em}
 .scout-card .scout-pop img{flex:0 0 30%;width:30%;height:100%;min-height:0;object-fit:contain}
-.scout-pop .ne,html[lang="ne"] .scout-pop .en{display:none}
-html[lang="ne"] .scout-pop .ne{display:inline}
 @media(max-width:600px){.playground .scout-card>.scout-pop{padding:16px;gap:10px}}
 .playground .experience-grid{grid-auto-rows:1fr}
+.playground .scout-card .scout-pop img{position:absolute;right:4%;bottom:0;width:38%;height:88%;max-height:none;object-fit:contain;object-position:50% 100%}
+.scout-pop>div{max-width:56%}
+.playground .experience-card:nth-child(6){background:linear-gradient(150deg,color-mix(in srgb,var(--orange) 24%,#fff3ea),color-mix(in srgb,var(--orange) 34%,#ffd9c4)),#ffd9c4}
+.playground .soon-card>.soon-pop{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;border-radius:inherit;background:linear-gradient(150deg,color-mix(in srgb,var(--orange) 24%,#fff3ea),color-mix(in srgb,var(--orange) 34%,#ffd9c4)),#ffd9c4;color:#1d1b17;font:600 18px system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.playground .soon-card:hover>.soon-pop,.playground .soon-card:focus>.soon-pop{opacity:1;visibility:visible}
+.soon-pop i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(29,27,23,.18);border-top-color:#1d1b17;animation:soonSpin .9s linear infinite}
+@keyframes soonSpin{to{transform:rotate(360deg)}}
+.gallery-card:nth-child(3) .gc-front img{transform:scale(1.32)}
+.gallery-card:nth-child(3):hover .gc-front img{transform:scale(1.36)}
 </style>
 <style id="sp-upgrade">
 /* ---------- Foundations ---------- */
@@ -504,8 +500,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#121212}
 
 /* ---------- Navigation: bigger touch targets, calmer hover ---------- */
 .nav{padding-top:max(20px,env(safe-area-inset-top));padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}
-.lang-btn,.menu-button{min-height:34px;transition:background .3s var(--sp-ease),color .3s var(--sp-ease),transform .3s var(--sp-ease)}
-.lang-btn:hover,.menu-button:hover{background:#fff;color:#111}
+.menu-button{min-height:34px;transition:background .3s var(--sp-ease),color .3s var(--sp-ease),transform .3s var(--sp-ease)}
+.menu-button:hover{background:#fff;color:#111}
 .menu-button{padding:4px 10px;border:1px solid rgba(255,255,255,.7)}
 .clock{transition:transform .4s var(--sp-ease)}
 .clock:hover{transform:rotate(-6deg) scale(1.06)}
@@ -595,7 +591,7 @@ html[data-theme="dark"] .skill-word:hover{color:var(--lime)}
 /* ---------- Phones ---------- */
 @media(max-width:700px){
   .nav{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-  .lang-btn,.menu-button{min-height:40px}
+  .menu-button{min-height:40px}
   .hero{min-height:100svh}
   .hero-info{font-size:10px}
   .overview-copy .ov-copy-line{padding:.22em 0}
@@ -783,7 +779,6 @@ html[data-theme="dark"] body .sa-send{background:#3a3a3a}
 .role.swap{filter:blur(4px)}
 .timeline-title{transition:letter-spacing .5s var(--sp-ease)}
 .timeline-item:hover .timeline-title{letter-spacing:.015em}
-html[lang="ne"] .timeline-item:hover .timeline-title{letter-spacing:0}
 .menu-links a{transition:transform .5s var(--sp-ease),letter-spacing .5s var(--sp-ease)}
 @media(prefers-reduced-motion:no-preference){
   .overview-copy .ov-copy-line{transition:letter-spacing .5s var(--sp-ease),padding-left .5s var(--sp-ease)}
@@ -1064,7 +1059,7 @@ html[data-theme="dark"] .hero-info{border-top-color:rgba(238,234,226,.28)}
 .footer{background:linear-gradient(180deg,#17171d,#111116),#14141a;letter-spacing:.08em}
 /* ===== Soothing skin, part 3: Menu, Clock, Chat (light touches, no heavy blur layers) ===== */
 /* ---------- NAV + MENU ---------- */
-.menu-button,.lang-btn{border-radius:999px;padding:6px 15px;transition:background .5s var(--calm),color .5s var(--calm)}
+.menu-button{border-radius:999px;padding:6px 15px;transition:background .5s var(--calm),color .5s var(--calm)}
 .clock:hover{transform:scale(1.05)}
 .menu{background:radial-gradient(46% 50% at 80% 12%,rgba(255,255,255,.6),transparent 70%),radial-gradient(50% 54% at 6% 94%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%),linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,#fff8ef),color-mix(in srgb,var(--accent) 38%,#ffe7d5)),#ffe3cf;
   transform:none;opacity:0;clip-path:circle(0% at calc(100% - 64px) 38px);transition:clip-path 1.15s var(--calm),opacity .8s var(--calm),visibility 1.15s}
@@ -1282,7 +1277,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         <circle cx="50" cy="50" r="4" fill="#111"/>
       </svg>
       <span class="clock-digital" id="clockDigital"></span>
-    </div><button class="lang-btn" id="langBtn" type="button" aria-label="नेपालीमा हेर्नुहोस्">नेपाली</button><button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="menu">MENU +</button></div>
+    </div><button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="menu">MENU +</button></div>
 </nav>
 
 <div class="menu" id="menu">
@@ -1453,13 +1448,21 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       </div>
       <div class="scout-pop">
         <div>
-          <small><span class="en">Scout</span><span class="ne">स्काउट</span></small>
-          <strong><span class="en">ROVER</span><span class="ne">रोभर</span></strong>
-          <span class="en">Currently serving as a Rover in the Scout movement, developing through service, discipline, teamwork and community involvement.</span>
-          <span class="ne">हाल स्काउट अभियानमा रोभरका रूपमा आबद्ध, सेवा, अनुशासन, टोली भावना र सामुदायिक सहभागितामार्फत सिक्दै।</span>
+          <small>Scout</small>
+          <strong>ROVER</strong>
+          Currently serving as a Rover in the Scout movement, developing through service, discipline, teamwork and community involvement.
+          
         </div>
         <img src="scout%20safal.png" alt="Safal Parajuli in Scout uniform" loading="lazy" onerror="this.remove()">
       </div>
+    </div>
+    <div class="experience-card soon-card reveal" tabindex="0">
+      <span class="experience-number">06</span>
+      <div>
+        <h3>MERO MECHANIC</h3>
+        <p>Currently working with Mero Mechanic.</p>
+      </div>
+      <div class="soon-pop" aria-hidden="true"><i></i><b>Coming soon…</b></div>
     </div>
   </div>
 </section>
@@ -1557,7 +1560,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
   /* Marquee: build from one repeated phrase */
   const buildMarquee = () => {
-    const ph = lang === "ne" ? "सफल पराजुली × " : "SAFAL PARAJULI × ";
+    const ph = "SAFAL PARAJULI × ";
     $("#marqueeTrack").innerHTML = `<span>${ph.repeat(24)}</span><span>${ph.repeat(24)}</span>`;
   };
   buildMarquee();
@@ -1631,7 +1634,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
   const menu = $("#menu"), btn = $("#menuButton");
   const setMenu = open => {
     menu.classList.toggle("open", open);
-    btn.textContent = lang === "ne" ? (open ? "बन्द ×" : "मेनु +") : (open ? "CLOSE ×" : "MENU +");
+    btn.textContent = (open ? "CLOSE ×" : "MENU +");
     btn.setAttribute("aria-expanded", open);
     document.body.style.overflow = open ? "hidden" : "";
   };
@@ -1678,7 +1681,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
 
   /* Rotating role word in the hero */
   const role = $("#role");
-  const roleWords = { en: ["LEADER", "CADET", "ORGANIZER", "SPEAKER", "BUILDER"], ne: ["नेता", "क्याडेट", "आयोजक", "वक्ता", "निर्माता"] };
+  const roleWords = { en: ["LEADER", "CADET", "ORGANIZER", "SPEAKER", "BUILDER"] };
   let wi = 0;
   if (!reduced) setInterval(() => {
     role.classList.add("swap");
@@ -1720,7 +1723,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       root.style.setProperty("--accent", accent);
       swatches.forEach(b => b.setAttribute("aria-pressed", b.dataset.accent === accent));
       modeBtn.setAttribute("aria-pressed", dark);
-      modeBtn.textContent = lang === "ne" ? (dark ? "उज्यालो मोड" : "अँध्यारो मोड") : (dark ? "LIGHT MODE" : "DARK MODE");
+      modeBtn.textContent = (dark ? "LIGHT MODE" : "DARK MODE");
       if (metaTheme) metaTheme.setAttribute("content", dark ? "#141414" : "#eeeae2");
     };
     swatches.forEach(b => b.addEventListener("click", () => {
@@ -1769,7 +1772,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (busy) return; busy = true;
       const toast = document.createElement("div");
       toast.className = "egg-toast";
-      toast.textContent = lang === "ne" ? "🎉 कोनामी कोड खुल्यो! +30 ज्यान" : "🎉 KONAMI CODE UNLOCKED! +30 LIVES";
+      toast.textContent = "🎉 KONAMI CODE UNLOCKED! +30 LIVES";
       document.body.appendChild(toast);
       let cv = null;
       if (!reduced) {
@@ -1816,7 +1819,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (busy) return; busy = true;
       const toast = document.createElement("div");
       toast.className = "egg-toast";
-      toast.textContent = lang === "ne" ? "🏀 तपाईंले #47 भेट्टाउनुभयो!" : "🏀 YOU FOUND #47. NOTHING BUT NET!";
+      toast.textContent = "🏀 YOU FOUND #47. NOTHING BUT NET!";
       document.body.appendChild(toast);
       const n = reduced ? 0 : 28;
       for (let i = 0; i < n; i++) {
@@ -1897,9 +1900,9 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     buildFmt();
     const applyText = () => {
       const ne = lang === "ne";
-      $("span", btnD).textContent = ne ? "डिजिटल" : "Digital";
-      $("span", btnA).textContent = ne ? "एनालग" : "Analog";
-      exit.textContent = ne ? "पूर्ण स्क्रिन बन्द गर्नुहोस्" : "Exit Full screen";
+      $("span", btnD).textContent = "Digital";
+      $("span", btnA).textContent = "Analog";
+      exit.textContent = "Exit Full screen";
     };
     const paintMode = () => {
       digital.classList.toggle("on", mode === "digital"); analog.classList.toggle("on", mode === "analog");
@@ -1918,7 +1921,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       dateEl.textContent = d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       const off = -d.getTimezoneOffset(), a = Math.abs(off);
       zoneEl.textContent = "UTC" + (off >= 0 ? "+" : "-") + Math.floor(a / 60) + (a % 60 ? ":" + String(a % 60).padStart(2, "0") : "") + (tz ? " · " + tz.replace(/_/g, " ") : "");
-      npEl.textContent = (!inNepal && fmtNp) ? (lang === "ne" ? "नेपाल समय " : "NEPAL TIME ") + fmtNp.format(d) : "";
+      npEl.textContent = (!inNepal && fmtNp) ? ( "NEPAL TIME ") + fmtNp.format(d) : "";
     };
     const render = () => {
       const d = new Date();
@@ -1988,76 +1991,6 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     });
   })();
 
-  /* English / नेपाली */
-  const NE = [
-    [".logo", ["सफल पराजुली®"]],
-    [".photo-meta", ["सफल पराजुली / 2026"]],
-    [".footer span:nth-child(1)", ["सफल पराजुली®"]],
-    [".menu-links a", ["परिचय", "ग्यालरी", "शिक्षा", "सीप", "अनुभव", "सम्पर्क"]],
-    [".counter-small", ["समय बितेको"]],
-    [".counter-unit", ["दिन", "घण्टा", "मिनेट", "सेकेन्ड"]]
-    [".section-number", ["00 / सुरुवात", "01 / परिचय", "02 / ग्यालरी", "03 / शिक्षा", "04 / सीप", "05 / अनुभव", "06 / सम्पर्क"]],
-    ["#iam", ["म एक"]],
-    [".hero-info > span:last-child", ["नेपाल / चितवन"]],
-    [".ov-word", ["नमस्ते।", "म", "सफल हुँ।"]],
-    [".ov-copy-line", ["अनुशासनले क्याडेट।", "जिज्ञासाले खोजकर्ता।", "रोजाइले नेता।"]],
-    [".horizontal-title", ["मेरो<br>ग्यालरी।"]],
-    [".education-title", ["सिक।<br>बनाऊ।<br>दोहोर्याऊ।"]],
-    [".timeline-title", ["नारायणी इङ्ग्लिस पब्लिक स्कुल", "नारायणी पब्लिक कलेज", "अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्ट"]],
-    [".skill-word", ["नेतृत्व", "सञ्चार", "टोली कार्य", "कार्यक्रम समन्वय", "समस्या समाधान", "सार्वजनिक वक्तृत्व"]],
-    [".playground-title", ["मैले<br>गरेका<br>कामहरू।"]],
-    [".experience-card h3", ["एनसीसी", "सामुदायिक तथा वातावरणीय पहलहरू", "विद्यार्थी नेतृत्व", "विज्ञान र प्रविधि", "स्काउटिङ"]],
-    [".experience-card p", [
-      "राष्ट्रिय क्याडेट कोर (एनसीसी) मा सहभागी भई तालिम र गतिविधिमार्फत अनुशासन, टोली भावना, जिम्मेवारी र नेतृत्व सिकेँ।",
-      "समस्या देख्नुहोस्। काम गर्ने निर्णय लिनुहोस्।",
-      "विद्यार्थी नेतृत्वका भूमिकामा रहेर सहपाठीहरूको प्रतिनिधित्व र सहयोगको जिम्मेवारी लिएँ।",
-      "विज्ञान, प्रविधि र टोली कार्यसँग सिकाइलाई जोड्ने गतिविधिहरूमा सक्रिय रूपमा सहभागी भएँ।", "आर/आर ब्याज प्राप्त रोभर। विद्यालय तहबाट स्काउटमा आबद्ध भई हाल चितवन स्मार्ट स्काउट क्रुमा निरन्तर।"]],
-    [".experience-open", [
-      'एनसीसी हेर्नुहोस् <span aria-hidden="true">↗</span>',
-      'पहलहरू हेर्नुहोस् <span aria-hidden="true">↗</span>',
-      'विद्यार्थी नेतृत्व हेर्नुहोस् <span aria-hidden="true">↗</span>',
-      'विज्ञान र प्रविधि हेर्नुहोस् <span aria-hidden="true">↗</span>']],
-    [".contact-title", ["आउनुहोस्<br>जोडिऔँ।"]],
-    [".contact-label", ["इमेल", "INSTAGRAM", "LINKEDIN", "सीभी हेर्नुहोस्"]],
-    [".footer span:nth-child(2)", ["डिजाइन / विकास: सफल"]],
-    [".mt-label", ["थिम"]],
-  ];
-  const applyLang = l => NE.forEach(([sel, arr]) => $$(sel).forEach((el, i) => {
-    if (arr[i] == null) return;
-    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
-    el.innerHTML = l === "ne" ? arr[i] : el.dataset.en;
-  }));
-  const NAME_NE = [["स", "फ", "ल"], ["प", "रा", "जु", "ली"]];
-  const applyName = l => $$(".name-row").forEach((row, k) => $$(".letter", row).forEach((sp, i) => {
-    if (sp.dataset.en === undefined) sp.dataset.en = sp.textContent;
-    if (l === "ne" && NAME_NE[k][i] !== undefined) { sp.textContent = NAME_NE[k][i]; sp.style.display = ""; }
-    else if (l === "ne") sp.style.display = "none";
-    else { sp.textContent = sp.dataset.en; sp.style.display = ""; }
-  }));
-  const langBtn = $("#langBtn");
-  function setLang(l, save) {
-    lang = l;
-    document.documentElement.lang = l;
-    applyLang(l);
-    applyName(l);
-    buildMarquee();
-    $(".name").setAttribute("aria-label", l === "ne" ? "सफल पराजुली" : "Safal Parajuli");
-    $(".overview-title").setAttribute("aria-label", l === "ne" ? "नमस्ते। म सफल हुँ।" : "Hello. I’m Safal.");
-    langBtn.textContent = l === "ne" ? "EN" : "नेपाली";
-    langBtn.setAttribute("aria-label", l === "ne" ? "Switch to English" : "नेपालीमा हेर्नुहोस्");
-    const isOpen = menu.classList.contains("open");
-    btn.textContent = l === "ne" ? (isOpen ? "बन्द ×" : "मेनु +") : (isOpen ? "CLOSE ×" : "MENU +");
-    wi = 0; role.textContent = roleWords[l][0];
-    gameRefresh();
-    themeRefresh();
-    galleryRefresh();
-    if (save) { try { localStorage.setItem("lang", l); } catch (e) {} }
-  }
-  langBtn.addEventListener("click", () => setLang(lang === "ne" ? "en" : "ne", true));
-  let savedLang = null;
-  try { savedLang = localStorage.getItem("lang"); } catch (e) {}
-  if (savedLang === "ne") setLang("ne");
-
   /* Gallery photo viewer */
   (() => {
     const cards = $$(".gallery-card"), lb = $("#lightbox"), img = $("img", lb), cap = $("figcaption", lb);
@@ -2070,7 +2003,6 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     };
     const openLb = i => { show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; $(".lb-close", lb).focus(); };
     const closeLb = () => { lb.classList.remove("open"); document.body.style.overflow = ""; cards[idx].focus(); };
-    const THEME_NE = { Mountains: "हिमाल", Culture: "संस्कृति", Heritage: "सम्पदा", Pilgrimage: "तीर्थ" };
     const backPaint = [];
     cards.forEach((c, i) => {
       const loc = c.dataset.location || "Chitwan, Nepal";
@@ -2081,10 +2013,10 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       const theme = c.dataset.theme || "";
       backPaint.push(() => {
         const ne = lang === "ne";
-        $(".gb-k1", back).textContent = ne ? "स्थान" : "LOCATION";
-        $(".gb-k2", back).textContent = ne ? "विषय" : "THEME";
+        $(".gb-k1", back).textContent = "LOCATION";
+        $(".gb-k2", back).textContent = "THEME";
         $("b", back).textContent = loc;
-        $(".gb-theme", back).textContent = ne ? (THEME_NE[theme] || theme) : theme;
+        $(".gb-theme", back).textContent = theme;
         $(".gb-k2", back).hidden = $(".gb-theme", back).hidden = !theme;
       });
       const inner = document.createElement("div"); inner.className = "gc-inner"; inner.append(front, back); c.appendChild(inner);
@@ -2121,9 +2053,9 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     let timer = 0;
     const idle = () => {
       wrap.classList.remove("copied");
-      hint.textContent = lang === "ne" ? "इमेल ठेगाना" : "EMAIL ADDRESS";
-      copyBtn.textContent = lang === "ne" ? "इमेल कपी" : "COPY EMAIL";
-      openLink.textContent = lang === "ne" ? "मेल खोल्नुहोस् ↗" : "OPEN MAIL ↗";
+      hint.textContent = "EMAIL ADDRESS";
+      copyBtn.textContent = "COPY EMAIL";
+      openLink.textContent = "OPEN MAIL ↗";
     };
     ["mouseenter", "focusin"].forEach(ev => wrap.addEventListener(ev, () => { if (!wrap.classList.contains("copied")) idle(); }));
     // touch screens have no hover: first tap opens the dropdown instead of the mail app
@@ -2140,7 +2072,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         t.remove();
       }
       wrap.classList.add("copied");
-      const done = lang === "ne" ? "कपी भयो ✓" : "COPIED ✓";
+      const done = "COPIED ✓";
       hint.textContent = done; copyBtn.textContent = done;
       clearTimeout(timer);
       timer = setTimeout(idle, 1800);
@@ -2254,7 +2186,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       lineN = n; X0 = l.x; ANG = l.a * Math.PI / 180; calcVP(); pickView(force);
       if (lastArcLine !== n) lastArc = [];
       paintField(n, mixedRound && !force);
-      if (mixedRound && !force) popups.push({ t: n + (lang === "ne" ? " अंक लाइन" : " POINT LINE"), c: n === 3 ? "#111" : "#0b6b2e", x: (viewMode === "north" || viewMode === "south") ? 200 : l.x + 80, y: (viewMode === "north" || viewMode === "south") ? 215 : Y0 - 110, life: 1.1 });
+      if (mixedRound && !force) popups.push({ t: n + ( " POINT LINE"), c: n === 3 ? "#111" : "#0b6b2e", x: (viewMode === "north" || viewMode === "south") ? 200 : l.x + 80, y: (viewMode === "north" || viewMode === "south") ? 215 : Y0 - 110, life: 1.1 });
     };
 
     let open = false, raf = 0, last = 0, tStart = 0, timers = [];
@@ -2279,19 +2211,19 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     /* Daily challenge: 100 built-in challenges (mixes of modifiers), a new one every day, ONE attempt per day */
     /*DAILY-GEN-START*/
     const MODS = [
-      { id: "fast", en: "FAST METER", ne: "छिटो मिटर", hard: 1, speed: 1.8 },
-      { id: "nogrit", en: "NO GRIT BONUS", ne: "ग्रिट बोनस छैन", hard: 1, noGrit: true },
-      { id: "gale", en: "GALE WINDS", ne: "आँधी हावा", hard: 1, wind: 1.8 },
-      { id: "clock", en: "3-SEC CLOCK", ne: "३ सेकेन्ड घडी", hard: 1, clock: 3000 },
-      { id: "tiny", en: "TINY RIM", ne: "सानो रिम", hard: 1, half: 23 },
-      { id: "moving", en: "MOVING HOOP", ne: "चल्ने घेरा", hard: 1, hoop: true },
-      { id: "moon", en: "MOON GRAVITY", ne: "चन्द्र गुरुत्व", g: .7 },
-      { id: "lead", en: "LEAD BALL", ne: "भारी बल", hard: 1, g: 1.35 },
-      { id: "mini", en: "MINI BALL", ne: "सानो बल", hard: 1, ball: 17 },
-      { id: "big", en: "BIG BALL", ne: "ठूलो बल", hard: 1, ball: 27 },
-      { id: "wide", en: "WIDE RIM", ne: "फराकिलो रिम", half: 38 },
-      { id: "spring", en: "SPRING RIM", ne: "उफ्रने रिम", rest: 1.95 },
-      { id: "soft", en: "SOFT RIM", ne: "नरम रिम", rest: 1.2 }
+      { id: "fast", en: "FAST METER", hard: 1, speed: 1.8 },
+      { id: "nogrit", en: "NO GRIT BONUS", hard: 1, noGrit: true },
+      { id: "gale", en: "GALE WINDS", hard: 1, wind: 1.8 },
+      { id: "clock", en: "3-SEC CLOCK", hard: 1, clock: 3000 },
+      { id: "tiny", en: "TINY RIM", hard: 1, half: 23 },
+      { id: "moving", en: "MOVING HOOP", hard: 1, hoop: true },
+      { id: "moon", en: "MOON GRAVITY", g: .7 },
+      { id: "lead", en: "LEAD BALL", hard: 1, g: 1.35 },
+      { id: "mini", en: "MINI BALL", hard: 1, ball: 17 },
+      { id: "big", en: "BIG BALL", hard: 1, ball: 27 },
+      { id: "wide", en: "WIDE RIM", half: 38 },
+      { id: "spring", en: "SPRING RIM", rest: 1.95 },
+      { id: "soft", en: "SOFT RIM", rest: 1.2 }
     ];
     const CLASH = [["mini", "big"], ["tiny", "wide"], ["moon", "lead"], ["spring", "soft"]]; // never mixed
     const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -2323,7 +2255,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     if (dailyOn && doneToday()) dailyOn = false;
     let dailyStarted = false, prevLevel = null, dSwish = 0, dCombo = 0;
     const rule = () => dailyOn ? DAILIES[dailyIdx()] : null;
-    const ruleName = () => { const r = rule(); return r ? r[lang === "ne" ? "ne" : "en"] : ""; };
+    const ruleName = () => { const r = rule(); return r ? r[ "en"] : ""; };
     const applyRule = () => {
       const r = rule();
       if (r && level !== "pro") { prevLevel = prevLevel || level; level = "pro"; loadBest(); } // the daily is always played on Pro
@@ -2346,44 +2278,44 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (prevLevel) { level = prevLevel; prevLevel = null; loadBest(); }
       return res;
     };
-    const saveDaily = () => { if (!dailyOn) return ""; finalizeDaily(false); return lang === "ne" ? "  ·  दैनिक पूरा" : "  ·  DAILY COMPLETE"; };
+    const saveDaily = () => { if (!dailyOn) return ""; finalizeDaily(false); return "  ·  DAILY COMPLETE"; };
     /* Badges (saved on this device) */
     const BADGES = {
-      first3: { en: "Perfect 3/3", ne: "पूर्ण ३/३" }, swish5: { en: "5 swishes in a row", ne: "लगातार ५ स्विश" },
-      grit20: { en: "Never Give Up (20 grit)", ne: "हार नमान्ने (२० प्रयास)" }, mvp: { en: "MVP 4/4", ne: "एमभिपी ४/४" },
-      legend3: { en: "Legend 3/3", ne: "लेजेन्ड ३/३" }, clutch: { en: "Clutch: scored under 1s", ne: "अन्तिम क्षणको गोल" }, daily: { en: "Daily finisher", ne: "दैनिक पूरा" },
-      iron: { en: "Iron Man: scored off the rim", ne: "रिममा लागेर गोल" }, bank: { en: "Bank shot: off the backboard", ne: "ब्याकबोर्ड गोल" },
-      moon: { en: "Moonshot: max power", ne: "चन्द्र शट" }, hothand: { en: "Hot hand: grit bonus", ne: "तातो हात" },
-      fire: { en: "Fire starter: fiery shot made", ne: "आगोको गोल" }
+      first3: { en: "Perfect 3/3" }, swish5: { en: "5 swishes in a row" },
+      grit20: { en: "Never Give Up (20 grit)" }, mvp: { en: "MVP 4/4" },
+      legend3: { en: "Legend 3/3" }, clutch: { en: "Clutch: scored under 1s" }, daily: { en: "Daily finisher" },
+      iron: { en: "Iron Man: scored off the rim" }, bank: { en: "Bank shot: off the backboard" },
+      moon: { en: "Moonshot: max power" }, hothand: { en: "Hot hand: grit bonus" },
+      fire: { en: "Fire starter: fiery shot made" }
     };
     let badges = {}; try { badges = JSON.parse(localStorage.getItem("shotBadges")) || {}; } catch (e) {}
     const BICON = { first3: "🎯", swish5: "💦", grit20: "💪", mvp: "🏆", legend3: "👑", clutch: "⏱️", daily: "📅", iron: "🔔", bank: "📐", moon: "🚀", hothand: "🔥", fire: "☄️" };
     const BDESC = {
-      first3: { en: "Score all 3 shots in one round.", ne: "एउटै राउन्डमा तीनै शट गोल गर्नुहोस्।" },
-      swish5: { en: "Hit 5 clean swishes in a row.", ne: "लगातार ५ वटा सफा स्विस गर्नुहोस्।" },
-      grit20: { en: "Build up 20 grit by taking shots, hit or miss.", ne: "शट लिएर २० ग्रिट जम्मा गर्नुहोस्।" },
-      mvp: { en: "Score 4/4 including the fiery bonus shot.", ne: "आगोको बोनस शटसहित ४/४ गोल गर्नुहोस्।" },
-      legend3: { en: "Score 3 or more in a round on Legend.", ne: "लेजेन्डमा एक राउन्डमा ३ वा बढी गोल गर्नुहोस्।" },
-      clutch: { en: "Score with under 1 second left on the shot clock.", ne: "शट क्लक १ सेकेन्डभन्दा कम बाँकी हुँदा गोल गर्नुहोस्।" },
-      daily: { en: "Finish a round with the daily challenge on.", ne: "दैनिक चुनौती खोलेर राउन्ड पूरा गर्नुहोस्।" },
-      iron: { en: "Score a shot that touches the rim first.", ne: "रिममा छोएर गोल हुने शट गर्नुहोस्।" },
-      bank: { en: "Score a shot that bounces off the backboard.", ne: "ब्याकबोर्डबाट फर्किएर गोल गर्नुहोस्।" },
-      moon: { en: "Launch a max-power shot over the page.", ne: "पूरा शक्तिको शट पेजभन्दा माथि पठाउनुहोस्।" },
-      hothand: { en: "Earn the wider-rim grit bonus.", ne: "फराकिलो रिमको ग्रिट बोनस कमाउनुहोस्।" },
-      fire: { en: "Make the fiery 4th shot.", ne: "आगोको चौथो शट गोल गर्नुहोस्।" }
+      first3: { en: "Score all 3 shots in one round." },
+      swish5: { en: "Hit 5 clean swishes in a row." },
+      grit20: { en: "Build up 20 grit by taking shots, hit or miss." },
+      mvp: { en: "Score 4/4 including the fiery bonus shot." },
+      legend3: { en: "Score 3 or more in a round on Legend." },
+      clutch: { en: "Score with under 1 second left on the shot clock." },
+      daily: { en: "Finish a round with the daily challenge on." },
+      iron: { en: "Score a shot that touches the rim first." },
+      bank: { en: "Score a shot that bounces off the backboard." },
+      moon: { en: "Launch a max-power shot over the page." },
+      hothand: { en: "Earn the wider-rim grit bonus." },
+      fire: { en: "Make the fiery 4th shot." }
     };
-    const TIERS = [1, 5, 15, 40], TNAME = ["BRONZE", "SILVER", "GOLD", "PLATINUM"], TNE = ["कांस्य", "रजत", "स्वर्ण", "प्लेटिनम"];
+    const TIERS = [1, 5, 15, 40], TNAME = ["BRONZE", "SILVER", "GOLD", "PLATINUM"], TNE = [];
     const tierOf = n => TIERS.filter(t => n >= t).length; // earn a badge 1 / 5 / 15 / 40 times to level it up
     const fmtN = n => n > 999 ? "999+" : "×" + n;
     const paintBadges = () => { // compact medal grid: icons only, details live in the tooltip
       const ul = court.querySelector("#cBadgeList"); if (!ul) return;
-      const keys = Object.keys(BADGES), ne = lang === "ne", L = ne ? "ne" : "en";
+      const keys = Object.keys(BADGES), ne = lang === "ne", L = "en";
       const got = keys.filter(k => badges[k]).length;
-      court.querySelector("#cBadgesT").textContent = (ne ? "उपलब्धि" : "ACHIEVEMENTS") + "  ·  " + got + "/" + keys.length;
+      court.querySelector("#cBadgesT").textContent = ( "ACHIEVEMENTS") + "  ·  " + got + "/" + keys.length;
       let html = '<li class="rankbar"><span><i style="width:' + Math.round(got / keys.length * 100) + '%"></i></span></li><li class="mgrid">';
       keys.forEach(k => {
         const n = badges[k] | 0, t = tierOf(n), nx = TIERS[t], d = BDESC[k] || {};
-        const tip = BADGES[k][L] + " — " + (d[L] || d.en || "") + (n ? "  [" + (ne ? TNE[t - 1] : TNAME[t - 1]) + (nx ? " " + n + "/" + nx : " MAX") + "]" : "");
+        const tip = BADGES[k][L] + " — " + (d[L] || d.en || "") + (n ? "  [" + ( TNAME[t - 1]) + (nx ? " " + n + "/" + nx : " MAX") + "]" : "");
         html += `<span class="mdl t${t}${fresh.has(k) ? " new" : ""}" role="img" title="${tip}" aria-label="${tip}"><span class="bm"><i>${n ? BICON[k] : "🔒"}</i></span>${n > 1 ? `<em class="mn">×${fmtN(n).replace("×", "")}</em>` : ""}</span>`;
       });
       ul.innerHTML = html + "</li>";
@@ -2392,10 +2324,10 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (n > 1 && !TIERS.includes(n)) { if (typeof badgeBtn !== "undefined" && badgeBtn) { badgeBtn.classList.remove("pulse"); void badgeBtn.offsetWidth; badgeBtn.classList.add("pulse"); } return; }
       const ne = lang === "ne", el = document.createElement("div");
       el.className = "sp-award"; el.setAttribute("role", "status");
-      const t = tierOf(n), up = n > 1 && TIERS.includes(n), lab = ne ? (up ? TNE[t - 1] + " स्तर" : "नयाँ पुरस्कार") : up ? "TIER UP · " + TNAME[t - 1] : n > 1 ? "AWARD EARNED AGAIN" : "NEW AWARD";
+      const t = tierOf(n), up = n > 1 && TIERS.includes(n), lab = up ? "TIER UP · " + TNAME[t - 1] : n > 1 ? "AWARD EARNED AGAIN" : "NEW AWARD";
       el.className += " t" + t;
       el.innerHTML = `<i>${BICON[id]}</i><span><small>${lab}</small><b></b></span>`;
-      el.querySelector("b").textContent = BADGES[id][ne ? "ne" : "en"] + (n > 1 ? " " + fmtN(n) : "");
+      el.querySelector("b").textContent = BADGES[id][ "en"] + (n > 1 ? " " + fmtN(n) : "");
       if (!card.hidden) el.style.top = card.offsetHeight + 12 + "px";
       court.appendChild(el); setTimeout(() => el.remove(), 2600);
       sfx("award");
@@ -2432,23 +2364,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         mvpSub: "PERFECT 4/4 · FIERY BALL", mvpCount: n => `RELOADING IN ${n}s`,
         firePrompt: "🔥 3/3 UNLOCKED! Shoot the 4th FIERY BALL for the ultimate point!",
         fireMake: "🔥 FIERY BALL BUCKET! MVP STATUS ACHIEVED 🏆",
-        final: n => `${n}/${bonusUnlocked ? 4 : 3}. ${["Cold night. Shake it off!", "Rookie. A bucket is a bucket.", "Starter material. One short!", "Perfect 3/3, but the fiery ball got away!", "MVP! Perfect 4/4 with the Fiery Ball 🏆"][n]}` },
-      ne: { score: "अंक", best: "उत्कृष्ट", streak: "लगातार", acc: "सटीक", again: "फेरि खेल्नुहोस्", easy: "सजिलो", pro: "प्रो", legend: "लेजेन्ड", sndOn: "आवाज खुला", sndOff: "आवाज बन्द", newbest: "नयाँ उत्कृष्ट! 🔥",
-        start: "३ शट। मार्कर कालो भागमा हुँदा क्लिक गर्नुहोस्। रातो छेउ = कमजोर/रकेट। ३/३ मा चौथो आगोको बल खुल्छ!",
-        shot: n => n === 3 ? "अन्तिम शट! गोल बनाउनुहोस्!" : "शट 2 / 3। लय समात्नुहोस्",
-        swish: ["वाह! जालमै! 🔥", "गोल! +1", "तीन अंक! शानदार! +1", "ठ्याक्कै निशाना! +1"],
-        rim: ["रिममा लागेर बाहिर! अलि नजिक!", "अलिकति मात्र चुक्यो!", "भित्र पसेर निस्कियो! फेरि!"],
-        short: ["छोटो भयो! अलि बल लगाउनुहोस्", "बल पुगेन! अलि जोडले हान्नुहोस्"],
-        long: ["धेरै जोडले! अलि सजिलो गर्नुहोस्", "लामो भयो! अलि कम बल लगाउनुहोस्"],
-        low: ["धेरै कमजोर! एक पटक उछिएर रोकियो", "बल हातबाटै खस्यो। एक बाउन्स मात्र"],
-        gone: ["रकेट! बल मैदानबाहिर 🚀", "धेरै जोड! बल स्क्रिनबाट बाहिर"],
-        air: ["चुक्यो! दर्शकहरू छक्क परे", "केही लागेन! अर्को पटक!"],
-        daily: "दैनिक", badges: "ब्याज", share: "सेयर", copied: "स्कोर कपी भयो! साथीलाई पठाउनुहोस् 🏀",
-        perfect: ["शुद्ध स्विश! रिम छोएन 🔥", "आदर्श शट! जालमै!", "बीचैबाट सुमधुर गोल!"], rattle: ["रिममा लागेर भित्र! गोल त गोल नै 😅", "रिम छोएर भित्र पस्यो!"], combo: n => `×${n} कम्बो! दर्शक उठेर ताली 🔊`,
-        mvpSub: "पूर्ण ४/४ · आगोको बल", mvpCount: n => `${n} सेकेन्डमा फेरि सुरु`,
-        firePrompt: "🔥 ३/३ पूरा! चौथो आगोको बल हान्नुहोस्!",
-        fireMake: "🔥 आगोको बल गोल! एमभिपी विजेता 🏆",
-        final: n => `${n}/${bonusUnlocked ? 4 : 3}। ${["आज ठिक भएन। फेरि प्रयास!", "नयाँ खेलाडी। एक गोल पनि गोल हो।", "स्टार्टर स्तर! अलिकति बाँकी!", "पूर्णको नजिक!", "एमभिपी! ३/३ र आगोको बल 🏆"][n]}` }
+        final: n => `${n}/${bonusUnlocked ? 4 : 3}. ${["Cold night. Shake it off!", "Rookie. A bucket is a bucket.", "Starter material. One short!", "Perfect 3/3, but the fiery ball got away!", "MVP! Perfect 4/4 with the Fiery Ball 🏆"][n]}` }
     };
     const T = (k, n) => {
       const v = TXT[lang][k];
@@ -2556,7 +2472,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       setNum($("#cBest .num"), String(best), anim); setNum($("#cBest em"), "/" + bestDen, anim);
       $("#cStreak").textContent = (streak >= 3 ? "🔥" : "") + streak + (combo >= 2 ? " ×" + combo : "");
       $("#cAcc").textContent = (attempts ? Math.round(makes / attempts * 100) : 0) + "%";
-      $("#cGritLbl").textContent = lang === "ne" ? "प्रयास" : "GRIT"; $("#cGrit").textContent = (hotShot ? "🔥" : "") + grit + "/4"; $("#cGritBox").classList.toggle("hot", hotShot);
+      $("#cGritLbl").textContent = "GRIT"; $("#cGrit").textContent = (hotShot ? "🔥" : "") + grit + "/4"; $("#cGritBox").classList.toggle("hot", hotShot);
     };
     const pop = id => { const b = $(id).parentElement; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); };
     const meter = () => { const t = ((performance.now() - tStart) / meterMs()) % 2; return t < 1 ? t : 2 - t; };
@@ -2567,7 +2483,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       won = false; pendingClose = false; zone.classList.remove("won"); stopWin();
       startRound(); pickLine(); ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 };
       tStart = performance.now(); again.hidden = true; hud();
-      say(T("start") + (dailyOn ? " · " + T("daily") + ": " + ruleName() + (lang === "ne" ? " (दिनमा एक पटक)" : " (ONE ATTEMPT)") : "") + (arcOn ? (lang === "ne" ? " · दोस्रो मौका: गाइड आर्क खुला" : " · 2ND CHANCE: guide arc on") : ""));
+      say(T("start") + (dailyOn ? " · " + T("daily") + ": " + ruleName() + ( " (ONE ATTEMPT)") : "") + (arcOn ? ( " · 2ND CHANCE: guide arc on") : ""));
     }
 
     function shoot() {
@@ -2601,7 +2517,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       }
       if (scored) {
         score++; makes++; streak++; missRun = 0;
-        if (makes === 3) popups.push({ t: lang === "ne" ? "⏱ शट घडी सुरु" : "⏱ SHOT CLOCK ON", c: "#e11d2e", x: W / 2, y: 190, life: 1.8 });
+        if (makes === 3) popups.push({ t: "⏱ SHOT CLOCK ON", c: "#e11d2e", x: W / 2, y: 190, life: 1.8 });
         if (shotType === "swish") { combo = Math.min(4, combo + 1); swishRun++; if (swishRun >= 5) { unlock("swish5"); swishRun = 0; } } else { combo = 0; swishRun = 0; }
         const gain = shotType === "swish" ? lineN * combo : Math.max(1, lineN - 1); pts += gain; if (shotType === "swish") dSwish++; dCombo = Math.max(dCombo, combo);
         popup((shotType === "swish" ? "SWISH" : "RATTLE") + " +" + gain + (combo >= 2 ? "  ×" + combo : ""), combo >= 2 ? "#ff4d16" : "#111");
@@ -2647,7 +2563,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         pickLine(); if (ball.x !== X0 || ball.y !== Y0) appearAt = performance.now();
         ball = { x: X0, y: Y0, vx: 0, vy: 0, rot: 0 };
         state = "aim"; tStart = performance.now();
-        say(T("shot", 4 - shots) + (hotShot ? (lang === "ne" ? " · 🔥 प्रयास बोनस: रिम फराकिलो!" : " · 🔥 GRIT BONUS: wider rim!") : ""));
+        say(T("shot", 4 - shots) + (hotShot ? ( " · 🔥 GRIT BONUS: wider rim!") : ""));
       } else {
         state = "done";
         const isBest = score > best;
@@ -2655,12 +2571,12 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         const newPts = pts > bp; if (newPts) { try { localStorage.setItem("bestPts_" + level, String(pts)); } catch (e) {} }
         if (score >= 3) unlock("first3"); if (score === 4) unlock("mvp"); if (level === "legend" && score >= 3) unlock("legend3"); if (dailyOn) unlock("daily");
         endRound(); const dailyNow = dailyOn, dailyTxt = saveDaily();
-        let chanceTxt = ""; if (missRun >= 3) { arcNextRound = true; missRun = 0; chanceTxt = lang === "ne" ? " · अर्को राउन्डमा गाइड आर्क" : " · guide arc unlocked for next round"; }
+        let chanceTxt = ""; if (missRun >= 3) { arcNextRound = true; missRun = 0; chanceTxt = " · guide arc unlocked for next round"; }
         if (isBest) { best = score; try { localStorage.setItem(bestKey(), String(best)); } catch (e) {} }
         hud();
         if (isBest) pop("#cBest");
         if (bonusUnlocked && score === 4 && level !== "legend" && !dailyNow) { startMvp(); return; } // Legend never shows the MVP screen
-        say(T("final", score) + " · " + pts + (lang === "ne" ? " अंक" : " PTS") + (newPts && pts > 0 ? (lang === "ne" ? " (नयाँ उत्कृष्ट!)" : " (best points!)") : "") + dailyTxt + chanceTxt + (isBest ? " " + T("newbest") : "") + (level === "legend" ? (lang === "ne" ? "  ·  अर्को राउन्ड सुरु हुँदैछ…" : "  ·  NEXT ROUND STARTING…") : ""));
+        say(T("final", score) + " · " + pts + ( " PTS") + (newPts && pts > 0 ? ( " (best points!)") : "") + dailyTxt + chanceTxt + (isBest ? " " + T("newbest") : "") + (level === "legend" ? ( "  ·  NEXT ROUND STARTING…") : ""));
         if (dailyNow) { again.hidden = true; paintOpts(); openCard(); } else if (level === "legend") { again.hidden = true; timers.push(setTimeout(() => { if (open && state === "done") reset(); }, 2600)); } else again.hidden = false; // Legend: endless shooting
       }
     }
@@ -2709,7 +2625,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
           aimMs += dt * 16.667; const ms = clockMs(), left = ms - aimMs;
           setClock(Math.max(0, left / ms), left < 1500);
           if (left < 1500 && left > 0 && performance.now() - lastTick > 320) { lastTick = performance.now(); sfx("tick"); }
-          if (left <= 0) { popup(lang === "ne" ? "घडी!" : "CLOCK!", "#e11d2e"); shoot(); }
+          if (left <= 0) { popup( "CLOCK!", "#e11d2e"); shoot(); }
         } else setClock(null);
         return;
       }
@@ -2884,7 +2800,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (ws && (state === "aim" || state === "flight")) { // wind blows along the court: arrow up = tailwind (north), down = headwind
         const f = wind / ws, dd = (f < 0 ? 1 : -1) * (viewMode === "south" ? -1 : 1), x0 = 70, y0 = 150, ty = y0 + dd * Math.abs(f) * 60;
         ctx.save(); ctx.fillStyle = ctx.strokeStyle = "#111"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.font = "700 20px ui-monospace,Menlo,monospace";
-        ctx.fillText(lang === "ne" ? "हावा" : "WIND", 30, 52);
+        ctx.fillText( "WIND", 30, 52);
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, ty); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(x0, ty + dd * 6); ctx.lineTo(x0 - 9, ty - dd * 8); ctx.lineTo(x0 + 9, ty - dd * 8); ctx.closePath(); ctx.fill(); ctx.restore();
       }
@@ -2944,7 +2860,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       if (ws && (state === "aim" || state === "flight")) {
         const f = wind / ws, d = f < 0 ? -1 : 1, x0 = mirror ? W - 120 : 120, len = f * 60;
         ctx.save(); ctx.fillStyle = ctx.strokeStyle = "#111"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.font = "700 20px ui-monospace,Menlo,monospace";
-        if (mirror) { ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); ctx.textAlign = "left"; ctx.fillText(lang === "ne" ? "हावा" : "WIND", 30, 52); ctx.restore(); } else { ctx.textAlign = "left"; ctx.fillText(lang === "ne" ? "हावा" : "WIND", 30, 52); } // label stays on the left
+        if (mirror) { ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); ctx.textAlign = "left"; ctx.fillText( "WIND", 30, 52); ctx.restore(); } else { ctx.textAlign = "left"; ctx.fillText( "WIND", 30, 52); } // label stays on the left
         ctx.beginPath(); ctx.moveTo(x0, 46); ctx.lineTo(x0 + len, 46); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(x0 + len + d * 6, 46); ctx.lineTo(x0 + len - d * 8, 37); ctx.lineTo(x0 + len - d * 8, 55); ctx.closePath(); ctx.fill(); ctx.restore();
       }
@@ -3034,26 +2950,26 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     function hideCard() { card.hidden = true; clearInterval(cardTimer); }
     function openCard() {
       const r = doneToday(); if (!r) return;
-      const ne = lang === "ne", L = ne ? "ne" : "en", m = metaGet(), tx = (a, b) => ne ? b : a;
+      const ne = lang === "ne", L = "en", m = metaGet(), tx = (a, b) => a;
       const names = r.ids.map(id => MODS.find(x => x.id === id)[L]), stars = "★".repeat(r.stars) + "☆".repeat(3 - r.stars);
       const dt = new Date(r.d + "T00:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }).toUpperCase();
-      const st = [[tx("SCORE", "स्कोर"), r.score + "/" + r.res.length], [tx("POINTS", "अंक"), r.pts], [tx("ACCURACY", "शुद्धता"), r.acc + "%"], [tx("SWISHES", "स्विस"), r.swish], [tx("BEST COMBO", "कम्बो"), "×" + Math.max(1, r.combo)]];
-      card.innerHTML = `<button type="button" class="dc-x" aria-label="${tx("Close", "बन्द")}">×</button>
-        <div class="dc-top"><span>${tx("DAILY", "दैनिक")} #${r.n}/100</span><span>${dt}</span></div>
+      const st = [[tx("SCORE"), r.score + "/" + r.res.length], [tx("POINTS"), r.pts], [tx("ACCURACY"), r.acc + "%"], [tx("SWISHES"), r.swish], [tx("BEST COMBO"), "×" + Math.max(1, r.combo)]];
+      card.innerHTML = `<button type="button" class="dc-x" aria-label="${tx("Close")}">×</button>
+        <div class="dc-top"><span>${tx("DAILY")} #${r.n}/100</span><span>${dt}</span></div>
         <h3 class="dc-name">${names.join(" + ")}</h3><div class="dc-stars" aria-label="${r.stars}/3">${stars}</div>
-        <div class="dc-main"><div class="dc-grade g-${r.grade}"><b>${r.grade}</b><small>${tx("GRADE", "ग्रेड")}</small></div>
+        <div class="dc-main"><div class="dc-grade g-${r.grade}"><b>${r.grade}</b><small>${tx("GRADE")}</small></div>
           <dl class="dc-stats">${st.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div>
-        <div class="dc-shots">${r.res.map(b => `<i class="${b ? "ok" : "no"}">${b ? "●" : "○"}</i>`).join("")}${r.partial ? `<em>${tx("ENDED EARLY", "बीचमै रोकियो")}</em>` : ""}</div>
-        <div class="dc-foot"><span>🔥 ${tx("STREAK", "लगातार")} ${m.streak} · ${tx("BEST", "उत्कृष्ट")} ${m.best}</span><span>${tx("NEXT IN", "अर्को")} <b class="dc-cd">${cdText()}</b></span><button type="button" class="dc-share">${tx("SHARE", "सेयर")}</button></div>`;
+        <div class="dc-shots">${r.res.map(b => `<i class="${b ? "ok" : "no"}">${b ? "●" : "○"}</i>`).join("")}${r.partial ? `<em>${tx("ENDED EARLY")}</em>` : ""}</div>
+        <div class="dc-foot"><span>🔥 ${tx("STREAK")} ${m.streak} · ${tx("BEST")} ${m.best}</span><span>${tx("NEXT IN")} <b class="dc-cd">${cdText()}</b></span><button type="button" class="dc-share">${tx("SHARE")}</button></div>`;
       card.hidden = false; clearInterval(cardTimer);
       court.querySelectorAll(".sp-award").forEach(t => { t.style.top = card.offsetHeight + 12 + "px"; });
       const cd = card.querySelector(".dc-cd"); cardTimer = setInterval(() => { cd.textContent = cdText(); }, 1000);
       card.querySelector(".dc-x").addEventListener("click", e => { e.stopPropagation(); hideCard(); });
       card.querySelector(".dc-share").addEventListener("click", async e => {
         e.stopPropagation();
-        const txt = `🏀 3PT Daily #${r.n} · ${names.join(" + ")} ${stars}\n${r.score}/${r.res.length} · ${r.pts} pts · ${tx("Grade", "ग्रेड")} ${r.grade} · 🔥${m.streak}\n${tx("Can you beat it?", "के तपाईंले जित्न सक्नुहुन्छ?")} ${location.href.split("#")[0]}`;
+        const txt = `🏀 3PT Daily #${r.n} · ${names.join(" + ")} ${stars}\n${r.score}/${r.res.length} · ${r.pts} pts · ${tx("Grade")} ${r.grade} · 🔥${m.streak}\n${tx("Can you beat it?")} ${location.href.split("#")[0]}`;
         try { await navigator.clipboard.writeText(txt); } catch (x) { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (y) {} t.remove(); }
-        e.target.textContent = tx("COPIED ✓", "कपी भयो ✓"); setTimeout(() => { e.target.textContent = tx("SHARE", "सेयर"); }, 1600);
+        e.target.textContent = tx("COPIED ✓"); setTimeout(() => { e.target.textContent = tx("SHARE"); }, 1600);
       });
     }
     const lvBtns = $$(".court-levels button", court), zoneEl = $(".court-zone", court), sndBtn = $("#cSnd", court);
@@ -3062,7 +2978,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       lvBtns.forEach(b => { b.setAttribute("aria-pressed", b.dataset.level === level); b.textContent = T(b.dataset.level); });
       zoneEl.style.visibility = level === "legend" ? "hidden" : "visible";
       sndBtn.textContent = T(muted ? "sndOff" : "sndOn"); sndBtn.setAttribute("aria-pressed", !muted);
-      const dn = !!doneToday(), dl = T("daily") + (dn ? (lang === "ne" ? " ✓ आजको पूरा" : " ✓ DONE TODAY") : dailyOn ? ": " + ruleName() : ""); court.classList.toggle("daily-on", dailyOn);
+      const dn = !!doneToday(), dl = T("daily") + (dn ? ( " ✓ DONE TODAY") : dailyOn ? ": " + ruleName() : ""); court.classList.toggle("daily-on", dailyOn);
       dailyBtn.textContent = dn ? "✅" : "📅" + (dailyOn ? " ●" : ""); dailyBtn.title = dl; dailyBtn.setAttribute("aria-label", dl); dailyBtn.setAttribute("aria-pressed", dailyOn);
       badgeBtn.textContent = "🏆 " + Object.keys(badges).length + "/" + Object.keys(BADGES).length; badgeBtn.title = badgeBtn.ariaLabel = T("badges");
       shareBtn.textContent = "↗"; shareBtn.title = T("share"); shareBtn.setAttribute("aria-label", T("share")); paintBadges();
@@ -3093,7 +3009,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     shareBtn.addEventListener("click", async e => {
       e.stopPropagation();
       const den = bonusUnlocked ? 4 : 3, lv = T(level), url = location.href.split("#")[0];
-      const txt = lang === "ne" ? `मैले ${lv} मा ${score}/${den} (${pts} अंक) गरेँ 🏀 के तपाईं हराउन सक्नुहुन्छ? ${url}` : `I went ${score}/${den} on ${lv.toLowerCase()} (${pts} pts) 🏀 Can you beat it? ${url}`;
+      const txt = `I went ${score}/${den} on ${lv.toLowerCase()} (${pts} pts) 🏀 Can you beat it? ${url}`;
       try { await navigator.clipboard.writeText(txt); }
       catch (x) { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (y) {} t.remove(); }
       say(T("copied"), "good");
@@ -3110,7 +3026,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
   Paste this whole block just BEFORE </body> in index.html.
   • Round chat button at the bottom-right + an "ASK ME" button in the top bar
   • Flow: greeting → topic buttons → answers questions
-  • Matches the site: accent colours, dark mode, EN/नेपाली, cursor
+  • Matches the site: accent colours, dark mode, cursor
   • Keep parajuli.png.jpg beside index.html (Jomsom photo in the header)
   • Edit the KB list below to change/add answers
 ============================================================ -->
@@ -3127,70 +3043,71 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
   const age = () => { const n = new Date(), b = new Date(2007, 6, 30); let a = n.getFullYear() - 2007; if (n < new Date(n.getFullYear(), 6, 30)) a--; return a; };
   const showBE = () => Date.now() >= Date.parse("2030-01-01T00:00:00+05:45");
   const KB = {
-    hi: { k: ["hello", "hi", "hey", "namaste", "good morning", "good afternoon", "good evening", "good day", "नमस्ते", "हेलो", "सुप्रभात"], en: "Hello! 👋 Ask me about my school, NCC, the science club, skills or how to reach me.", ne: "नमस्ते! 👋 मेरो पढाइ, एनसीसी, विज्ञान क्लब, सीप वा सम्पर्कबारे सोध्नुहोस्।", chips: ["who", "edu", "contact"] },
-    who: { k: ["who are you", "who is safal", "about you", "about safal", "introduce", "yourself", "को हुनुहुन्छ", "परिचय", "तिम्रो बारे", "तपाईंको बारे"], en: "I'm Safal Parajuli — a student leader and cadet from Chitwan, Nepal. Cadet by discipline, explorer by curiosity, leader by choice.", ne: "म सफल पराजुली — चितवन, नेपालको विद्यार्थी नेता र क्याडेट हुँ। अनुशासनले क्याडेट, जिज्ञासाले खोजकर्ता, रोजाइले नेता।", chips: ["edu", "ncc", "club"] },
-    where: { k: ["where", "live", "from", "location", "city", "country", "chitwan", "कहाँ", "चितवन", "ठेगाना"], en: "I'm from Chitwan, Nepal.", ne: "म चितवन, नेपालबाट हुँ।", chips: ["gallery", "edu"] },
-    summary: { k: ["summary", "overview", "quick intro", "background", "strengths", "why should", "why hire", "hire you", "highlights", "सारांश", "पृष्ठभूमि"], en: "Safal Parajuli, from Chitwan, Nepal:\n• NCC cadet: discipline, teamwork and responsibility\n• Founding Secretary (2080–2081), NPC Science & Technology Club\n• Skills: leadership, communication, event coordination, problem solving, public speaking", ne: "सफल पराजुली, चितवन, नेपाल:\n• एनसीसी क्याडेट: अनुशासन, टोली भावना र जिम्मेवारी\n• संस्थापक सचिव (२०८०–२०८१), एनपीसी विज्ञान तथा प्रविधि क्लब\n• सीप: नेतृत्व, सञ्चार, कार्यक्रम समन्वय, समस्या समाधान, सार्वजनिक भाषण", chips: ["lead", "club", "contact"] },
-    collab: { k: ["collaborate", "collaboration", "work with you", "work together", "opportunity", "opportunities", "invite", "internship", "सहकार्य"], en: "For collaborations, events or opportunities, please email officeofsafalparajuli@gmail.com with a short note about what you have in mind.", ne: "सहकार्य, कार्यक्रम वा अवसरका लागि officeofsafalparajuli@gmail.com मा छोटो विवरणसहित इमेल गर्नुहोस्।", chips: ["contact", "cv", "summary"] },
-    age: { k: ["age", "old", "birthday", "born", "birth", "date of birth", "उमेर", "जन्म"], en: () => `I was born on 30 July 2007, so I'm ${age()} years old.`, ne: () => `मेरो जन्म ३० जुलाई २००७ मा भएको हो, अहिले ${age()} वर्ष।`, chips: ["who", "edu"] },
-    scout: { k: ["scout", "scouting", "rover", "r/r badge", "smart scout", "स्काउट", "रोभर"], en: "I'm a Rover with the R/R Badge. I joined Scouting at school and continue in the Chitwan Smart Scout Crew.", ne: "म आर/आर ब्याज प्राप्त रोभर हुँ। विद्यालय तहबाट स्काउटमा आबद्ध भई हाल चितवन स्मार्ट स्काउट क्रुमा छु।", chips: ["ncc", "lead", "contact"] },
-    edunow: { k: ["currently enrolled", "enrolled", "enrollment", "enrolment", "currently pursuing", "pursuing", "doing now", "currently doing", "doing these days", "doing now related to education", "related to education", "doing now in education", "doing in education", "education now", "studying now", "what are you studying", "what do you study", "currently studying", "still studying", "current study", "current education", "bachelor", "engineering", "civil engineering", "major", "अहिले के पढ्दै", "के पढ्दै", "इन्जिनियरिङ"], en: "I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030.", ne: "म अहिले अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्टमा सिभिल इन्जिनियरिङमा स्नातक पढ्दैछु। सन् २०२६ मा भर्ना भएँ र २०३० मा पूरा गर्ने अपेक्षा छ।", chips: ["edu", "skills", "contact"] },
-    edu: { k: ["education", "school", "college", "study", "studying", "learn", "see", "+2", "grade", "class", "पढाइ", "स्कुल", "कलेज", "शिक्षा", "पढ्"], en: () => "School: Narayani English Public School, 2067–2080 B.S. (SEE).\nCollege: Narayani Public College, 2080–2082 B.S. (+2)." + (showBE() ? "\nBachelor: Oxford College of Engineering and Management, Civil Engineering, 2026–2030 (pursuing)." : ""), ne: () => "स्कुल: नारायणी इङ्ग्लिस पब्लिक स्कुल, २०६७–२०८० साल (एसईई)।\nकलेज: नारायणी पब्लिक कलेज, २०८०–२०८२ साल (+२)।" + (showBE() ? "\nस्नातक: अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्ट, सिभिल इन्जिनियरिङ, २०२६–२०३० (अध्ययनरत)।" : ""), chips: ["club", "skills"] },
-    ncc: { k: ["ncc", "cadet", "national cadet", "military", "discipline", "एनसीसी", "क्याडेट", "अनुशासन"], en: "I took part in the National Cadet Corps (NCC), building discipline, teamwork, responsibility and leadership through training and activities.", ne: "मैले राष्ट्रिय क्याडेट कोर (एनसीसी) मा सहभागी भई तालिम र गतिविधिमार्फत अनुशासन, टोली भावना, जिम्मेवारी र नेतृत्व सिकेँ।", chips: ["lead", "club"] },
-    lead: { k: ["leadership", "leader", "student leader", "representing", "secretary", "president", "नेतृत्व", "नेता"], en: "I've served in student leadership roles, taking responsibility for representing and supporting fellow students. I was also Founding Secretary of the NPC Science & Technology Club (2080–2081).", ne: "मैले विद्यार्थी नेतृत्वका भूमिकामा रहेर सहपाठीहरूको प्रतिनिधित्व र सहयोगको जिम्मेवारी लिएँ। साथै एनपीसी विज्ञान तथा प्रविधि क्लबको संस्थापक सचिव (२०८०–२०८१) थिएँ।", chips: ["club", "skills"] },
-    club: { k: ["club", "science", "technology", "npc", "npcst", "founding", "founder", "research", "क्लब", "विज्ञान", "प्रविधि", "संस्थापक"], en: "The NPC Science & Technology Club at Narayani Public College was established in 2080 B.S. to encourage students to explore science and technology through research, creativity, practical activities and student-led programs. I'm its Founding Secretary (2080–2081). Open the “Science & Technology” card in Experience to see more.", ne: "नारायणी पब्लिक कलेजको एनपीसी विज्ञान तथा प्रविधि क्लब २०८० सालमा विद्यार्थीलाई अनुसन्धान, सिर्जनशीलता, व्यावहारिक गतिविधि र विद्यार्थी-नेतृत्वका कार्यक्रममार्फत विज्ञान र प्रविधि अन्वेषण गर्न प्रेरित गर्न स्थापना भएको हो। म यसको संस्थापक सचिव (२०८०–२०८१) हुँ।", chips: ["lead", "env"] },
-    env: { k: ["environment", "community", "wildlife", "flood", "flooding", "conservation", "nature", "infrastructure", "initiative", "वातावरण", "समुदाय", "वन्यजन्तु", "बाढी"], en: "I'm interested in wildlife conservation, human–wildlife conflict, flooding and local resilience, and noticing public concerns like infrastructure problems. My approach: notice a problem, then choose to act.", ne: "मलाई वन्यजन्तु संरक्षण, मानव–वन्यजन्तु द्वन्द्व, बाढी र स्थानीय उत्थानशीलता, तथा पूर्वाधारका सार्वजनिक समस्याहरूमा रुचि छ। समस्या देख्नुहोस्, अनि काम गर्ने निर्णय लिनुहोस्।", chips: ["club", "ncc"] },
-    skills: { k: ["skill", "skills", "good at", "strength", "talent", "ability", "सीप", "क्षमता"], en: "Leadership, communication, teamwork, event coordination, problem solving and public speaking.", ne: "नेतृत्व, सञ्चार, टोली कार्य, कार्यक्रम समन्वय, समस्या समाधान र सार्वजनिक वक्तृत्व।", chips: ["lead", "contact"] },
-    contact: { k: ["contact", "email", "mail", "reach", "connect", "hire", "message", "सम्पर्क", "इमेल"], en: `You can email me at <a href="mailto:${EMAIL}">${EMAIL}</a> — or use the Contact section at the bottom of this page.`, ne: `तपाईं मलाई <a href="mailto:${EMAIL}">${EMAIL}</a> मा इमेल गर्न सक्नुहुन्छ — वा पेजको तलको सम्पर्क भाग प्रयोग गर्नुहोस्।`, chips: ["insta", "cv"] },
-    insta: { k: ["instagram", "insta", "social", "follow", "xxpshuffle", "इन्स्टाग्राम"], en: `I'm <a href="${IG}" target="_blank" rel="noopener noreferrer">@xxpshuffle</a> on Instagram.`, ne: `म इन्स्टाग्राममा <a href="${IG}" target="_blank" rel="noopener noreferrer">@xxpshuffle</a> हुँ।`, chips: ["contact", "cv"] },
-    cv: { k: ["cv", "resume", "résumé", "portfolio", "download", "सीभी"], en: `My CV is here: <a href="cv.html" target="_blank" rel="noopener">View CV ↗</a>`, ne: `मेरो सीभी यहाँ छ: <a href="cv.html" target="_blank" rel="noopener">सीभी हेर्नुहोस् ↗</a>`, chips: ["contact", "skills"] },
-    gallery: { k: ["gallery", "photo", "photos", "picture", "travel", "trip", "jomsom", "mustang", "bhaktapur", "muktinath", "saga", "ग्यालरी", "फोटो", "जोमसोम", "भक्तपुर", "मुक्तिनाथ"], en: "My gallery has photos from Jomsom (Mustang), Saga (Bhaktapur), Bhaktapur Durbar Square and Muktinath Temple. Flip a photo card to see its location.", ne: "मेरो ग्यालरीमा जोमसोम (मुस्ताङ), सागा (भक्तपुर), भक्तपुर दरबार स्क्वायर र मुक्तिनाथ मन्दिरका फोटोहरू छन्। फोटो कार्ड पल्टाएर स्थान हेर्नुहोस्।", chips: ["where", "who"] },
-    game: { k: ["basketball", "47", "game", "play", "shoot", "shootout", "बास्केटबल", "खेल"], en: "There's a #47 and a three-point shootout on this site 🏀 — hover (or tap) the “Hello. I'm Safal.” title in the Overview to play. Can you go 4/4?", ne: "यो साइटमा #४७ र तीन-अंक शुटआउट खेल छ 🏀 — परिचय भागको “नमस्ते। म सफल हुँ।” शीर्षकमाथि होभर (वा ट्याप) गरेर खेल्नुहोस्।", chips: ["who", "skills"] },
-    site: { k: ["website", "site", "built", "designed", "developed", "made this", "वेबसाइट", "साइट"], en: "I designed and developed this portfolio myself. Try the clock in the top bar, the EN/नेपाली switch, dark mode and the colour themes in the menu.", ne: "यो पोर्टफोलियो मैले आफैँ डिजाइन र विकास गरेको हो। माथिको घडी, EN/नेपाली स्विच, डार्क मोड र मेनुको रङ थिम प्रयोग गरेर हेर्नुहोस्।", chips: ["gallery", "game"] },
-    thanks: { k: ["thanks", "thank you", "thx", "great", "awesome", "धन्यवाद"], en: "You're welcome! 😊 Ask me anything else.", ne: "स्वागत छ! 😊 अरू केही सोध्न मन लाग्यो भने सोध्नुहोस्।", chips: ["contact", "skills"] },
-    name: { k: ["your name", "full name", "what is your name", "whats your name", "called", "नाम", "तपाईंको नाम"], en: "My name is Safal Parajuli — nice to meet you! 😊 I'm from Chitwan, Nepal.", ne: "मेरो नाम सफल पराजुली हो — भेटेर खुशी लाग्यो! 😊 म चितवन, नेपालको हुँ।", chips: ["who", "edu", "contact"] },
-    howru: { k: ["how are you", "how are u", "how r u", "how do you do", "whats up", "what's up", "sup", "कस्तो छ", "के छ"], en: "I'm doing well, thank you! 😊 What would you like to know?", ne: "म ठीक छु, धन्यवाद! 😊 तपाईं के जान्न चाहनुहुन्छ?", chips: ["who", "edu", "skills"] },
-    bot: { k: ["are you a bot", "are you human", "are you real", "are you ai", "are you a robot", "real person", "are you chatgpt", "रोबोट", "मान्छे हो"], en: "I'm a small chat assistant on Safal's website. My answers come from the information on this site, so I can't answer everything — for anything else, you can email him directly.", ne: "म सफलको वेबसाइटको सानो च्याट सहायक हुँ। मेरा उत्तर यही साइटको जानकारीबाट आउँछन्, त्यसैले सबै कुरा बताउन सक्दिनँ — अरू कुराका लागि उहाँलाई इमेल गर्नुहोस्।", chips: ["contact", "who"] },
-    lang: { k: ["language", "languages", "speak", "english", "nepali", "bilingual", "भाषा"], en: "This website works in English and Nepali — use the नेपाली / EN button at the top. I answer in whichever language the site is set to.", ne: "यो वेबसाइट अंग्रेजी र नेपाली दुवैमा चल्छ — माथिको नेपाली / EN बटन प्रयोग गर्नुहोस्। साइटमा रोजिएको भाषामै म उत्तर दिन्छु।", chips: ["who", "contact"] },
-    student: { k: ["are you a student", "student", "विद्यार्थी"], en: "Yes. I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030.", ne: "हो। म अहिले अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्टमा सिभिल इन्जिनियरिङमा स्नातक पढ्दैछु। सन् २०२६ मा भर्ना भएँ र २०३० मा पूरा गर्ने अपेक्षा छ।", chips: ["edu", "club", "ncc"] },
-    what: { k: ["what do you do", "what do u do", "what you do", "your work", "your job", "profession", "occupation", "what are you doing"], en: "I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030. I'm also a student leader and NCC cadet from Chitwan, Nepal.", ne: "म अहिले अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्टमा सिभिल इन्जिनियरिङमा स्नातक पढ्दैछु। सन् २०२६ मा भर्ना भएँ र २०३० मा पूरा गर्ने अपेक्षा छ।", chips: ["ncc", "club", "lead"] },
-    help: { k: ["what can i ask", "what can you do", "what can you answer", "help", "topics", "options", "commands"], en: "You can ask about my education, NCC, the science club, leadership, community work, skills, the gallery, where I'm from, or how to contact me. Tap a suggestion below!", ne: "मेरो शिक्षा, एनसीसी, विज्ञान क्लब, नेतृत्व, सामुदायिक काम, सीप, ग्यालरी, ठेगाना वा सम्पर्कबारे सोध्न सक्नुहुन्छ। तलको सुझाव थिच्नुहोस्!", chips: ["edu", "ncc", "skills", "contact"] },
-    bye: { k: ["bye", "goodbye", "see you", "good night", "take care", "talk later", "बिदा"], en: "Goodbye! 👋 Thanks for stopping by — come back any time.", ne: "फेरि भेटौँला! 👋 आउनुभएकोमा धन्यवाद।", chips: ["contact"] },
-    ack: { k: ["ok", "okay", "nice", "cool", "wow", "fine", "alright", "hmm"], en: "😊 Anything else you'd like to know?", ne: "😊 अरू केही जान्न चाहनुहुन्छ?", chips: ["who", "edu", "contact"] }
+    hi: { k: ["hello", "hi", "hey", "namaste", "good morning", "good afternoon", "good evening", "good day"], en: "Hello! 👋 Ask me about my school, NCC, the science club, skills or how to reach me.", chips: ["who", "edu", "contact"] },
+    who: { k: ["who are you", "who is safal", "about you", "about safal", "introduce", "yourself"], en: "I'm Safal Parajuli — a student leader and cadet from Chitwan, Nepal. Cadet by discipline, explorer by curiosity, leader by choice.", chips: ["edu", "ncc", "club"] },
+    where: { k: ["where", "live", "from", "location", "city", "country", "chitwan"], en: "I'm from Chitwan, Nepal.", chips: ["gallery", "edu"] },
+    summary: { k: ["summary", "overview", "quick intro", "background", "strengths", "why should", "why hire", "hire you", "highlights"], en: "Safal Parajuli, from Chitwan, Nepal:\n• NCC cadet: discipline, teamwork and responsibility\n• Founding Secretary (2080–2081), NPC Science & Technology Club\n• Skills: leadership, communication, event coordination, problem solving, public speaking", chips: ["lead", "club", "contact"] },
+    collab: { k: ["collaborate", "collaboration", "work with you", "work together", "opportunity", "opportunities", "invite", "internship"], en: "For collaborations, events or opportunities, please email officeofsafalparajuli@gmail.com with a short note about what you have in mind.", chips: ["contact", "cv", "summary"] },
+    age: { k: ["age", "old", "birthday", "born", "birth", "date of birth"], en: () => `I was born on 30 July 2007, so I'm ${age()} years old.`, chips: ["who", "edu"] },
+    scout: { k: ["scout", "scouting", "rover", "r/r badge", "smart scout"], en: "I'm a Rover with the R/R Badge. I joined Scouting at school and continue in the Chitwan Smart Scout Crew.", chips: ["ncc", "lead", "contact"] },
+    work: { k: ["mero mechanic", "where do you work", "are you working", "your job", "work at", "working"], en: "I'm currently working with Mero Mechanic.", chips: ["lead", "contact"] },
+    can: { k: ["what can you do", "what can i ask", "help me", "options", "topics"], en: "You can ask about my education, current studies, NCC, Scouting, leadership, the science club, community work, Mero Mechanic, skills, age, gallery, CV or how to contact me.", chips: ["summary", "scout", "contact"] },
+    hobby: { k: ["hobby", "hobbies", "free time", "interests", "favourite", "favorite"], en: "My site doesn't list hobbies yet, but you can see places I've photographed in the gallery, and read about Scouting and community work.", chips: ["gallery", "scout"] },
+    ok: { k: ["ok", "okay", "nice", "great", "cool", "awesome", "good job", "wow"], en: "Glad you think so! What else would you like to know?", chips: ["summary", "contact"] },
+    edunow: { k: ["currently enrolled", "enrolled", "enrollment", "enrolment", "currently pursuing", "pursuing", "doing now", "currently doing", "doing these days", "doing now related to education", "related to education", "doing now in education", "doing in education", "education now", "studying now", "what are you studying", "what do you study", "currently studying", "still studying", "current study", "current education", "bachelor", "engineering", "civil engineering", "major"], en: "I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030.", chips: ["edu", "skills", "contact"] },
+    edu: { k: ["education", "school", "college", "study", "studying", "learn", "see", "+2", "grade", "class"], en: () => "School: Narayani English Public School, 2067–2080 B.S. (SEE).\nCollege: Narayani Public College, 2080–2082 B.S. (+2)." + (showBE() ? "\nBachelor: Oxford College of Engineering and Management, Civil Engineering, 2026–2030 (pursuing)." : ""), chips: ["club", "skills"] },
+    ncc: { k: ["ncc", "cadet", "national cadet", "military", "discipline"], en: "I took part in the National Cadet Corps (NCC), building discipline, teamwork, responsibility and leadership through training and activities.", chips: ["lead", "club"] },
+    lead: { k: ["leadership", "leader", "student leader", "representing", "secretary", "president"], en: "I've served in student leadership roles, taking responsibility for representing and supporting fellow students. I was also Founding Secretary of the NPC Science & Technology Club (2080–2081).", chips: ["club", "skills"] },
+    club: { k: ["club", "science", "technology", "npc", "npcst", "founding", "founder", "research"], en: "The NPC Science & Technology Club at Narayani Public College was established in 2080 B.S. to encourage students to explore science and technology through research, creativity, practical activities and student-led programs. I'm its Founding Secretary (2080–2081). Open the “Science & Technology” card in Experience to see more.", chips: ["lead", "env"] },
+    env: { k: ["environment", "community", "wildlife", "flood", "flooding", "conservation", "nature", "infrastructure", "initiative"], en: "I'm interested in wildlife conservation, human–wildlife conflict, flooding and local resilience, and noticing public concerns like infrastructure problems. My approach: notice a problem, then choose to act.", chips: ["club", "ncc"] },
+    skills: { k: ["skill", "skills", "good at", "strength", "talent", "ability"], en: "Leadership, communication, teamwork, event coordination, problem solving and public speaking.", chips: ["lead", "contact"] },
+    contact: { k: ["contact", "email", "mail", "reach", "connect", "hire", "message"], en: `You can email me at <a href="mailto:${EMAIL}">${EMAIL}</a> — or use the Contact section at the bottom of this page.`, chips: ["insta", "cv"] },
+    insta: { k: ["instagram", "insta", "social", "follow", "xxpshuffle"], en: `I'm <a href="${IG}" target="_blank" rel="noopener noreferrer">@xxpshuffle</a> on Instagram.`, chips: ["contact", "cv"] },
+    cv: { k: ["cv", "resume", "résumé", "portfolio", "download"], en: `My CV is here: <a href="cv.html" target="_blank" rel="noopener">View CV ↗</a>`, chips: ["contact", "skills"] },
+    gallery: { k: ["gallery", "photo", "photos", "picture", "travel", "trip", "jomsom", "mustang", "bhaktapur", "muktinath", "saga"], en: "My gallery has photos from Jomsom (Mustang), Saga (Bhaktapur), Bhaktapur Durbar Square and Muktinath Temple. Flip a photo card to see its location.", chips: ["where", "who"] },
+    game: { k: ["basketball", "47", "game", "play", "shoot", "shootout"], en: "There's a #47 and a three-point shootout on this site 🏀 — hover (or tap) the “Hello. I'm Safal.” title in the Overview to play. Can you go 4/4?", chips: ["who", "skills"] },
+    site: { k: ["website", "site", "built", "designed", "developed", "made this"], en: "I designed and developed this portfolio myself. Try the clock in the top bar, the dark mode switch, dark mode and the colour themes in the menu.", chips: ["gallery", "game"] },
+    thanks: { k: ["thanks", "thank you", "thx", "great", "awesome"], en: "You're welcome! 😊 Ask me anything else.", chips: ["contact", "skills"] },
+    name: { k: ["your name", "full name", "what is your name", "whats your name", "called"], en: "My name is Safal Parajuli — nice to meet you! 😊 I'm from Chitwan, Nepal.", chips: ["who", "edu", "contact"] },
+    howru: { k: ["how are you", "how are u", "how r u", "how do you do", "whats up", "what's up", "sup"], en: "I'm doing well, thank you! 😊 What would you like to know?", chips: ["who", "edu", "skills"] },
+    bot: { k: ["are you a bot", "are you human", "are you real", "are you ai", "are you a robot", "real person", "are you chatgpt"], en: "I'm a small chat assistant on Safal's website. My answers come from the information on this site, so I can't answer everything — for anything else, you can email him directly.", chips: ["contact", "who"] },
+    lang: { k: ["language", "languages", "speak", "english", "nepali", "bilingual"], en: "This website is in English.", chips: ["who", "contact"] },
+    student: { k: ["are you a student", "student"], en: "Yes. I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030.", chips: ["edu", "club", "ncc"] },
+    what: { k: ["what do you do", "what do u do", "what you do", "your work", "your job", "profession", "occupation", "what are you doing"], en: "I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030. I'm also a student leader and NCC cadet from Chitwan, Nepal.", chips: ["ncc", "club", "lead"] },
+    help: { k: ["what can i ask", "what can you do", "what can you answer", "help", "topics", "options", "commands"], en: "You can ask about my education, NCC, the science club, leadership, community work, skills, the gallery, where I'm from, or how to contact me. Tap a suggestion below!", chips: ["edu", "ncc", "skills", "contact"] },
+    bye: { k: ["bye", "goodbye", "see you", "good night", "take care", "talk later"], en: "Goodbye! 👋 Thanks for stopping by — come back any time.", chips: ["contact"] },
+    ack: { k: ["ok", "okay", "nice", "cool", "wow", "fine", "alright", "hmm"], en: "😊 Anything else you'd like to know?", chips: ["who", "edu", "contact"] }
   };
-  const CHIP = { scout: ["Scouting", "स्काउटिङ"], age: ["Age", "उमेर"], summary: ["Quick summary", "छोटो सारांश"], collab: ["Work together", "सहकार्य"], who: ["Who are you?", "तपाईं को हुनुहुन्छ?"], edu: ["Education", "शिक्षा"], ncc: ["NCC", "एनसीसी"], club: ["Science & Technology Club", "विज्ञान क्लब"], lead: ["Leadership", "नेतृत्व"], env: ["Community & environment", "समुदाय र वातावरण"], skills: ["Skills", "सीप"], contact: ["Contact", "सम्पर्क"], insta: ["Instagram", "इन्स्टाग्राम"], cv: ["CV", "सीभी"], where: ["Where are you from?", "कहाँबाट?"], gallery: ["Gallery", "ग्यालरी"], game: ["Play the game", "खेल"], site: ["This website", "यो वेबसाइट"] };
+  const CHIP = { can: ["What can I ask?"], hobby: ["Hobbies"], ok: ["More"], work: ["Work"], scout: ["Scouting"], age: ["Age"], summary: ["Quick summary"], collab: ["Work together"], who: ["Who are you?"], edu: ["Education"], ncc: ["NCC"], club: ["Science & Technology Club"], lead: ["Leadership"], env: ["Community & environment"], skills: ["Skills"], contact: ["Contact"], insta: ["Instagram"], cv: ["CV"], where: ["Where are you from?"], gallery: ["Gallery"], game: ["Play the game"], site: ["This website"] };
   const UI = {
-    en: { btn: "ASK ME", title: "Ask about Safal", sub: "Type a question — I answer right here.", online: "online", ph: "Ask about me…", send: "Send", close: "Close", hello: "Hi, I'm Safal! 👋 Ask me anything about me — school, NCC, the science club, skills or how to reach me.", fallback: "I don't have that on this site yet. Try asking about my education, NCC, leadership, the science club, skills or contact — or email me directly.", more: "Try asking:" },
-    ne: { btn: "सोध्नुहोस्", title: "सफललाई सोध्नुहोस्", sub: "प्रश्न लेख्नुहोस् — म यहीँ जवाफ दिन्छु।", online: "अनलाइन", ph: "मेरो बारे सोध्नुहोस्…", send: "पठाउ", close: "बन्द", hello: "नमस्ते, म सफल! 👋 मेरो पढाइ, एनसीसी, विज्ञान क्लब, सीप वा सम्पर्कबारे जे पनि सोध्नुहोस्।", fallback: "यो जानकारी अहिले यो साइटमा छैन। मेरो शिक्षा, एनसीसी, नेतृत्व, विज्ञान क्लब, सीप वा सम्पर्कबारे सोध्नुहोस् — वा सिधै इमेल गर्नुहोस्।", more: "यी सोधेर हेर्नुहोस्:" }
+    en: { btn: "ASK ME", title: "Ask about Safal", sub: "Type a question — I answer right here.", online: "online", ph: "Ask about me…", send: "Send", close: "Close", hello: "Hi, I'm Safal! 👋 Ask me anything about me — school, NCC, the science club, skills or how to reach me.", fallback: "I can only answer questions about Safal from what is on this site, and I don't have that one yet. Pick a topic below or email your question to him.", more: "Try asking:" }
   };
-  const L = () => UI[isNe() ? "ne" : "en"];
+  const L = () => UI[ "en"];
 
   /* ---------- Answer engine ("server") ---------- */
   const norm = s => s.toLowerCase().replace(/[^\p{L}\p{N}+#\s]/gu, " ").replace(/\s+/g, " ").trim();
   /* Rich answer cards: some answers are shown as small visual cards instead of plain text */
   const CARD = {
-    edu: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "शिक्षा" : "Education"}</div>
+    edu: () => `<div class="sp-card"><div class="sp-ct">${ "Education"}</div>
       <div class="sp-row"><i class="sp-dot"></i><div><b>Narayani English Public School</b><span>2067–2080 B.S.</span></div><em>SEE</em></div>
       <div class="sp-row"><i class="sp-dot"></i><div><b>Narayani Public College</b><span>2080–2082 B.S.</span></div><em>+2</em></div>
       ${showBE() ? `<div class="sp-row"><i class="sp-dot"></i><div><b>Oxford College of Engineering and Management</b><span>2026–2030 AD · pursuing</span></div><em>B.E. Civil</em></div>` : ""}</div>`,
-    age: () => `<div class="sp-card sp-age"><div class="sp-big">${age()}</div><div><b>${isNe() ? "वर्ष" : "years old"}</b><span>${isNe() ? "जन्म" : "Born"} 30 July 2007</span></div></div>`,
-    contact: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "सम्पर्क" : "Get in touch"}</div><div class="sp-btns">
+    age: () => `<div class="sp-card sp-age"><div class="sp-big">${age()}</div><div><b>${ "years old"}</b><span>${ "Born"} 30 July 2007</span></div></div>`,
+    contact: () => `<div class="sp-card"><div class="sp-ct">${ "Get in touch"}</div><div class="sp-btns">
       <a href="mailto:${EMAIL}">✉ ${EMAIL}</a><a href="${IG}" target="_blank" rel="noopener noreferrer">◎ @xxpshuffle</a><a href="cv.html" target="_blank" rel="noopener">↓ CV</a></div></div>`,
-    skills: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "सीप" : "Skills"}</div><div class="sp-chips">${(isNe()
-      ? ["नेतृत्व", "सञ्चार", "टोली कार्य", "कार्यक्रम समन्वय", "समस्या समाधान", "सार्वजनिक भाषण"]
-      : ["Leadership", "Communication", "Teamwork", "Event coordination", "Problem solving", "Public speaking"]).map(t => `<span>${t}</span>`).join("")}</div></div>`,
+    skills: () => `<div class="sp-card"><div class="sp-ct">${ "Skills"}</div><div class="sp-chips">${( ["Leadership", "Communication", "Teamwork", "Event coordination", "Problem solving", "Public speaking"]).map(t => `<span>${t}</span>`).join("")}</div></div>`,
     where: () => `<div class="sp-card"><div class="sp-pin"><i>📍</i><div>Chitwan, Nepal</div></div></div>`,
-    gallery: () => `<div class="sp-card"><div class="sp-ct">${isNe() ? "ग्यालरी" : "Gallery"}</div><div class="sp-chips">${["Jomsom (Mustang)", "Saga (Bhaktapur)", "Bhaktapur Durbar Square", "Muktinath Temple"].map(t => `<span>📍 ${t}</span>`).join("")}</div></div>`
+    gallery: () => `<div class="sp-card"><div class="sp-ct">${ "Gallery"}</div><div class="sp-chips">${["Jomsom (Mustang)", "Saga (Bhaktapur)", "Bhaktapur Durbar Square", "Muktinath Temple"].map(t => `<span>📍 ${t}</span>`).join("")}</div></div>`
   };
-  const HL = { ncc: ["🎖️", "NCC", "एनसीसी"], lead: ["🧭", "Leadership", "नेतृत्व"], club: ["🔬", "Science & Technology Club", "विज्ञान तथा प्रविधि क्लब"], env: ["🌿", "Community & environment", "समुदाय र वातावरण"] };
+  const HL = { ncc: ["🎖️", "NCC"], lead: ["🧭", "Leadership"], club: ["🔬", "Science & Technology Club"], env: ["🌿", "Community & environment"] };
   const SECT = { edu: "education", ncc: "experiments", lead: "experiments", club: "experiments", env: "experiments", skills: "skills", gallery: "interests", contact: "contact", insta: "contact", cv: "contact", game: "overview" };
-  const SECN = { education: ["Education", "शिक्षा"], experiments: ["Experience", "अनुभव"], skills: ["Skills", "सीप"], interests: ["Gallery", "ग्यालरी"], contact: ["Contact", "सम्पर्क"], overview: ["Overview", "परिचय"] };
+  const SECN = { education: ["Education"], experiments: ["Experience"], skills: ["Skills"], interests: ["Gallery"], contact: ["Contact"], overview: ["Overview"] };
   /* buttons under an answer: open the matching section, or email the question when there is no answer */
   const addMore = (r, key, q) => {
     const box = document.createElement("div"); box.className = "sp-more";
-    if (SECT[key]) { const id = SECT[key], b = document.createElement("button"); b.type = "button"; b.textContent = isNe() ? SECN[id][1] + " खोल्नुहोस् ↗" : "Open " + SECN[id][0] + " ↗";
+    if (SECT[key]) { const id = SECT[key], b = document.createElement("button"); b.type = "button"; b.textContent = "Open " + SECN[id][0] + " ↗";
       b.addEventListener("click", () => { if (innerWidth < 760 && window.AskSafal) window.AskSafal.close(); document.getElementById(id).scrollIntoView({ behavior: "smooth" }); }); box.appendChild(b); }
-    if (key === "fallback" && q) { const b = document.createElement("button"); b.type = "button"; b.textContent = isNe() ? "यो प्रश्न इमेल गर्नुहोस् ✉" : "Email this question ✉";
+    if (key === "fallback" && q) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Email this question ✉";
       b.addEventListener("click", () => { location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Question from your website") + "&body=" + encodeURIComponent(q + "\n\n"); }); box.appendChild(b); }
     if (box.children.length) $(".sa-t", r).appendChild(box);
   };
@@ -3214,8 +3131,8 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
       KB[key].k.forEach(w => { const t = norm(w); if (!t) return; const wide = /[^\x00-\x7f]/.test(t), exact = wide ? n.includes(t) : n.includes(" " + t + " "), part = !wide && !exact && t.length > 3 && n.includes(" " + t); if (exact || part) { const v = t.length + (t.includes(" ") ? 6 : 0); s += exact ? v : Math.ceil(v / 3); } }); // whole-word matches beat partial ones
       if (s > bs) { bs = s; best = key; }
     }
-    if (!best) { const g = spGuess(q); return { text: L().fallback + (g.length ? "<br><br>" + (isNe() ? "तपाईंले यी मध्ये केही भन्न खोज्नुभएको हो?" : "Did you mean one of these?") : ""), chips: g.length ? g : ["who", "edu", "contact"], key: "fallback" }; }
-    const e = KB[best], v = e[isNe() ? "ne" : "en"];
+    if (!best) { const g = spGuess(q); return { text: L().fallback + (g.length ? "<br><br>" + ( "Did you mean one of these?") : ""), chips: g.length ? g : ["who", "edu", "contact"], key: "fallback" }; }
+    const e = KB[best], v = e[ "en"];
     return { text: typeof v === "function" ? v() : v, chips: e.chips, key: best };
   };
   /* SP upgrade: typo tolerance, synonyms, "more" follow-ups */
@@ -3227,10 +3144,10 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
   let spLast = null, spShown = new Set();
   const localAnswer = q => {
     const n = " " + norm(q) + " ";
-    if (spLast && /^ (more|more please|tell me more|and|what else|else|anything else|next|और|अरू|अझै) $/.test(n)) {
+    if (spLast && /^ (more|more please|tell me more|and|what else|else|anything else|next) $/.test(n)) {
       const nxt = (KB[spLast].chips || []).find(k => !spShown.has(k)) || "who";
       spShown.add(nxt); spLast = nxt;
-      const e = KB[nxt], v = e[isNe() ? "ne" : "en"];
+      const e = KB[nxt], v = e[ "en"];
       return { text: typeof v === "function" ? v() : v, chips: e.chips, key: nxt };
     }
     const fixed = spFix(q), extra = fixed.split(" ").map(t => SP_SYN[t] || "").join(" ");
@@ -3245,12 +3162,11 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     return localAnswer(q);
   };
 
-  /* ---------- Widget text (EN / नेपाली) ---------- */
+  /* ---------- Widget text ---------- */
   const W = {
-    en: { title: "Safal Parajuli", loc: "Chitwan, Nepal", online: "Online", phAsk: "Ask about Safal…", foot: "Personal Assistant Chatbot", tip: "Ask about Safal 👋", refresh: "Restart chat", close: "Close", send: "Send" },
-    ne: { title: "सफल पराजुली", loc: "चितवन, नेपाल", online: "अनलाइन", phAsk: "सफलको बारेमा सोध्नुहोस्…", foot: "व्यक्तिगत सहायक च्याटबट", tip: "सफलको बारेमा सोध्नुहोस् 👋", refresh: "फेरि सुरु गर्नुहोस्", close: "बन्द", send: "पठाउ" }
+    en: { title: "Safal Parajuli", loc: "Chitwan, Nepal", online: "Online", phAsk: "Ask about Safal…", foot: "Personal Assistant Chatbot", tip: "Ask about Safal 👋", refresh: "Restart chat", close: "Close", send: "Send" }
   };
-  const X = () => W[isNe() ? "ne" : "en"];
+  const X = () => W[ "en"];
 
   /* ---------- Styles ---------- */
   const css = `
@@ -3402,7 +3318,7 @@ html[data-theme="dark"] .sa-opt{background:#222429}
     const r = document.createElement("div"); r.className = "sa-row bot";
     r.innerHTML = `<i class="sa-ico">SP</i><div class="sa-b"><div class="sa-t"></div><time>${now()}</time></div>`;
     if (key) r.dataset.key = key; const card = key && CARD[key] ? CARD[key]().replace(/\n\s*/g, "") : null, hl = key && HL[key];
-    $(".sa-t", r).innerHTML = card || (hl ? `<div class="sp-hl"><div class="sp-ct">${hl[0]} ${hl[isNe() ? 2 : 1]}</div>${html}</div>` : html);
+    $(".sa-t", r).innerHTML = card || (hl ? `<div class="sp-hl"><div class="sp-ct">${hl[0]} ${hl[ 1]}</div>${html}</div>` : html);
     addMore(r, key, q); bodyEl.appendChild(r); scroll(); return r;
   };
   const userRow = text => {
@@ -3430,12 +3346,12 @@ html[data-theme="dark"] .sa-opt{background:#222429}
     });
     bodyEl.appendChild(wrap); scroll();
   };
-  const topicOptions = keys => keys.map(k => ({ label: CHIP[k][isNe() ? 1 : 0], fn: l => ask(l) }));
+  const topicOptions = keys => keys.filter(k => CHIP[k] || !console.log("nochip " + k)).map(k => ({ label: CHIP[k][ 0], fn: l => ask(l) }));
 
   const welcome = async () => {
     const id = ++runId; step = "welcome"; busy = true; paintUi();
     step = "chat"; paintUi();
-    await say(esc(isNe() ? "नमस्ते! 👋 म सफलको सहायक हुँ। उनको पृष्ठभूमि, अनुभव, सीप वा सम्पर्कबारे सोध्नुहोस्।" : "Hello! 👋 I'm Safal's assistant. Ask about his background, experience, skills or how to get in touch."), id);
+    await say(esc( "Hello! 👋 I'm Safal's assistant. Ask about his background, experience, skills or how to get in touch."), id);
     busy = false; options(topicOptions(["summary", "edu", "lead", "skills", "contact"]), id);
   };
   const ask = async q => {
@@ -3511,7 +3427,7 @@ html[data-theme="dark"] .sa-opt{background:#222429}
     try { await navigator.clipboard.writeText(text); }
     catch (e) { const t = mk("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (x) {} t.remove(); }
     btn.classList.add("done"); const old = btn.dataset.label;
-    btn.setAttribute("aria-label", ne() ? "कपी भयो" : "Copied");
+    btn.setAttribute("aria-label", "Copied");
     setTimeout(() => { btn.classList.remove("done"); btn.setAttribute("aria-label", old); }, 1500);
   };
 
@@ -3521,7 +3437,7 @@ html[data-theme="dark"] .sa-opt{background:#222429}
   const re = document.getElementById("saRe");
   const spk = mk("button", "sa-ib", svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'));
   spk.id = "spSpeak"; spk.type = "button";
-  const paintSpk = () => { spk.setAttribute("aria-pressed", speak); const l = ne() ? (speak ? "आवाज बन्द गर्नुहोस्" : "उत्तर सुन्नुहोस्") : (speak ? "Turn off spoken answers" : "Read answers aloud"); spk.setAttribute("aria-label", l); spk.title = l; spk.style.opacity = speak ? 1 : .6; };
+  const paintSpk = () => { spk.setAttribute("aria-pressed", speak); const l = (speak ? "Turn off spoken answers" : "Read answers aloud"); spk.setAttribute("aria-label", l); spk.title = l; spk.style.opacity = speak ? 1 : .6; };
   if (synth && re) {
     re.parentNode.insertBefore(spk, re); paintSpk();
     spk.addEventListener("click", () => { speak = !speak; set("spSpeak", speak ? "1" : "0"); if (!speak) synth.cancel(); paintSpk(); });
@@ -3530,7 +3446,7 @@ html[data-theme="dark"] .sa-opt{background:#222429}
     if (!speak || !synth) return;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, ""));
-    u.lang = ne() ? "ne-NP" : "en-US"; synth.speak(u);
+    u.lang = "en-US"; synth.speak(u);
   };
 
   /* copy buttons + email action on every bot reply */
@@ -3539,13 +3455,13 @@ html[data-theme="dark"] .sa-opt{background:#222429}
     if (!bubble || !t || row.dataset.sp) return;
     row.dataset.sp = "1";
     const btn = mk("button", "sp-copy", svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'));
-    btn.type = "button"; btn.dataset.label = ne() ? "उत्तर कपी गर्नुहोस्" : "Copy reply"; btn.setAttribute("aria-label", btn.dataset.label); btn.title = btn.dataset.label;
+    btn.type = "button"; btn.dataset.label = "Copy reply"; btn.setAttribute("aria-label", btn.dataset.label); btn.title = btn.dataset.label;
     btn.addEventListener("click", () => copy(t.innerText, btn));
     bubble.appendChild(btn);
     const mail = t.querySelector('a[href^="mailto:"]');
     if (mail) {
-      const wrap = mk("div", "sp-actions"), b = mk("button"); b.type = "button"; b.textContent = ne() ? "इमेल कपी" : "Copy email";
-      b.addEventListener("click", () => { copy(mail.getAttribute("href").slice(7), b).then(() => { b.textContent = ne() ? "कपी भयो ✓" : "Copied ✓"; setTimeout(() => { b.textContent = ne() ? "इमेल कपी" : "Copy email"; }, 1500); }); });
+      const wrap = mk("div", "sp-actions"), b = mk("button"); b.type = "button"; b.textContent = "Copy email";
+      b.addEventListener("click", () => { copy(mail.getAttribute("href").slice(7), b).then(() => { b.textContent = "Copied ✓"; setTimeout(() => { b.textContent = "Copy email"; }, 1500); }); });
       wrap.appendChild(b); t.appendChild(wrap);
     }
     say(t.innerText);
@@ -3557,12 +3473,12 @@ html[data-theme="dark"] .sa-opt{background:#222429}
   if (SR) {
     const mic = mk("button", "sp-mic", svg('<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'));
     mic.type = "button"; mic.id = "spMic";
-    const paintMic = () => { const l = ne() ? "बोलेर सोध्नुहोस्" : "Ask by voice"; mic.setAttribute("aria-label", l); mic.title = l; };
+    const paintMic = () => { const l = "Ask by voice"; mic.setAttribute("aria-label", l); mic.title = l; };
     paintMic(); send.parentNode.insertBefore(mic, send);
     let rec = null;
     mic.addEventListener("click", () => {
       if (rec) { rec.stop(); return; }
-      rec = new SR(); rec.lang = ne() ? "ne-NP" : "en-US"; rec.interimResults = false;
+      rec = new SR(); rec.lang = "en-US"; rec.interimResults = false;
       rec.onresult = e => { input.value = e.results[0][0].transcript; input.dispatchEvent(new Event("input")); send.click(); };
       rec.onend = rec.onerror = () => { mic.classList.remove("rec"); rec = null; };
       mic.classList.add("rec"); try { rec.start(); } catch (e) { mic.classList.remove("rec"); rec = null; }
@@ -3572,12 +3488,12 @@ html[data-theme="dark"] .sa-opt{background:#222429}
 
   /* live suggestions while typing */
   const Q = [
-    ["Who are you?", "तपाईं को हुनुहुन्छ?", "who you about"], ["What do you study?", "तपाईं के पढ्दै हुनुहुन्छ?", "study school college education"],
-    ["Tell me about NCC", "एनसीसीबारे भन्नुहोस्", "ncc cadet"], ["What is the Science & Technology Club?", "विज्ञान क्लब के हो?", "science technology club npc"],
-    ["What are your skills?", "तपाईंका सीपहरू के हुन्?", "skills strength"], ["How can I contact you?", "तपाईंलाई कसरी सम्पर्क गर्ने?", "contact email reach hire"],
-    ["Where are you from?", "तपाईं कहाँबाट?", "where from live chitwan"], ["Show me your CV", "सीभी देखाउनुहोस्", "cv resume"],
-    ["What is your Instagram?", "इन्स्टाग्राम के हो?", "instagram social follow"], ["Tell me about community work", "सामुदायिक काम", "environment community wildlife flood"],
-    ["Can I play a game?", "खेल खेल्न सकिन्छ?", "game basketball play"], ["Tell me about the gallery", "ग्यालरीबारे", "gallery photos travel"]
+    ["Who are you?", "who you about"], ["What do you study?", "study school college education"],
+    ["Tell me about NCC", "ncc cadet"], ["What is the Science & Technology Club?", "science technology club npc"],
+    ["What are your skills?", "skills strength"], ["How can I contact you?", "contact email reach hire"],
+    ["Where are you from?", "where from live chitwan"], ["Show me your CV", "cv resume"],
+    ["What is your Instagram?", "instagram social follow"], ["Tell me about community work", "environment community wildlife flood"],
+    ["Can I play a game?", "game basketball play"], ["Tell me about the gallery", "gallery photos travel"]
   ];
   const sug = mk("div", "sp-sug"); sug.id = "spSug"; sug.hidden = true; sug.setAttribute("role", "group");
   box.insertBefore(sug, box.querySelector(".sa-form"));
@@ -3585,10 +3501,10 @@ html[data-theme="dark"] .sa-opt{background:#222429}
     const v = input.value.trim().toLowerCase(), api = window.AskSafal;
     input.setAttribute("aria-label", input.placeholder);
     if (!api || api.step !== "chat" || v.length < 2) { sug.hidden = true; return; }
-    const words = v.split(/\s+/).filter(w => w.length > 1), n = ne() ? 1 : 0;
-    const hits = Q.filter(q => q[n].toLowerCase().includes(v) || words.some(w => q[2].split(" ").some(k => k.startsWith(w) || w.startsWith(k)))).slice(0, 4);
+    const words = v.split(/\s+/).filter(w => w.length > 1), n = 0;
+    const hits = Q.filter(q => q[n].toLowerCase().includes(v) || words.some(w => q[1].split(" ").some(k => k.startsWith(w) || w.startsWith(k)))).slice(0, 4);
     sug.innerHTML = ""; sug.hidden = !hits.length;
-    sug.setAttribute("aria-label", ne() ? "सुझाव गरिएका प्रश्नहरू" : "Suggested questions");
+    sug.setAttribute("aria-label", "Suggested questions");
     hits.forEach(h => { const b = mk("button"); b.type = "button"; b.textContent = h[n]; b.addEventListener("click", () => { input.value = h[n]; input.dispatchEvent(new Event("input")); send.click(); sug.hidden = true; }); sug.appendChild(b); });
   };
   input.addEventListener("input", showSug); input.addEventListener("focus", () => input.setAttribute("aria-label", input.placeholder));
@@ -3710,18 +3626,18 @@ const SITE = { linkedin: "", cvPdf: "Safal-Parajuli-CV.pdf" };
   /* Menu: profile card with quick links; the existing theme / dark-mode controls move into it */
   const menu = document.getElementById("menu"), tools = menu && menu.querySelector(".menu-tools");
   if (menu && tools) {
-    const ne = () => document.documentElement.lang === "ne", T = (en, np) => ne() ? np : en;
+    const ne = () => document.documentElement.lang === "ne", T = (en, np) => en;
     const side = document.createElement("aside"); side.className = "menu-side";
     side.innerHTML = '<div class="ms-sec ms-first"><span class="ms-h" data-c></span><div class="ms-links"></div></div>'
       + '<div class="ms-sec"><span class="ms-h" data-a></span><div class="ms-tools"></div></div>'
       + '<div class="ms-foot">© 2026 Safal Parajuli</div>';
     side.querySelector(".ms-tools").appendChild(tools); menu.appendChild(side);
     const paint = () => {
-      side.querySelector("[data-c]").textContent = T("CONNECT", "सम्पर्क");
-      side.querySelector("[data-a]").textContent = T("APPEARANCE", "स्वरूप");
+      side.querySelector("[data-c]").textContent = T("CONNECT");
+      side.querySelector("[data-a]").textContent = T("APPEARANCE");
       const L = side.querySelector(".ms-links"); L.innerHTML = "";
       const add = (label, href, ext) => { const a = document.createElement("a"); a.textContent = label; a.href = href; if (ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; } L.appendChild(a); };
-      add(T("Email", "इमेल"), "mailto:officeofsafalparajuli@gmail.com", false);
+      add(T("Email"), "mailto:officeofsafalparajuli@gmail.com", false);
       add("Instagram", "https://www.instagram.com/xxpshuffle/", true);
       const li = document.getElementById("liLink"); if (li && !li.hidden && li.getAttribute("href") && li.getAttribute("href") !== "#contact") add("LinkedIn", li.href, true);
       const cv = document.getElementById("cvLink"); if (cv) add("CV", cv.getAttribute("href"), true);
@@ -3803,6 +3719,21 @@ const SITE = { linkedin: "", cvPdf: "Safal-Parajuli-CV.pdf" };
     e.preventDefault(); api.open(); setTimeout(() => input.focus(), 500);
   });
 })();
+</script>
+<script>
+/* trim the empty transparent border round the scout photo so the person fills the space */
+document.querySelectorAll(".scout-pop img").forEach(img => {
+  const trim = () => { try {
+    const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d"); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, w, h).data;
+    let l = w, t = h, r = 0, b = 0;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > 20) { l = Math.min(l, i); r = Math.max(r, i); t = Math.min(t, j); b = Math.max(b, j); }
+    if (r <= l || (l === 0 && t === 0 && r === w - 1 && b === h - 1)) return;
+    const o = document.createElement("canvas"); o.width = r - l + 1; o.height = b - t + 1;
+    o.getContext("2d").drawImage(c, l, t, o.width, o.height, 0, 0, o.width, o.height); img.src = o.toDataURL();
+  } catch (e) {} };
+  img.loading = "eager"; img.complete && img.naturalWidth ? trim() : img.addEventListener("load", trim, { once: true });
+});
 </script>
 </body>
 </html>
