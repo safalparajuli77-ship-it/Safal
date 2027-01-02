@@ -467,6 +467,19 @@ html[data-theme="dark"] .cursor.big{background:#fff}
 .gallery-card:nth-child(3) .gc-front img,.gallery-card:nth-child(4) .gc-front img{transform:scale(1.18)}
 .gallery-card:nth-child(3):hover .gc-front img,.gallery-card:nth-child(4):hover .gc-front img{transform:scale(1.22)}
 .gc-inner{will-change:auto}
+.playground .experience-card.scout-card,.scout-card{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:24px}
+.scout-card>div{flex:1 1 260px}
+.scout-card img{flex:0 1 320px;width:100%;max-height:320px;object-fit:contain;border-radius:18px}
+.scout-card{min-height:300px}
+.playground .scout-card>.scout-pop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px;background:linear-gradient(120deg,color-mix(in srgb,var(--lime) 35%,#f7f9e8),#ffe3cf 55%,#e3dbff);color:#1d1b17;border-radius:inherit;opacity:0;visibility:hidden;translate:0 14px;transition:opacity .35s,translate .35s,visibility .35s}
+.playground .scout-card:hover>.scout-pop,.playground .scout-card:focus>.scout-pop{opacity:1;visibility:visible;translate:0 0}
+.scout-pop>div{max-width:380px;display:flex;flex-direction:column;gap:10px;font:15px/1.6 system-ui,sans-serif}
+.scout-pop small{opacity:.65}
+.scout-pop strong{font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.03em}
+.scout-card .scout-pop img{flex:0 1 180px;min-width:0;max-height:240px;border-radius:0}
+.scout-pop .ne,html[lang="ne"] .scout-pop .en{display:none}
+html[lang="ne"] .scout-pop .ne{display:inline}
+@media(max-width:600px){.scout-card{min-height:420px}.playground .scout-card>.scout-pop{flex-direction:column;justify-content:center;padding:20px}.scout-card .scout-pop img{flex:0 0 auto;width:110px;max-height:140px}}
 </style>
 <style id="sp-upgrade">
 /* ---------- Foundations ---------- */
@@ -1431,6 +1444,23 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
         <span class="experience-open">OPEN SCIENCE &amp; TECHNOLOGY <span aria-hidden="true">↗</span></span>
       </div>
     </a>
+    <div class="experience-card scout-card reveal" tabindex="0">
+      <span class="experience-number">05</span>
+      <div>
+        <h3>SCOUTING</h3>
+        <p>Rover with the R/R Badge. I joined Scouting at school and continue in the Chitwan Smart Scout Crew.</p>
+      </div>
+      <img src="scout.png" alt="Safal Parajuli in Scouting" loading="lazy" decoding="async" onerror="this.remove()">
+      <div class="scout-pop">
+        <div>
+          <small><span class="en">Scout</span><span class="ne">स्काउट</span></small>
+          <strong><span class="en">ROVER</span><span class="ne">रोभर</span></strong>
+          <span class="en">Currently serving as a Rover in the Scout movement, developing through service, discipline, teamwork and community involvement.</span>
+          <span class="ne">हाल स्काउट अभियानमा रोभरका रूपमा आबद्ध, सेवा, अनुशासन, टोली भावना र सामुदायिक सहभागितामार्फत सिक्दै।</span>
+        </div>
+        <img src="scout.png" alt="" loading="lazy" onerror="this.remove()">
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1976,12 +2006,12 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     [".timeline-title", ["नारायणी इङ्ग्लिस पब्लिक स्कुल", "नारायणी पब्लिक कलेज", "अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्ट"]],
     [".skill-word", ["नेतृत्व", "सञ्चार", "टोली कार्य", "कार्यक्रम समन्वय", "समस्या समाधान", "सार्वजनिक वक्तृत्व"]],
     [".playground-title", ["मैले<br>गरेका<br>कामहरू।"]],
-    [".experience-card h3", ["एनसीसी", "सामुदायिक तथा वातावरणीय पहलहरू", "विद्यार्थी नेतृत्व", "विज्ञान र प्रविधि"]],
+    [".experience-card h3", ["एनसीसी", "सामुदायिक तथा वातावरणीय पहलहरू", "विद्यार्थी नेतृत्व", "विज्ञान र प्रविधि", "स्काउटिङ"]],
     [".experience-card p", [
       "राष्ट्रिय क्याडेट कोर (एनसीसी) मा सहभागी भई तालिम र गतिविधिमार्फत अनुशासन, टोली भावना, जिम्मेवारी र नेतृत्व सिकेँ।",
       "समस्या देख्नुहोस्। काम गर्ने निर्णय लिनुहोस्।",
       "विद्यार्थी नेतृत्वका भूमिकामा रहेर सहपाठीहरूको प्रतिनिधित्व र सहयोगको जिम्मेवारी लिएँ।",
-      "विज्ञान, प्रविधि र टोली कार्यसँग सिकाइलाई जोड्ने गतिविधिहरूमा सक्रिय रूपमा सहभागी भएँ।"]],
+      "विज्ञान, प्रविधि र टोली कार्यसँग सिकाइलाई जोड्ने गतिविधिहरूमा सक्रिय रूपमा सहभागी भएँ।", "आर/आर ब्याज प्राप्त रोभर। विद्यालय तहबाट स्काउटमा आबद्ध भई हाल चितवन स्मार्ट स्काउट क्रुमा निरन्तर।"]],
     [".experience-open", [
       'एनसीसी हेर्नुहोस् <span aria-hidden="true">↗</span>',
       'पहलहरू हेर्नुहोस् <span aria-hidden="true">↗</span>',
@@ -3103,6 +3133,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     summary: { k: ["summary", "overview", "quick intro", "background", "strengths", "why should", "why hire", "hire you", "highlights", "सारांश", "पृष्ठभूमि"], en: "Safal Parajuli, from Chitwan, Nepal:\n• NCC cadet: discipline, teamwork and responsibility\n• Founding Secretary (2080–2081), NPC Science & Technology Club\n• Skills: leadership, communication, event coordination, problem solving, public speaking", ne: "सफल पराजुली, चितवन, नेपाल:\n• एनसीसी क्याडेट: अनुशासन, टोली भावना र जिम्मेवारी\n• संस्थापक सचिव (२०८०–२०८१), एनपीसी विज्ञान तथा प्रविधि क्लब\n• सीप: नेतृत्व, सञ्चार, कार्यक्रम समन्वय, समस्या समाधान, सार्वजनिक भाषण", chips: ["lead", "club", "contact"] },
     collab: { k: ["collaborate", "collaboration", "work with you", "work together", "opportunity", "opportunities", "invite", "internship", "सहकार्य"], en: "For collaborations, events or opportunities, please email officeofsafalparajuli@gmail.com with a short note about what you have in mind.", ne: "सहकार्य, कार्यक्रम वा अवसरका लागि officeofsafalparajuli@gmail.com मा छोटो विवरणसहित इमेल गर्नुहोस्।", chips: ["contact", "cv", "summary"] },
     age: { k: ["age", "old", "birthday", "born", "birth", "date of birth", "उमेर", "जन्म"], en: () => `I was born on 30 July 2007, so I'm ${age()} years old.`, ne: () => `मेरो जन्म ३० जुलाई २००७ मा भएको हो, अहिले ${age()} वर्ष।`, chips: ["who", "edu"] },
+    scout: { k: ["scout", "scouting", "rover", "r/r badge", "smart scout", "स्काउट", "रोभर"], en: "I'm a Rover with the R/R Badge. I joined Scouting at school and continue in the Chitwan Smart Scout Crew.", ne: "म आर/आर ब्याज प्राप्त रोभर हुँ। विद्यालय तहबाट स्काउटमा आबद्ध भई हाल चितवन स्मार्ट स्काउट क्रुमा छु।", chips: ["ncc", "lead", "contact"] },
     edunow: { k: ["currently enrolled", "enrolled", "enrollment", "enrolment", "currently pursuing", "pursuing", "doing now", "currently doing", "doing these days", "doing now related to education", "related to education", "doing now in education", "doing in education", "education now", "studying now", "what are you studying", "what do you study", "currently studying", "still studying", "current study", "current education", "bachelor", "engineering", "civil engineering", "major", "अहिले के पढ्दै", "के पढ्दै", "इन्जिनियरिङ"], en: "I'm currently pursuing a Bachelor of Engineering in Civil Engineering at Oxford College of Engineering and Management. I enrolled in 2026 and expect to graduate in 2030.", ne: "म अहिले अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्टमा सिभिल इन्जिनियरिङमा स्नातक पढ्दैछु। सन् २०२६ मा भर्ना भएँ र २०३० मा पूरा गर्ने अपेक्षा छ।", chips: ["edu", "skills", "contact"] },
     edu: { k: ["education", "school", "college", "study", "studying", "learn", "see", "+2", "grade", "class", "पढाइ", "स्कुल", "कलेज", "शिक्षा", "पढ्"], en: () => "School: Narayani English Public School, 2067–2080 B.S. (SEE).\nCollege: Narayani Public College, 2080–2082 B.S. (+2)." + (showBE() ? "\nBachelor: Oxford College of Engineering and Management, Civil Engineering, 2026–2030 (pursuing)." : ""), ne: () => "स्कुल: नारायणी इङ्ग्लिस पब्लिक स्कुल, २०६७–२०८० साल (एसईई)।\nकलेज: नारायणी पब्लिक कलेज, २०८०–२०८२ साल (+२)।" + (showBE() ? "\nस्नातक: अक्सफोर्ड कलेज अफ इन्जिनियरिङ एण्ड म्यानेजमेन्ट, सिभिल इन्जिनियरिङ, २०२६–२०३० (अध्ययनरत)।" : ""), chips: ["club", "skills"] },
     ncc: { k: ["ncc", "cadet", "national cadet", "military", "discipline", "एनसीसी", "क्याडेट", "अनुशासन"], en: "I took part in the National Cadet Corps (NCC), building discipline, teamwork, responsibility and leadership through training and activities.", ne: "मैले राष्ट्रिय क्याडेट कोर (एनसीसी) मा सहभागी भई तालिम र गतिविधिमार्फत अनुशासन, टोली भावना, जिम्मेवारी र नेतृत्व सिकेँ।", chips: ["lead", "club"] },
@@ -3127,7 +3158,7 @@ body:has(.menu.open) .sp-dots{opacity:0;pointer-events:none}
     bye: { k: ["bye", "goodbye", "see you", "good night", "take care", "talk later", "बिदा"], en: "Goodbye! 👋 Thanks for stopping by — come back any time.", ne: "फेरि भेटौँला! 👋 आउनुभएकोमा धन्यवाद।", chips: ["contact"] },
     ack: { k: ["ok", "okay", "nice", "cool", "wow", "fine", "alright", "hmm"], en: "😊 Anything else you'd like to know?", ne: "😊 अरू केही जान्न चाहनुहुन्छ?", chips: ["who", "edu", "contact"] }
   };
-  const CHIP = { age: ["Age", "उमेर"], summary: ["Quick summary", "छोटो सारांश"], collab: ["Work together", "सहकार्य"], who: ["Who are you?", "तपाईं को हुनुहुन्छ?"], edu: ["Education", "शिक्षा"], ncc: ["NCC", "एनसीसी"], club: ["Science & Technology Club", "विज्ञान क्लब"], lead: ["Leadership", "नेतृत्व"], env: ["Community & environment", "समुदाय र वातावरण"], skills: ["Skills", "सीप"], contact: ["Contact", "सम्पर्क"], insta: ["Instagram", "इन्स्टाग्राम"], cv: ["CV", "सीभी"], where: ["Where are you from?", "कहाँबाट?"], gallery: ["Gallery", "ग्यालरी"], game: ["Play the game", "खेल"], site: ["This website", "यो वेबसाइट"] };
+  const CHIP = { scout: ["Scouting", "स्काउटिङ"], age: ["Age", "उमेर"], summary: ["Quick summary", "छोटो सारांश"], collab: ["Work together", "सहकार्य"], who: ["Who are you?", "तपाईं को हुनुहुन्छ?"], edu: ["Education", "शिक्षा"], ncc: ["NCC", "एनसीसी"], club: ["Science & Technology Club", "विज्ञान क्लब"], lead: ["Leadership", "नेतृत्व"], env: ["Community & environment", "समुदाय र वातावरण"], skills: ["Skills", "सीप"], contact: ["Contact", "सम्पर्क"], insta: ["Instagram", "इन्स्टाग्राम"], cv: ["CV", "सीभी"], where: ["Where are you from?", "कहाँबाट?"], gallery: ["Gallery", "ग्यालरी"], game: ["Play the game", "खेल"], site: ["This website", "यो वेबसाइट"] };
   const UI = {
     en: { btn: "ASK ME", title: "Ask about Safal", sub: "Type a question — I answer right here.", online: "online", ph: "Ask about me…", send: "Send", close: "Close", hello: "Hi, I'm Safal! 👋 Ask me anything about me — school, NCC, the science club, skills or how to reach me.", fallback: "I don't have that on this site yet. Try asking about my education, NCC, leadership, the science club, skills or contact — or email me directly.", more: "Try asking:" },
     ne: { btn: "सोध्नुहोस्", title: "सफललाई सोध्नुहोस्", sub: "प्रश्न लेख्नुहोस् — म यहीँ जवाफ दिन्छु।", online: "अनलाइन", ph: "मेरो बारे सोध्नुहोस्…", send: "पठाउ", close: "बन्द", hello: "नमस्ते, म सफल! 👋 मेरो पढाइ, एनसीसी, विज्ञान क्लब, सीप वा सम्पर्कबारे जे पनि सोध्नुहोस्।", fallback: "यो जानकारी अहिले यो साइटमा छैन। मेरो शिक्षा, एनसीसी, नेतृत्व, विज्ञान क्लब, सीप वा सम्पर्कबारे सोध्नुहोस् — वा सिधै इमेल गर्नुहोस्।", more: "यी सोधेर हेर्नुहोस्:" }
